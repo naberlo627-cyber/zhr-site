@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#F7F3EC">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>ZHR Giyim</title>
+<meta name="description" content="ZHR Giyim — kadın ve erkek giyim. Triko ve dış giyim. Torbalı'daki mağazada deneyerek alın.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZHR Giyim">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="ZHR Giyim · Torbalı">
+<meta property="og:description" content="Kadın ve erkek giyim. Triko ve dış giyim. Torbalı, İzmir — her gün 09:00–21:00.">
+<meta property="og:url" content="https://naberlo627-cyber.github.io/zhr-site/">
+<meta property="og:image" content="https://naberlo627-cyber.github.io/zhr-site/img/hd/magaza-band.jpg">
+<meta property="og:image:width" content="1220">
+<meta property="og:image:height" content="850">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ZHR Giyim · Torbalı">
+<meta name="twitter:description" content="Kadın ve erkek giyim. Triko ve dış giyim. Torbalı, İzmir — her gün 09:00–21:00.">
+<meta name="twitter:image" content="https://naberlo627-cyber.github.io/zhr-site/img/hd/magaza-band.jpg">
+<link rel="canonical" href="https://naberlo627-cyber.github.io/zhr-site/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:only light}
+  [hidden]{display:none !important}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#F7F3EC; --ink:#17130F; --bordo:#7A2230; --paper:#EDE6DA;
+    --soluk:rgba(23,19,15,.72); --cizgi:rgba(23,19,15,.13);
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::selection{background:var(--bordo);color:#F7F3EC}
+  .kap{max-width:1440px;margin:0 auto;padding:0 56px}
+  .logo{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-size:1.32rem;letter-spacing:.17em;line-height:1}
+
+  header{position:fixed;inset:0 0 auto 0;z-index:100;background:transparent;color:#F7F3EC;
+    border-bottom:1px solid transparent;
+    transition:background .35s,color .35s,border-color .35s}
+  header.dolu{background:#F7F3EC;color:var(--ink);border-color:var(--cizgi);
+    }
+  .h-ic{display:flex;align-items:center;justify-content:space-between;height:78px}
+  nav{display:flex;gap:36px;font-size:.9rem}
+  nav a{color:var(--soluk);transition:color .2s;position:relative}
+  nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--ink);
+    transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+  nav a:hover{color:var(--ink)}
+  nav a:hover::after{transform:none}
+  .ig{display:inline-flex;align-items:center;gap:8px;font-size:.86rem;color:var(--soluk);transition:color .2s}
+  .ig:hover{color:var(--ink)}
+  .ig svg{width:15px;height:15px}
+  header .logo,header nav a,header .ig{color:inherit}
+  .h-sag{display:flex;align-items:center;gap:20px}
+  .ara-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+    border-radius:50%;color:inherit;transition:background .25s}
+  .ara-btn svg{width:16px;height:16px}
+  .ara-btn:hover{background:rgba(23,19,15,.07)}
+  header:not(.dolu) .ara-btn:hover{background:rgba(247,243,236,.18)}
+  .ara{position:fixed;left:0;right:0;top:0;z-index:99;padding-top:78px;
+    background:#F7F3EC;
+    border-bottom:1px solid var(--cizgi);transform:translateY(-101%);visibility:hidden;
+    transition:transform .45s cubic-bezier(.2,.8,.2,1),visibility .45s}
+  .ara.acik{transform:none;visibility:visible}
+  .ara-ic{display:flex;align-items:center;gap:16px;height:74px}
+  .ara-ic > svg{width:18px;height:18px;color:var(--soluk);flex:none}
+  #ara-girdi{flex:1;background:none;border:0;font:inherit;font-size:1.02rem;color:var(--ink);padding:10px 0}
+  #ara-girdi:focus{outline:none}
+  #ara-girdi::placeholder{color:var(--soluk)}
+  #ara-kapat{flex:none;font-size:.82rem;letter-spacing:.04em;color:var(--soluk);padding:8px}
+  #ara-kapat:hover{color:var(--ink)}
+  .ara-bos{grid-column:1/-1;color:var(--soluk);font-size:.95rem;padding:20px 0 40px}
+  header:not(.dolu):not(.zemin-acik) .logo,header:not(.dolu):not(.zemin-acik) nav a,
+  header:not(.dolu):not(.zemin-acik) .ig{text-shadow:0 1px 14px rgba(0,0,0,.45)}
+  header nav a{opacity:.78}
+  header nav a:hover,header .ig:hover{color:inherit;opacity:1}
+
+  .hero{padding-block:0 30px}
+  .hero-ic{display:block}
+  h1{font-size:clamp(2.7rem,5.6vw,5.4rem);line-height:.97;letter-spacing:-.042em;font-weight:500}
+  .hero-foto{position:relative;transition:background-color .45s;height:min(88vh,760px);overflow:hidden;background:var(--paper);
+    margin:0 -56px;animation:yukari .9s cubic-bezier(.2,.8,.2,1) both}
+  .hero-foto::after{content:"";position:absolute;left:0;right:0;top:0;height:200px;z-index:2;
+    background:linear-gradient(rgba(10,8,6,.62) 0%,rgba(10,8,6,.28) 45%,rgba(10,8,6,0) 100%);
+    pointer-events:none}
+  .slayt{position:absolute;inset:0}
+  .slayt img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;transition:opacity .55s ease}
+  .slayt img.aktif{opacity:1;animation:yaklas 7s linear both}
+  @keyframes yaklas{from{transform:scale(1.07)}to{transform:scale(1)}}
+  .noktalar{position:absolute;left:16px;bottom:14px;display:flex;gap:7px;z-index:3;
+    padding:8px 11px;border-radius:100px;background:rgba(12,9,7,.52);
+    }
+  .noktalar button{width:6px;height:6px;border-radius:50%;background:rgba(247,243,236,.42);
+    transition:background .3s,transform .3s}
+  .noktalar button.aktif{background:#F7F3EC;transform:scale(1.3)}
+  .hero-foto.urun{background:#F5F1E6}
+  .hero-foto.urun::after{display:none}
+  .slayt img.urun{object-fit:contain;padding:86px 0 24px}
+  header.zemin-acik{color:var(--ink)}
+  .hero-foto.urun .noktalar{background:rgba(23,19,15,.06);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hero-foto.urun .noktalar button{background:rgba(23,19,15,.22)}
+  .hero-foto.urun .noktalar button.aktif{background:var(--ink)}
+  .hero-foto.urun .asagi{background:rgba(23,19,15,.05);border-color:rgba(23,19,15,.16);color:var(--ink);
+    backdrop-filter:none;-webkit-backdrop-filter:none}
+  .hero-foto.urun .asagi:hover{background:rgba(23,19,15,.1);border-color:rgba(23,19,15,.35)}
+  .urun-mod .hero-foto{background:#F5F1E6}
+  .urun-mod .slayt img{object-fit:contain}
+  .urun-mod .hero-foto::after{display:none}
+  .urun-mod header{background:rgba(247,243,236,.96);color:var(--ink);border-color:var(--cizgi)}
+  .kunye{position:absolute;left:56px;top:50%;transform:translateY(-50%);z-index:3;
+    width:min(34%,380px);display:none}
+  .urun-mod .kunye{display:block}
+  .urun-mod .slayt{left:38%;top:96px;bottom:24px}
+  .kunye small{display:block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--soluk);margin-bottom:18px}
+  .kunye h2{font-size:clamp(1.6rem,2.4vw,2.3rem);line-height:1.05;letter-spacing:-.03em;font-weight:500;color:var(--ink)}
+  .kunye p{margin-top:12px;font-size:.9rem;color:var(--soluk)}
+  .kunye a{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:12px 22px;
+    border:1px solid var(--ink);border-radius:100px;font-size:.85rem;color:var(--ink);transition:background .3s,color .3s}
+  .kunye a:hover{background:var(--ink);color:var(--bg)}
+  .asagi{position:absolute;right:16px;bottom:14px;z-index:3;width:46px;height:46px;border-radius:50%;
+    display:grid;place-items:center;color:#F7F3EC;background:rgba(12,9,7,.52);
+    
+    border:1px solid rgba(247,243,236,.28);transition:background .3s,border-color .3s}
+  .asagi:hover{background:rgba(12,9,7,.55);border-color:rgba(247,243,236,.6)}
+  .asagi svg{width:17px;height:17px;animation:sallan 2.6s ease-in-out infinite}
+  @keyframes sallan{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+
+</style>
+<style>
+  .reel{padding-block:76px 84px}
+  .bolum-bas{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:24px}
+  h2{font-size:clamp(1.45rem,2.1vw,1.68rem);font-weight:500;letter-spacing:-.022em}
+  .bolum-bas .yan{font-size:.86rem;color:var(--soluk);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .bolum-bas .yan:hover{color:var(--ink)}
+  .hikaye-satir{display:flex;align-items:center;gap:34px;border-top:1px solid var(--cizgi);padding-top:34px}
+  .hikaye-not{font-size:1rem;line-height:1.7;color:var(--soluk);max-width:34ch}
+  .hikaye-not .canli{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bordo);
+    margin-right:7px;vertical-align:middle;animation:canliNabiz 1.9s ease-in-out infinite}
+  @keyframes canliNabiz{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.8)}}
+  .hikaye{flex:0 0 auto;width:150px;display:flex;flex-direction:column;align-items:center;gap:13px}
+  .halka{width:116px;height:116px;aspect-ratio:1;border-radius:50%;padding:4px;display:flex;
+    background:conic-gradient(#F9CE34,#EE2A7B,#6228D7,#F9CE34);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .hikaye:hover .halka{transform:scale(1.05)}
+  .halka span{position:relative;flex:1;border-radius:50%;border:3px solid var(--bg);overflow:hidden;background:var(--bg);
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Bodoni Moda",Georgia,serif;font-size:1.05rem;letter-spacing:.16em;color:#F7F3EC}
+  .hikaye small{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soluk)}
+  .halka{position:relative}
+  .halka span img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .h-rozet{position:absolute;top:-3px;right:-3px;min-width:22px;height:22px;padding:0 6px;border-radius:100px;
+    background:var(--bordo);color:#fff;font-size:.68rem;line-height:1;display:grid;place-items:center;
+    border:2px solid var(--bg);font-variant-numeric:tabular-nums}
+  .h-rozet[hidden]{display:none}
+
+  #katalog{scroll-margin-top:96px}
+  .kategoriler{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding-block:0 84px}
+  .kategori{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+    min-height:200px;padding:34px 30px;background:var(--paper);
+    transition:background .4s cubic-bezier(.2,.8,.2,1),color .4s}
+  .kategori:hover{background:var(--ink);color:var(--bg)}
+  .kategori-ad{display:block;font-size:clamp(1.35rem,2.2vw,1.85rem);line-height:1.05;letter-spacing:-.035em}
+  .kategori-sag{display:flex;align-items:center;gap:14px;flex:0 0 auto}
+  .kategori-sayi{font-size:.78rem;color:var(--soluk);transition:color .4s}
+  .kategori:hover .kategori-sayi{color:rgba(247,243,236,.6)}
+  .kategori-ok{width:40px;height:40px;flex:0 0 auto;display:grid;place-items:center;
+    border:1px solid var(--cizgi);border-radius:50%;
+    transition:border-color .4s,transform .4s}
+  .kategori:hover .kategori-ok{border-color:rgba(247,243,236,.4);transform:translateX(4px)}
+  .kategori-ok svg{width:15px;height:15px}
+
+  .katalog{padding-block:0 96px}
+  .katalog-bas{align-items:baseline;gap:40px;margin-bottom:44px}
+  .filtre-cubuk{display:flex;align-items:center;gap:16px}
+  .urun-sayi{font-size:.82rem;color:var(--soluk)}
+  .filtre-btn{display:inline-flex;align-items:center;gap:9px;padding:9px 17px;border:1px solid var(--cizgi);
+    border-radius:100px;font-size:.85rem;color:var(--ink);background:transparent;
+    transition:border-color .25s,background .25s,color .25s}
+  .filtre-btn:hover{border-color:var(--ink)}
+  .filtre-btn svg{width:15px;height:15px}
+  .filtre-btn[aria-expanded="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .filtre-rozet{display:inline-grid;place-items:center;min-width:17px;height:17px;padding:0 5px;
+    border-radius:100px;background:var(--bordo);color:var(--bg);font-size:.66rem;line-height:1}
+  .filtre-btn[aria-expanded="true"] .filtre-rozet{background:var(--bg);color:var(--ink)}
+
+  .aktif-filtreler{display:flex;flex-wrap:wrap;gap:8px;margin:-14px 0 28px}
+  .af{display:inline-flex;align-items:center;gap:8px;padding:6px 11px 6px 13px;border:1px solid var(--cizgi);
+    border-radius:100px;font-size:.78rem;color:var(--soluk);background:transparent;transition:.2s}
+  .af:hover{border-color:var(--ink);color:var(--ink)}
+  .af svg{width:10px;height:10px}
+
+  .filtre-panel{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(23,19,15,.4);opacity:0;pointer-events:none;transition:opacity .3s}
+  .filtre-panel.acik{opacity:1;pointer-events:auto}
+  .fp-ic{width:100%;max-width:460px;background:var(--bg);border-radius:16px 16px 0 0;padding:22px 20px 28px;
+    transform:translateY(26px);transition:transform .35s cubic-bezier(.2,.8,.2,1);max-height:88vh;overflow-y:auto}
+  .filtre-panel.acik .fp-ic{transform:none}
+  .fp-bas{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+  .fp-bas h3{font-size:1.02rem;font-weight:500;letter-spacing:-.01em}
+  .fp-kapat{width:34px;height:34px;display:grid;place-items:center;color:var(--soluk);margin-right:-6px;background:transparent}
+  .fp-kapat svg{width:17px;height:17px}
+  .fp-kapat:hover{color:var(--ink)}
+  .fp-grup{margin-bottom:24px}
+  .fp-etiket{display:block;font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;
+    color:var(--soluk);margin-bottom:12px}
+  .piller{display:flex;flex-wrap:wrap;gap:9px}
+  .pil{padding:9px 16px;border:1px solid var(--cizgi);border-radius:100px;font-size:.85rem;
+    color:var(--ink);background:transparent;transition:background .2s,color .2s,border-color .2s}
+  .pil:hover{border-color:rgba(23,19,15,.45)}
+  .pil.secili{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .fp-alt{display:flex;gap:10px;margin-top:28px}
+  .fp-temizle{flex:0 0 auto;padding:14px 22px;border:1px solid var(--cizgi);border-radius:100px;
+    font-size:.85rem;color:var(--soluk);background:transparent;transition:.2s}
+  .fp-temizle:hover{border-color:var(--ink);color:var(--ink)}
+  .fp-uygula{flex:1;padding:14px 22px;border-radius:100px;background:var(--ink);color:var(--bg);font-size:.87rem}
+  .fp-uygula:hover{background:#2A231C}
+  @media(min-width:961px){
+    .filtre-panel{align-items:center;padding:28px}
+    .fp-ic{border-radius:16px;max-width:470px;transform:translateY(12px) scale(.985)}
+    .filtre-panel.acik .fp-ic{transform:none}
+  }
+  .izgara{display:grid;grid-template-columns:1fr 1fr;gap:54px 30px}
+  .kart{display:flex;flex-direction:column;width:100%}
+  .k-btn{display:block;text-align:left;width:100%}
+  .kart.gizli{display:none}
+  .kutu{position:relative;overflow:hidden;background:var(--paper);aspect-ratio:4/5}
+  .kutu img,.kutu > video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .85s cubic-bezier(.2,.8,.2,1)}
+  .kart:hover .kutu img{transform:scale(1.035)}
+  .kutu.kaydirmali{overflow:hidden}
+  .kutu.kaydirmali .serit{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;
+    scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x}
+  .kutu.kaydirmali .serit::-webkit-scrollbar{display:none}
+  .kutu.kaydirmali .vslayt{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+  .kutu.kaydirmali .vslayt img,.kutu.kaydirmali .vslayt video{width:100%;height:100%;object-fit:cover;display:block}
+  .kart:hover .kutu.kaydirmali img{transform:none}
+  .kutu .sayac{position:absolute;top:11px;right:11px;display:inline-flex;align-items:center;gap:5px;
+    padding:4px 8px 4px 6px;border-radius:99px;background:rgba(20,16,13,.68);color:#fff;
+    font-size:.68rem;letter-spacing:.04em;
+    cursor:pointer;transition:background .2s}
+  .kutu .sayac:hover{background:rgba(20,16,13,.75)}
+  .kutu .sayac svg{width:11px;height:11px}
+  .kutu .noktalar-k{position:absolute;bottom:11px;left:0;right:0;display:flex;justify-content:center;gap:5px;pointer-events:none}
+  .kutu .noktalar-k i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.5);transition:background .2s,transform .2s}
+  .kutu .noktalar-k i.aktif{background:#fff;transform:scale(1.25)}
+  .k-btn:focus-visible .kutu{outline:1px solid var(--ink);outline-offset:5px}
+  .kart.secili .kutu{outline:1px solid var(--ink);outline-offset:5px}
+  .k-alt{display:flex;align-items:flex-start;gap:16px;padding-top:15px}
+  .k-fiyat{margin-left:auto;font-size:.95rem;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:2px}
+  .k-alt h3{font-size:1.16rem;font-weight:500;letter-spacing:-.016em}
+  .k-alt .tur{font-size:.83rem;color:var(--soluk);margin-top:5px}
+  .kart[data-durum="yakinda"] .kutu{position:relative}
+  .kart[data-durum="yakinda"] .kutu::after{content:"Yakında";position:absolute;top:10px;left:10px;z-index:4;
+    background:rgba(26,22,19,.82);color:#F6F2EA;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+    padding:5px 9px;border-radius:100px;pointer-events:none}
+  .kart[data-durum="yakinda"] .k-dm{display:none}
+  .k-dm{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-size:.85rem;
+    color:var(--bordo);width:max-content;padding-bottom:2px;
+    border-bottom:1px solid rgba(122,34,48,.28);transition:border-color .25s,opacity .25s}
+  .k-dm:hover{border-color:var(--bordo)}
+  .k-dm svg{width:14px;height:14px;flex:0 0 auto}
+  .k-dm.kopyalandi{color:var(--ink);border-color:var(--cizgi)}
+  .k-no{font-size:.74rem;letter-spacing:.1em;color:var(--soluk);padding-top:5px;min-width:22px}
+
+  .magaza{padding-block:0 88px}
+  section[id]{scroll-margin-top:96px}
+  .magaza-ic{display:block;padding-top:56px;border-top:1px solid var(--cizgi)}
+  .magaza-foto{margin:26px 0 0;width:100%}
+  .magaza-foto img{display:block;width:100%;height:auto}
+  .magaza-bilgi{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:36px}
+  .magaza-bilgi .git{grid-column:1/-1;justify-self:start}
+  .magaza h2{margin-bottom:0}
+  .magaza h2{font-size:clamp(2rem,3.4vw,2.9rem);line-height:1.04;letter-spacing:-.038em;font-weight:500}
+  .magaza .magaza-govde p{font-size:.98rem;line-height:1.8;color:var(--soluk);margin-top:18px;max-width:34ch}
+
+  .magaza .satir{display:grid;grid-template-columns:1fr;gap:7px;padding:15px 0;
+    border-top:1px solid var(--cizgi)}
+  .satir:last-of-type{border-bottom:1px solid var(--cizgi)}
+  .satir .k{font-size:.7rem;letter-spacing:.11em;text-transform:uppercase;color:var(--soluk);padding-top:4px}
+  .satir .v{font-size:.98rem;line-height:1.7}
+  .saat{font-size:1.35rem;letter-spacing:-.01em}
+  .git{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:13px 24px;
+    border:1px solid rgba(122,34,48,.4);color:var(--bordo);font-size:.86rem;border-radius:2px;
+    transition:background .25s,border-color .25s,transform .25s}
+  .git:hover{background:rgba(122,34,48,.07);border-color:var(--bordo);transform:translateY(-1px)}
+  .git svg{width:15px;height:15px}
+
+  footer{border-top:1px solid var(--cizgi);padding:38px 0 42px}
+  .f-ic{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;
+    font-size:.83rem;color:var(--soluk)}
+  .f-sag{display:flex;gap:28px}
+  .f-sag a:hover{color:var(--ink)}
+</style>
+<style>
+  #buyut{position:fixed;inset:0;z-index:130;background:rgba(9,7,5,.975);display:none;
+    align-items:center;justify-content:center;padding:28px}
+  #buyut.acik{display:flex}
+  .govde{display:flex;flex-direction:column;background:var(--bg);max-width:1100px;width:100%;
+    max-height:88vh;overflow:hidden}
+  .govde-ust{display:flex;min-height:0;flex:1 1 auto}
+  .b-foto-kap{position:relative;flex:0 0 auto;background:var(--paper);display:flex;
+    align-items:center;justify-content:center;min-height:0;min-width:0}
+  .b-serit{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .b-serit::-webkit-scrollbar{display:none}
+  .b-slayt{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--paper)}
+  .b-zemin{position:absolute;inset:-12%;background-size:cover;background-position:center;
+    opacity:.3;transform:scale(1.04);pointer-events:none}
+  .b-slayt img,.b-slayt video{position:relative;z-index:1;width:100%;height:100%;max-height:88vh;
+    object-fit:contain;display:block}
+  .b-noktalar{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:2;display:flex;gap:8px;
+    padding:7px 11px;border-radius:100px;background:rgba(251,248,242,.97);
+    }
+  .b-noktalar:empty{display:none}
+  .b-noktalar button{width:6px;height:6px;border-radius:50%;border:0;padding:0;background:rgba(26,22,19,.25);
+    cursor:pointer;transition:background .2s,transform .2s}
+  .b-noktalar button.aktif{background:var(--ink);transform:scale(1.3)}
+  .b-benzer{flex:0 0 auto;border-top:1px solid var(--cizgi);padding:18px 26px 22px}
+  .b-benzer[hidden]{display:none}
+  .b-benzer-bas{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soluk);margin-bottom:12px}
+  .b-benzer-liste{display:flex;gap:12px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .b-benzer-liste::-webkit-scrollbar{display:none}
+  .b-mini{flex:0 0 92px;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+  .b-mini img{width:92px;height:115px;object-fit:cover;display:block;background:var(--paper)}
+  .b-mini span{display:block;font-size:.72rem;line-height:1.35;margin-top:7px;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap}
+  .b-mini em{display:block;font-style:normal;font-size:.7rem;color:var(--soluk);margin-top:2px}
+  .lb-yan{flex:0 0 300px;width:300px;padding:44px 36px;display:flex;flex-direction:column;gap:10px;
+    border-left:1px solid var(--cizgi);overflow-y:auto}
+  .lb-yan h3{font-size:1.4rem;font-weight:500;letter-spacing:-.025em;line-height:1.2}
+  .lb-yan .tur{font-size:.86rem;color:var(--soluk)}
+  .lb-yan .fiyat{font-size:1.06rem;letter-spacing:-.015em;font-variant-numeric:tabular-nums;margin-top:6px}
+  .lb-yan .fiyat[hidden]{display:none}
+  .lb-yan .not{font-size:.9rem;line-height:1.75;color:var(--soluk);margin-top:auto;padding-top:28px}
+  .lb-sayfa{display:inline-flex;margin-top:14px;font-size:.86rem;color:var(--bordo)}
+  .lb-sayfa:hover{text-decoration:underline}
+  .lb-yan a{display:inline-flex;margin-top:16px;font-size:.9rem;color:var(--bordo);
+    border-bottom:1px solid rgba(122,34,48,.35);padding-bottom:3px;width:max-content}
+  .kapa{position:absolute;top:16px;right:20px;font-size:1.9rem;line-height:1;color:#F7F3EC;z-index:4;padding:6px 10px}
+  .lb-geri{left:20px;right:auto;top:16px;display:inline-flex;align-items:center;gap:9px;
+    font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;padding:10px 15px;
+    background:rgba(23,19,15,.72);border:1px solid rgba(247,243,236,.28);border-radius:100px;
+    color:#F7F3EC;
+    transition:background .2s,border-color .2s}
+  .lb-geri:hover{background:rgba(23,19,15,.8);border-color:rgba(247,243,236,.6)}
+  .lb-geri svg{width:14px;height:14px}
+
+  #story{position:fixed;inset:0;z-index:140;background:#0C0907;display:none;
+    align-items:center;justify-content:center;padding:20px}
+  #story.acik{display:flex}
+  .s-ic{position:relative;width:min(410px,100%);aspect-ratio:9/16;max-height:92vh;background:#141110;overflow:hidden}
+  .s-barlar{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:4}
+  .s-barlar i{flex:1;height:3px;background:rgba(247,243,236,.3);display:block;overflow:hidden;
+    box-shadow:0 0 4px rgba(0,0,0,.35)}
+  .s-barlar i b{display:block;height:100%;width:0;background:#F7F3EC}
+  .s-barlar i.biten b{width:100%}
+  .s-barlar i.aktif b{animation:barDol 5s linear forwards}
+  @keyframes barDol{to{width:100%}}
+  .s-ic::before{content:"";position:absolute;top:0;left:0;right:0;height:132px;z-index:2;pointer-events:none;background:linear-gradient(to bottom,rgba(10,8,8,.55),rgba(10,8,8,0))}
+  .s-foto{position:absolute;inset:0}
+  .s-foto img,.s-foto video{width:100%;height:100%;object-fit:cover;display:block}
+  .s-foto [hidden]{display:none}
+  .s-alt.sade p{display:none}
+  .s-alt{position:absolute;left:0;right:0;bottom:0;padding:64px 22px 24px;z-index:3;
+    background:linear-gradient(transparent,rgba(12,9,7,.55) 32%,rgba(12,9,7,.95))}
+  .s-alt strong{display:block;font-size:1.02rem;font-weight:500;color:#F7F3EC}
+  .s-alt p{font-size:.88rem;line-height:1.7;color:rgba(247,243,236,.72);margin-top:5px}
+  .s-alt a{display:inline-block;margin-top:14px;font-size:.8rem;color:#F7F3EC;
+    border-bottom:1px solid rgba(247,243,236,.45);padding-bottom:2px}
+  .s-ust{position:absolute;top:26px;left:14px;z-index:4;display:flex;align-items:center;gap:9px;pointer-events:none;color:#F7F3EC;font-size:.78rem;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+  .s-ust img{width:34px;height:34px;border-radius:50%;object-fit:contain;padding:6px;background:#F7F3EC;border:1.5px solid rgba(247,243,236,.85);flex:0 0 auto}
+  .s-kapa{position:absolute;top:6px;right:6px;z-index:5;color:#F7F3EC;font-size:1.7rem;line-height:1;padding:8px 10px}
+  .s-zona{position:absolute;top:0;bottom:0;width:40%;z-index:2}
+  .s-zona.sol{left:0}
+  .s-zona.sag{right:0}
+  .s-ses{position:absolute;right:14px;top:46px;z-index:5;border:1px solid rgba(247,243,236,.45);
+    background:rgba(12,9,7,.45);color:#F7F3EC;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;
+    padding:7px 12px;border-radius:100px;cursor:pointer;backdrop-filter:blur(6px)}
+  .s-ses[hidden]{display:none}
+
+  @keyframes yukari{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .hero-ic > *{animation:yukari .9s cubic-bezier(.2,.8,.2,1) both}
+  .hero-ic > *:nth-child(2){animation-delay:.12s}
+  @media(prefers-reduced-motion:reduce){
+    .hero-ic > *{animation:none}
+    .asagi svg,.slayt img{animation:none}
+    .slayt img.aktif{animation:none;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+<style>
+  @media(max-width:960px){
+    .slayt img.aktif{animation:none}
+    .kap{padding:0 20px}
+    .katalog-bas{display:block;margin-bottom:22px}
+    .katalog-bas .filtre-cubuk{gap:12px;justify-content:space-between}
+    .filtre-btn{padding:10px 16px;font-size:.82rem}
+    .urun-sayi{font-size:.78rem}
+    .aktif-filtreler{margin:-8px 0 24px}
+    .fp-ic{padding:20px 18px 26px}
+    .h-ic{height:64px}
+    nav{display:none}
+    .hero{padding-block:0 10px}
+    .hero-ic{display:block}
+    .hero-foto{margin:0 -20px;height:auto;aspect-ratio:4/5;min-height:340px;animation:none}
+    .hero-foto::after{height:150px}
+    .asagi{right:14px;bottom:12px;width:42px;height:42px}
+    .slayt img.urun{padding:70px 0 0}
+    .urun-mod .slayt{left:0}
+    .kunye{display:none !important}
+    .ara{padding-top:64px}
+    .ara-ic{height:66px;gap:12px}
+    #ara-girdi{font-size:16px}
+    .reel{padding-block:44px 36px}
+    .kategoriler{gap:10px;padding-block:0 48px}
+    .kategori{flex-direction:column;align-items:flex-start;justify-content:space-between;
+      gap:26px;min-height:148px;padding:18px 16px}
+    .kategori-ad{font-size:1.02rem}
+    .kategori-sag{align-self:flex-end;gap:10px}
+    .kategori-sayi{font-size:.7rem}
+    .kategori-ok{width:32px;height:32px}
+    .kategori-ok svg{width:12px;height:12px}
+    .hikaye{width:112px}
+    .hikaye-satir{gap:18px;padding-top:26px}
+    .hikaye-not{font-size:.85rem}
+    .halka{width:88px;height:88px}
+    .izgara{grid-template-columns:1fr 1fr;gap:36px 12px}
+    .k-alt{gap:10px;padding-top:11px}
+    .k-dm{font-size:.78rem;margin-top:10px}
+    .k-no{display:none}
+    .k-alt{flex-wrap:wrap}
+    .k-fiyat{flex:1 1 100%;margin-left:0;padding-top:4px;font-size:.95rem}
+    .k-alt h3{font-size:.94rem}
+    .k-alt .tur{font-size:.76rem;margin-top:3px}
+    .magaza{padding-block:0 44px}
+    .magaza-ic{padding-top:34px}
+    .magaza-foto{margin-top:22px}
+    .magaza-bilgi{grid-template-columns:1fr;gap:0;margin-top:28px}
+    .magaza .magaza-govde p{margin-top:14px}
+    .satir{grid-template-columns:1fr;gap:7px;padding:15px 0}
+    .satir .k{padding-top:0}
+    .satir .v{font-size:.95rem;line-height:1.65}
+    .saat{font-size:1.2rem}
+    .git{width:100%;justify-content:center;margin-top:22px;padding:15px 20px}
+    .govde{max-height:92vh;overflow-y:auto}
+    .govde-ust{flex-direction:column;flex:0 0 auto}
+    .lb-yan{flex:0 0 auto;width:auto;overflow:visible}
+    .b-serit{height:auto}
+    .b-slayt{height:auto;min-height:220px}
+    .b-slayt img,.b-slayt video{height:auto;max-height:68vh;object-fit:contain}
+    .b-benzer{padding:16px 24px 20px}
+    .lb-yan{border-left:0;border-top:1px solid var(--cizgi);padding:26px 24px}
+    .lb-yan .not{padding-top:14px}
+    #buyut{padding:0}
+    #story{padding:0}
+    .s-ic{width:100%;height:100%;max-height:none;aspect-ratio:auto}
+    footer{padding:30px 0 34px}
+  }
+  /* --- ağırlık: ince görünen tipografi ve boşluklar toparlandı --- */
+  :root{--ink:#13100C;--paper:#E5DBC7;--soluk:rgba(19,16,12,.76);--cizgi:rgba(19,16,12,.2)}
+  body{line-height:1.58}
+  .kap{padding-inline:64px}
+  .logo{font-size:1.55rem;letter-spacing:.2em}
+  .h-ic{height:84px}
+  nav{font-size:.94rem;font-weight:500;gap:38px}
+  .ig{font-size:.9rem}
+  h2{font-size:clamp(2.05rem,3.5vw,2.9rem);font-weight:500;letter-spacing:-.035em;line-height:1.02}
+  .bolum-bas{margin-bottom:32px;padding-top:24px;border-top:1px solid var(--cizgi);align-items:flex-end}
+  .bolum-bas .yan{font-size:.9rem}
+  .urun-sayi{font-size:.88rem}
+  .kutu{box-shadow:inset 0 0 0 1px rgba(19,16,12,.09)}
+  .kart{height:100%}
+  .k-btn{flex:1 0 auto}
+  .k-dm{margin-top:auto}
+  .k-alt h3{font-size:1.08rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .k-alt .tur{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .k-alt .tur{font-size:.87rem}
+  .k-fiyat{font-size:1.02rem;font-weight:500}
+  .k-dm{font-size:.9rem;margin-top:16px}
+  .kategori{min-height:230px}
+  .kategori-ad{font-size:clamp(1.55rem,2.5vw,2.05rem);letter-spacing:-.03em}
+  .kategori-sayi{font-size:.84rem}
+  .hikaye{width:126px}
+  @media(min-width:961px){
+    #izgara{grid-template-columns:repeat(3,1fr);gap:60px 26px}
+  }
+  @media(min-width:1280px){
+    #izgara{grid-template-columns:repeat(4,1fr);gap:64px 26px}
+  }
+  header{background-image:linear-gradient(to bottom,rgba(19,16,12,.5),rgba(19,16,12,0));
+    transition:background .35s,background-image .35s,color .35s,border-color .35s}
+  header.dolu{background-image:none}
+  .git{min-height:52px;font-size:.9rem;font-weight:500}
+  .reel{padding-block:60px 36px}
+  .kategoriler{padding-block:44px 96px}
+  .katalog{padding-block:0 104px}
+  .bolum-bas{margin-bottom:36px}
+  .bolum-bas .yan{font-size:.9rem;padding-bottom:6px}
+  .filtre-btn{min-height:46px;padding:0 20px;font-size:.88rem;font-weight:500;
+    border-color:rgba(19,16,12,.28);gap:9px}
+  @media(max-width:960px){
+    .kap{padding-inline:22px}
+    .h-ic{height:72px}
+    .reel{padding-block:44px 32px}
+    .kategoriler{padding-block:36px 56px}
+    h2{font-size:clamp(1.75rem,6vw,2.15rem)}
+    .bolum-bas{padding-top:18px;margin-bottom:22px}
+    .k-alt h3{font-size:1rem}
+    .k-fiyat{font-size:.95rem}
+    .kategori{min-height:170px}
+    .kategori-ad{font-size:1.12rem}
+  }
+
+  /* Sinema: ürün videosu için tam ekran oynatıcı */
+  #sinema{position:fixed;inset:0;z-index:210;display:none;overscroll-behavior:contain;flex-direction:column;background:#0B0906;color:#F2ECE1}
+  #sinema.acik{display:flex}
+  #sinema::before{content:'';position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 45%,transparent 42%,rgba(0,0,0,.55) 100%)}
+  #sinema .sn-ust{position:relative;z-index:3;display:flex;align-items:center;gap:18px;padding:20px 22px;
+    padding-top:calc(20px + env(safe-area-inset-top))}
+  #sinema .sn-marka{font-family:'Bodoni Moda',Georgia,serif;letter-spacing:.22em;font-size:.98rem}
+  #sinema .sn-ad{flex:1;min-width:0;font-size:.9rem;color:rgba(242,236,225,.62);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #sinema .sn-kapa{width:44px;height:44px;border-radius:50%;border:1px solid rgba(242,236,225,.28);
+    color:inherit;display:grid;place-items:center;background:transparent;cursor:pointer;
+    transition:background .25s,border-color .25s}
+  #sinema .sn-kapa:hover{background:rgba(242,236,225,.1);border-color:rgba(242,236,225,.5)}
+  #sinema .sn-kapa svg{width:15px;height:15px}
+  #sinema .sn-sahne{position:relative;flex:1;min-height:0;overflow:hidden;padding:0 24px}
+  #sinema video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+    display:block;background:transparent}
+  #sinema .sn-yuk{position:absolute;width:32px;height:32px;border-radius:50%;
+    border:1px solid rgba(242,236,225,.22);border-top-color:#F2ECE1;animation:snDon .9s linear infinite}
+  #sinema .sn-yuk[hidden]{display:none}
+  @keyframes snDon{to{transform:rotate(360deg)}}
+  #sinema .sn-orta{position:absolute;z-index:2;width:74px;height:74px;border-radius:50%;border:0;
+    background:rgba(11,9,6,.55);color:#F2ECE1;display:grid;place-items:center;cursor:pointer;
+    backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+  #sinema .sn-orta.gorun{opacity:1;pointer-events:auto}
+  #sinema .sn-orta svg{width:24px;height:24px}
+  #sinema .sn-alt{position:relative;z-index:3;display:flex;align-items:center;gap:14px;padding:16px 22px;
+    padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  #sinema .sn-dugme{width:38px;height:38px;border-radius:50%;border:0;background:transparent;
+    color:#F2ECE1;display:grid;place-items:center;cursor:pointer;opacity:.85;transition:opacity .2s}
+  #sinema .sn-dugme:hover{opacity:1}
+  #sinema .sn-dugme svg{width:17px;height:17px}
+  #sinema .sn-sure{font-size:.72rem;letter-spacing:.08em;color:rgba(242,236,225,.62);
+    font-variant-numeric:tabular-nums}
+  #sinema .sn-cubuk{flex:1;height:3px;background:rgba(242,236,225,.18);position:relative;cursor:pointer}
+  #sinema .sn-cubuk::after{content:'';position:absolute;inset:-14px 0}
+  #sinema .sn-cubuk i{position:absolute;left:0;top:0;bottom:0;width:0;background:#F2ECE1}
+  #sinema .sn-cubuk:focus-visible{outline:1px solid rgba(242,236,225,.6);outline-offset:6px}
+  #sinema .sn-zemin{position:absolute;inset:-6%;background-size:cover;background-position:center;
+    filter:blur(46px) saturate(.8) brightness(.42);opacity:.7;pointer-events:none}
+  #sinema .sn-gez{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:46px;height:46px;
+    border-radius:50%;border:1px solid rgba(242,236,225,.24);background:rgba(11,9,6,.42);color:#F2ECE1;
+    display:grid;place-items:center;cursor:pointer;transition:background .2s,opacity .2s}
+  #sinema .sn-gez:hover{background:rgba(242,236,225,.16)}
+  #sinema .sn-gez[disabled]{opacity:.2;cursor:default}
+  #sinema .sn-gez.geri{left:16px}
+  #sinema .sn-gez.ileri{right:16px}
+  #sinema .sn-gez svg{width:18px;height:18px}
+  #sinema .sn-sayac{font-size:.7rem;letter-spacing:.12em;color:rgba(242,236,225,.5);
+    font-variant-numeric:tabular-nums}
+  @media(max-width:700px){
+    #sinema .sn-gez{display:none}
+    #sinema .sn-zemin{inset:-10%}
+  }
+  @media(max-width:700px){
+    #sinema .sn-sahne{padding:0}
+    #sinema .sn-ust{padding-inline:14px;gap:12px}
+    #sinema .sn-alt{gap:10px;padding-inline:14px}
+    #sinema .sn-tam{display:none}
+    #sinema .sn-orta{width:62px;height:62px}
+  }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ClothingStore","name":"ZHR Giyim",
+"url":"https://naberlo627-cyber.github.io/zhr-site/","image":"https://naberlo627-cyber.github.io/zhr-site/img/hd/magaza-band.jpg",
+"address":{"@type":"PostalAddress","streetAddress":"Erdinç Tekirli Cad. No:6","addressLocality":"Torbalı","addressRegion":"İzmir","addressCountry":"TR"},
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification",
+"dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"21:00"}],
+"sameAs":["https://www.instagram.com/zhr.torbali"]}
+</script>
+</head>
+<body>
+
+<header id="bas">
+  <div class="kap h-ic">
+    <a href="index.html" class="logo">ZHR</a>
+    <nav>
+      <a href="#katalog">Koleksiyon</a>
+      <a href="kadin.html">Kadın</a>
+      <a href="erkek.html">Erkek</a>
+      <a href="#magaza">Mağaza</a>
+    </nav>
+    <div class="h-sag">
+      <button class="ara-btn" id="ara-btn" type="button" aria-label="Ürün ara" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/>
+        </svg>
+      </button>
+      <a class="ig" href="https://www.instagram.com/zhr.torbali" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+          <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>
+          <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/>
+        </svg>
+        @zhr.torbali
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="ara" id="ara">
+  <div class="kap ara-ic">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/>
+    </svg>
+    <input id="ara-girdi" type="search" placeholder="Ne arıyorsun? kaban, kazak, hırka…" autocomplete="off" aria-label="Ürün ara">
+    <button id="ara-kapat" type="button">Kapat</button>
+  </div>
+</div>
+
+<main>
+  <section class="kap hero">
+    <div class="hero-ic">
+      <div class="hero-foto">
+        <div class="slayt" id="slayt"></div>
+        <div class="noktalar" id="noktalar"></div>
+        <div class="kunye" id="kunye">
+          <small id="k-o">Öne çıkan</small>
+          <h2 id="k-ad">Triko Kazak</h2>
+          <p id="k-tur">Triko · 5 renk</p>
+          <a id="k-dm" class="k-dm" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener"><span>Bunun için DM at</span></a>
+        </div>
+        <a class="asagi" href="#katalog" aria-label="Aşağı in">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v15M6 13l6 6 6-6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="kap reel">
+    <div class="bolum-bas">
+      <h2>Instagram'da</h2>
+      <a class="yan" href="https://www.instagram.com/zhr.torbali" target="_blank" rel="noopener"><span>@zhr.torbali</span><span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="hikaye-satir">
+      <button class="hikaye" type="button" data-i="0" aria-label="Hikayeleri aç">
+        <span class="halka">
+          <span><img id="halka-img" src="img/hikaye-kapak.jpg" alt="ZHR Giyim" width="1080" height="1080"></span>
+          <b class="h-rozet" id="h-rozet" hidden>0</b>
+        </span>
+        <small id="h-etiket">Hikayeler</small>
+      </button>
+      <p class="hikaye-not"><span id="h-durum">Mağazanın hikâyeleri burada oynuyor.</span><br><span id="h-alt">Dokun, Instagram'a gitmeden izle.</span></p>
+    </div>
+  </section>
+
+  <section class="kap kategoriler" aria-label="Kategoriler">
+    <a class="kategori" href="kadin.html">
+      <span class="kategori-ic">
+        <span class="kategori-ad">Kadın Giyim</span>
+      </span>
+      <span class="kategori-sag">
+        <span class="kategori-sayi" data-sayi="kadin">10 ürün</span>
+        <span class="kategori-ok" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </span>
+      </span>
+    </a>
+    <a class="kategori" href="erkek.html">
+      <span class="kategori-ic">
+        <span class="kategori-ad">Erkek Giyim</span>
+      </span>
+      <span class="kategori-sag">
+        <span class="kategori-sayi" data-sayi="erkek">2 ürün</span>
+        <span class="kategori-ok" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h13M12 5l7 7-7 7"/></svg>
+        </span>
+      </span>
+    </a>
+  </section>
+
+  <section class="kap katalog" id="katalog">
+    <div class="bolum-bas katalog-bas">
+      <h2>Koleksiyon</h2>
+      <div class="filtre-cubuk">
+        <span class="urun-sayi" id="urun-sayi">12 ürün</span>
+        <button class="filtre-btn" id="filtre-ac" type="button" aria-expanded="false" aria-controls="filtre-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M3 7h18M6 12h12M10 17h4"/>
+          </svg>
+          <span>Filtrele</span>
+          <span class="filtre-rozet" id="filtre-rozet" hidden>0</span>
+        </button>
+      </div>
+    </div>
+    <div class="aktif-filtreler" id="aktif-filtreler" hidden></div>
+
+    <div class="filtre-panel" id="filtre-panel" aria-hidden="true" role="dialog" aria-label="Filtrele">
+      <div class="fp-ic">
+        <div class="fp-bas">
+          <h3>Filtrele</h3>
+          <button class="fp-kapat" id="filtre-kapat" type="button" aria-label="Kapat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+        <div class="fp-grup">
+          <span class="fp-etiket">Kategori</span>
+          <div class="piller" id="piller-kisi">
+            <button class="pil" type="button" data-g="kisi" data-f="">Hepsi</button>
+            <button class="pil" type="button" data-g="kisi" data-f="kadin">Kadın Giyim</button>
+            <button class="pil" type="button" data-g="kisi" data-f="erkek">Erkek Giyim</button>
+            <button class="pil" type="button" data-g="kisi" data-f="unisex">Ortak</button>
+          </div>
+        </div>
+        <div class="fp-grup">
+          <span class="fp-etiket">Tür</span>
+          <div class="piller" id="piller-tur">
+            <button class="pil" type="button" data-g="tur" data-f="">Hepsi</button>
+            <button class="pil" type="button" data-g="tur" data-f="triko">Triko</button>
+            <button class="pil" type="button" data-g="tur" data-f="dis">Dış giyim</button>
+          </div>
+        </div>
+        <div class="fp-alt">
+          <button class="fp-temizle" id="filtre-temizle" type="button">Temizle</button>
+          <button class="fp-uygula" id="filtre-uygula" type="button">Uygula</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="ara-bos" id="ara-bos" hidden>Sonuç yok. Başka bir kelime ya da kategori dene, olmazsa DM at.</p>
+    <div class="izgara" id="izgara">
+      <div class="kart" id="urun-kurk-detayli-kaban" data-fiyat="3499" data-k="kadin dis" data-ad="Kürk Detaylı Kaban" data-tur="Dış giyim · 3 renk" data-foto="img/hd/p-kaban-kahve.jpg">
+        <button class="k-btn" type="button" aria-label="Kürk Detaylı Kaban büyüt">
+          <div class="kutu">
+            <img src="img/hd/p-kaban-kahve.jpg" alt="kürk detaylı kaban" loading="lazy" decoding="async">
+          </div>
+          <div class="k-alt">
+            <div><h3>Kürk Detaylı Kaban</h3><div class="tur">Dış giyim · 3 renk</div></div>
+            <span class="k-fiyat">3.499 ₺</span>
+          </div>
+        </button>
+        <a class="k-dm" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener"
+           data-dm="Merhaba, Kürk Detaylı Kaban hakkında bilgi almak istiyorum.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
+          </svg>
+          <span>Kaban için DM at</span>
+        </a>
+      </div>
+
+      <div class="kart" id="urun-triko-kazak" data-fiyat="899" data-k="kadin triko" data-ad="Triko Kazak" data-tur="Triko · 5 renk" data-foto="img/hd/p-kazak.jpg">
+        <button class="k-btn" type="button" aria-label="Triko Kazak büyüt">
+          <div class="kutu">
+            <img src="img/hd/p-kazak.jpg" alt="triko kazak" loading="lazy" decoding="async">
+          </div>
+          <div class="k-alt">
+            <div><h3>Triko Kazak</h3><div class="tur">Triko · 5 renk</div></div>
+            <span class="k-fiyat">899 ₺</span>
+          </div>
+        </button>
+        <a class="k-dm" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener"
+           data-dm="Merhaba, Triko Kazak hakkında bilgi almak istiyorum.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
+          </svg>
+          <span>Kazak için DM at</span>
+        </a>
+      </div>
+
+      <div class="kart" id="urun-gri-kaban" data-fiyat="2899" data-k="kadin dis tesettur" data-ad="Gri Kaban" data-tur="Dış giyim · 2 renk" data-foto="img/hd/p-kaban-gri.jpg">
+        <button class="k-btn" type="button" aria-label="Gri Kaban büyüt">
+          <div class="kutu"><img src="img/hd/p-kaban-gri.jpg" alt="Gri kaban" loading="lazy" decoding="async"></div>
+          <div class="k-alt">
+            <div><h3>Gri Kaban</h3><div class="tur">Dış giyim · 2 renk</div></div>
+            <span class="k-fiyat">2.899 ₺</span>
+          </div>
+        </button>
+        <a class="k-dm" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener"
+           data-dm="Merhaba, Gri Kaban hakkında bilgi almak istiyorum.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
+          </svg>
+          <span>Gri kaban için DM at</span>
+        </a>
+      </div>
+
+      <div class="kart" id="urun-bordo-hirka" data-fiyat="1199" data-k="kadin triko tesettur" data-ad="Bordo Hırka" data-tur="Triko · ince örgü" data-foto="img/hd/p-hirka.jpg">
+        <button class="k-btn" type="button" aria-label="Bordo Hırka büyüt">
+          <div class="kutu"><img src="img/hd/p-hirka.jpg" alt="Bordo hırka" loading="lazy" decoding="async"></div>
+          <div class="k-alt">
+            <div><h3>Bordo Hırka</h3><div class="tur">Triko · ince örgü</div></div>
+            <span class="k-fiyat">1.199 ₺</span>
+          </div>
+        </button>
+        <a class="k-dm" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener"
+           data-dm="Merhaba, Bordo Hırka hakkında bilgi almak istiyorum.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
+          </svg>
+          <span>Hırka için DM at</span>
+        </a>
+      </div>
+      <div class="kart" id="urun-nane-triko-kazak" data-fiyat="949" data-k="kadin triko" data-ad="Nane Triko Kazak" data-tur="Triko · 2 renk" data-foto="img/hd/p-kazak-nane.jpg">
+        <button class="k-btn" type="button" aria-label="Nane Triko Kazak büyüt">
+          <div class="kutu"><img src="img/hd/p-kazak-nane.jpg" alt="Nane triko kazak" loading="lazy" decoding="async"></div>
+          <div class="k-alt">
+            <div><h3>Nane Triko Kazak</h3><div class="tur">Triko · 2 renk</div></div>
+            <span class="k-fiyat">949 ₺</span>
+          </div>
+        </button>
+        <a class="k-dm" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener"
+           data-dm="Merhaba, Nane Triko Kazak hakkında bilgi almak istiyorum.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
+          </svg>
+          <span>Kazak için DM at</span>
+        </a>
+      </div>
+      <div class="kart" id="urun-lila-triko-kazak" data-fiyat="949" data-k="kadin triko" data-ad="Lila Triko Kazak" data-tur="Triko · 2 renk" data-foto="img/hd/p-kazak-lila.jpg">
+        <button class="k-btn" type="button" aria-label="Lila Triko Kazak büyüt">
+          <div class="kutu"><img src="img/hd/p-kazak-lila.jpg" alt="Lila triko kazak" loading="lazy" decoding="async"></div>
+          <div class="k-alt">
+            <div><h3>Lila Triko Kazak</h3><div class="tur">Triko · 2 renk</div></div>
+            <span class="k-fiyat">949 ₺</span>
+          </div>
+        </button>
+        <a class="k-dm" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener"
+           data-dm="Merhaba, Lila Triko Kazak hakkında bilgi almak istiyorum.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
+          </svg>
+          <span>Kazak için DM at</span>
+        </a>
+      </div>
+      <div class="kart" id="urun-siyah-kurk-kaban" data-fiyat="3299" data-k="kadin dis" data-ad="Siyah Kürk Kaban" data-tur="Dış giyim · 2 renk" data-foto="img/hd/p-kaban-siyah.jpg">
+        <button class="k-btn" type="button" aria-label="Siyah Kürk Kaban büyüt">
+          <div class="kutu"><img src="img/hd/p-kaban-siyah.jpg" alt="Siyah kürk detaylı kaban" loading="lazy" decoding="async"></div>
+          <div class="k-alt">
+            <div><h3>Siyah Kürk Kaban</h3><div class="tur">Dış giyim · 2 renk</div></div>
+            <span class="k-fiyat">3.299 ₺</span>
+          </div>
+        </button>
+        <a class="k-dm" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener"
+           data-dm="Merhaba, Siyah Kürk Kaban hakkında bilgi almak istiyorum.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
+          </svg>
+          <span>Kaban için DM at</span>
+        </a>
+      </div>
+      <div class="kart" id="urun-bej-kase-kaban" data-fiyat="2499" data-k="kadin dis tesettur" data-ad="Bej Kaşe Kaban" data-tur="Dış giyim · 2 renk" data-foto="img/hd/p-kaban-bej.jpg">
+        <button class="k-btn" type="button" aria-label="Bej Kaşe Kaban büyüt">
+          <div class="kutu"><img src="img/hd/p-kaban-bej.jpg" alt="Bej kaşe kaban" loading="lazy" decoding="async"></div>
+          <div class="k-alt">
+            <div><h3>Bej Kaşe Kaban</h3><div class="tur">Dış giyim · 2 renk</div></div>
+            <span class="k-fiyat">2.499 ₺</span>
+          </div>
+        </button>
+        <a class="k-dm" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener"
+           data-dm="Merhaba, Bej Kaşe Kaban hakkında bilgi almak istiyorum.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
+          </svg>
+          <span>Kaban için DM at</span>
+        </a>
+      </div>
+      <div class="kart" id="urun-zumrut-hirka" data-fiyat="1149" data-k="kadin triko" data-ad="Zümrüt Hırka" data-tur="Triko · ince örgü" data-foto="img/hd/p-hirka-zumrut.jpg">
+        <button class="k-btn" type="button" aria-label="Zümrüt Hırka büyüt">
+          <div class="kutu"><img src="img/hd/p-hirka-zumrut.jpg" alt="Zümrüt hırka" loading="lazy" decoding="async"></div>
+          <div class="k-alt">
+            <div><h3>Zümrüt Hırka</h3><div class="tur">Triko · ince örgü</div></div>
+            <span class="k-fiyat">1.149 ₺</span>
+          </div>
+        </button>
+        <a class="k-dm" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener"
+           data-dm="Merhaba, Zümrüt Hırka hakkında bilgi almak istiyorum.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
+          </svg>
+          <span>Hırka için DM at</span>
+        </a>
+      </div>
+      <div class="kart" id="urun-lacivert-hirka" data-fiyat="1199" data-k="kadin triko" data-ad="Lacivert Hırka" data-tur="Triko · ince örgü" data-foto="img/hd/p-hirka-lacivert.jpg">
+        <button class="k-btn" type="button" aria-label="Lacivert Hırka büyüt">
+          <div class="kutu"><img src="img/hd/p-hirka-lacivert.jpg" alt="Lacivert hırka" loading="lazy" decoding="async"></div>
+          <div class="k-alt">
+            <div><h3>Lacivert Hırka</h3><div class="tur">Triko · ince örgü</div></div>
+            <span class="k-fiyat">1.199 ₺</span>
+          </div>
+        </button>
+        <a class="k-dm" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener"
+           data-dm="Merhaba, Lacivert Hırka hakkında bilgi almak istiyorum.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
+          </svg>
+          <span>Hırka için DM at</span>
+        </a>
+      </div>
+      <div class="kart" id="urun-erkek-triko-kazak" data-fiyat="799" data-k="erkek triko" data-ad="Erkek Triko Kazak" data-tur="Erkek · Triko" data-foto="img/hd/p-erkek-triko.jpg">
+        <button class="k-btn" type="button" aria-label="Erkek Triko Kazak büyüt">
+          <div class="kutu"><img src="img/hd/p-erkek-triko.jpg" alt="Erkek triko kazak" loading="lazy" decoding="async"></div>
+          <div class="k-alt">
+            <div><h3>Erkek Triko Kazak</h3><div class="tur">Erkek · Triko</div></div>
+            <span class="k-fiyat">799 ₺</span>
+          </div>
+        </button>
+        <a class="k-dm" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener"
+           data-dm="Merhaba, Erkek Triko Kazak hakkında bilgi almak istiyorum.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
+          </svg>
+          <span>Kazak için DM at</span>
+        </a>
+      </div>
+      <div class="kart" id="urun-erkek-hirka" data-fiyat="899" data-k="erkek triko" data-ad="Erkek Hırka" data-tur="Erkek · Triko" data-foto="img/hd/p-erkek-hirka.jpg">
+        <button class="k-btn" type="button" aria-label="Erkek Hırka büyüt">
+          <div class="kutu"><img src="img/hd/p-erkek-hirka.jpg" alt="Erkek hırka" loading="lazy" decoding="async"></div>
+          <div class="k-alt">
+            <div><h3>Erkek Hırka</h3><div class="tur">Erkek · Triko</div></div>
+            <span class="k-fiyat">899 ₺</span>
+          </div>
+        </button>
+        <a class="k-dm" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener"
+           data-dm="Merhaba, Erkek Hırka hakkında bilgi almak istiyorum.">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 21l1.9-4.6A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z"/>
+          </svg>
+          <span>Hırka için DM at</span>
+        </a>
+      </div>
+      <!-- YENI-URUN -->
+    </div>
+  </section>
+
+  <section class="kap magaza" id="magaza">
+    <div class="magaza-ic">
+      <div class="magaza-ust">
+        <h2>Deneyerek alın.</h2>
+      </div>
+      <figure class="magaza-foto">
+        <img src="img/hd/magaza-band.jpg" alt="ZHR Giyim mağazası, Torbalı">
+      </figure>
+      <div class="magaza-bilgi">
+        <div class="satir">
+          <span class="k">Adres</span>
+          <span class="v">Erdinç Tekirli Cad. No:6<br>Sarraflar sokağının karşısı · Torbalı</span>
+        </div>
+        <div class="satir">
+          <span class="k">Çalışma</span>
+          <span class="v saat">09:00 — 21:00</span>
+        </div>
+        <div class="satir">
+          <span class="k">Instagram</span>
+          <span class="v">@zhr.torbali</span>
+        </div>
+        <a class="git" href="https://www.google.com/maps/dir/?api=1&amp;destination=ZHR+Giyim+Torbal%C4%B1+%C4%B0zmir" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/>
+          </svg>
+          Yol tarifi
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="kap f-ic">
+    <span>© 2026 ZHR Giyim · Torbalı, İzmir</span>
+    <div class="f-sag">
+      <a href="#katalog">Koleksiyon</a>
+      <a href="#magaza">Mağaza</a>
+      <a href="https://www.instagram.com/zhr.torbali" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</footer>
+<div id="buyut">
+  <button class="lb-geri kapa" type="button" aria-label="Geri dön">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    <span>Geri</span>
+  </button>
+  <button class="kapa" aria-label="Kapat">&times;</button>
+  <div class="govde">
+    <div class="govde-ust">
+    <div class="b-foto-kap">
+      <div class="b-serit" id="b-serit"></div>
+      <div class="b-noktalar" id="b-noktalar"></div>
+    </div>
+    <div class="lb-yan">
+      <h3 id="b-ad">Ürün</h3>
+      <div class="tur" id="b-tur"></div>
+      <div class="fiyat" id="b-fiyat" hidden></div>
+      <p class="not">Mağazada deneyebilirsiniz. Fiyat ve beden için DM atın.</p>
+      <a class="k-dm" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener"><span>DM'den sor &rarr;</span></a>
+    </div>
+    </div>
+    <div class="b-benzer" id="b-benzer" hidden>
+      <span class="b-benzer-bas">Benzer ürünler</span>
+      <div class="b-benzer-liste" id="b-benzer-liste"></div>
+    </div>
+  </div>
+</div>
+
+<div id="sinema" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Ürün videosu">
+  <div class="sn-zemin" id="sn-zemin"></div>
+  <div class="sn-ust">
+    <span class="sn-marka">ZHR</span>
+    <span class="sn-ad" id="sn-ad"></span>
+    <span class="sn-sayac" id="sn-sayac"></span>
+    <button class="sn-kapa" id="sn-kapa" type="button" aria-label="Kapat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sn-sahne" id="sn-sahne">
+    <video id="sn-video" playsinline preload="metadata" loop></video>
+    <div class="sn-yuk" id="sn-yuk"></div>
+    <button class="sn-orta" id="sn-orta" type="button" aria-label="Oynat">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <button class="sn-gez geri" id="sn-geri" type="button" aria-label="Önceki video">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="sn-gez ileri" id="sn-ileri" type="button" aria-label="Sonraki video">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="sn-alt">
+    <button class="sn-dugme" id="sn-oynat" type="button" aria-label="Oynat ya da duraklat">
+      <svg id="sn-ikon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+    <span class="sn-sure" id="sn-sure">0:00</span>
+    <div class="sn-cubuk" id="sn-cubuk" role="slider" tabindex="0" aria-label="Video ilerlemesi" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="sn-dolu"></i></div>
+    <span class="sn-sure" id="sn-toplam">0:00</span>
+    <button class="sn-dugme" id="sn-ses" type="button" aria-label="Sesi aç">
+      <svg id="sn-ses-ikon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>
+    </button>
+    <button class="sn-dugme sn-tam" id="sn-tam" type="button" aria-label="Tam ekran">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>
+    </button>
+  </div>
+</div>
+
+<div id="story" aria-hidden="true">
+  <div class="s-ic">
+    <div class="s-barlar" id="s-barlar"></div>
+    <button class="s-kapa" aria-label="Kapat">&times;</button>
+    <button class="s-ses" id="s-ses" type="button" hidden>Sesi aç</button>
+    <div class="s-ust">
+      <img src="img/hikaye-kapak.jpg" alt="ZHR Giyim">
+      <span>@zhr.torbali</span>
+    </div>
+    <div class="s-foto">
+      <img id="s-img" src="img/hd/f1.jpg" alt="">
+      <video id="s-video" muted playsinline preload="metadata" hidden></video>
+    </div>
+    <div class="s-alt" id="s-alt">
+      <strong id="s-baslik"></strong>
+      <p id="s-metin"></p>
+      <a id="s-baglanti" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener">Bunun için DM at &rarr;</a>
+    </div>
+    <div class="s-zona sol" id="s-geri"></div>
+    <div class="s-zona sag" id="s-ileri"></div>
+  </div>
+</div>
+
+<script>
+  const bas = document.getElementById('bas');
+  const araKatman = document.getElementById('ara');
+  const cizgi = () => bas.classList.toggle('dolu',
+    window.scrollY > 90 || (araKatman && araKatman.classList.contains('acik')));
+  cizgi(); window.addEventListener('scroll', cizgi, {passive:true});
+
+  // Instagram akışı: son 15 gönderi. Bağlantı gelene kadar yerel kareler.
+  const URUN_TEST = new URLSearchParams(location.search).get('v') === 'urun';
+  if (URUN_TEST) document.documentElement.classList.add('urun-mod');
+  const SLAYTLAR = URUN_TEST
+    ? ['p-kazak', 'p-kaban-kahve', 'p-kaban-gri', 'p-hirka'].map(f => ({ f: f, urun: true }))
+    : [
+        { f: 'f1' }, { f: 'p-kazak', urun: true },
+        { f: 'f7' }, { f: 'p-kaban-kahve', urun: true },
+        { f: 'f6' }, { f: 'p-kaban-gri', urun: true },
+        { f: 'f8' }, { f: 'p-hirka', urun: true },
+        { f: 'f3' }
+      ];
+  const GONDERILER = SLAYTLAR.map(x => 'img/hd/' + x.f + '.jpg');
+  const KUNYE = [
+    { ad: 'Triko Kazak', tur: 'Triko · 5 renk', dm: 'Merhaba, triko kazak için bilgi alabilir miyim?' },
+    { ad: 'Kürk Detaylı Kaban', tur: 'Dış giyim · 3 renk', dm: 'Merhaba, kürk detaylı kaban için bilgi alabilir miyim?' },
+    { ad: 'Gri Kaban', tur: 'Dış giyim · 2 renk', dm: 'Merhaba, gri kaban için bilgi alabilir miyim?' },
+    { ad: 'Bordo Hırka', tur: 'Triko · 4 renk', dm: 'Merhaba, bordo hırka için bilgi alabilir miyim?' }
+  ];
+  const kunye = document.getElementById('kunye');
+
+  function kunyeYaz(i, kn) {
+    if (!kn[i]) return;
+    document.getElementById('k-ad').textContent = kn[i].ad;
+    document.getElementById('k-tur').textContent = kn[i].tur;
+    document.getElementById('k-dm').dataset.dm = kn[i].dm || '';
+  }
+
+  async function slaytBasla() {
+    let sl = SLAYTLAR, kn = KUNYE;
+    try {
+      const cevap = await fetch('vitrin.json?t=' + Date.now(), { cache: 'no-store' });
+      if (cevap.ok) {
+        const v = await cevap.json();
+        if (Array.isArray(v.kayan) && v.kayan.length) {
+          sl = v.kayan.map(x => ({ p: x.foto, urun: !!x.ad }));
+          kn = v.kayan.map(x => ({ ad: x.ad || '', tur: x.tur || '', dm: x.dm || '' }));
+        }
+      }
+    } catch (e) { /* vitrin.json yoksa yerel kareler */ }
+
+    const slayt = document.getElementById('slayt');
+    const noktalar = document.getElementById('noktalar');
+    const yol = (x) => x.p || ('img/hd/' + x.f + '.jpg');
+
+    slayt.innerHTML = sl.map((x, i) =>
+      '<img src="' + yol(x) + '" alt="ZHR — ' + (x.urun ? 'ürün fotoğrafı' : 'mağaza fotoğrafı') +
+      '" class="' + (x.urun ? 'urun ' : '') + (i === 0 ? 'aktif' : '') + '">').join('');
+    noktalar.innerHTML = sl.map((_, i) =>
+      '<button class="' + (i === 0 ? 'aktif' : '') + '" aria-label="' + (i + 1) + '. fotoğraf"></button>').join('');
+    slayt.parentElement.classList.toggle('urun', !!sl[0].urun);
+    kunyeYaz(0, kn);
+
+    const fotolar = [...slayt.children];
+    const noktaBtns = [...noktalar.children];
+    let sI = 0, sZaman = null, sAra = null;
+
+    function sGoster(n) {
+      clearTimeout(sZaman); clearTimeout(sAra);
+      const hedef = (n + fotolar.length) % fotolar.length;
+      if (hedef === sI) return;
+      fotolar[sI].classList.remove('aktif');
+      sAra = setTimeout(() => {
+        const f = fotolar[hedef];
+        f.style.animation = 'none';
+        void f.offsetWidth;
+        f.style.animation = '';
+        f.classList.add('aktif');
+        sI = hedef;
+        slayt.parentElement.classList.toggle('urun', !!sl[sI].urun);
+        bas.classList.toggle('zemin-acik', !!sl[sI].urun);
+        kunyeYaz(sI, kn);
+        noktaBtns.forEach((b, i) => b.classList.toggle('aktif', i === sI));
+      }, 320);
+      sZaman = setTimeout(() => {
+        if (!document.hidden && window.scrollY < window.innerHeight * 0.9) sGoster(sI + 1);
+        else sZaman = setTimeout(() => sGoster(sI + 1), 5000);
+      }, 5000);
+    }
+    noktaBtns.forEach((b, i) => b.addEventListener('click', () => sGoster(i)));
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) sZaman = setTimeout(() => sGoster(1), 5000);
+  }
+
+  slaytBasla();
+
+  const kartlar = [...document.querySelectorAll('.kart')];
+  const bos = document.getElementById('ara-bos');
+  let secim = { kisi: null, tur: null }, sorgu = '';
+
+  function kisiUyar(etiketler) {
+    if (!secim.kisi) return true;
+    if (secim.kisi === 'unisex') return etiketler.includes('unisex');
+    return etiketler.includes(secim.kisi) || etiketler.includes('unisex');
+  }
+
+  function suz() {
+    const q = sorgu.trim().toLocaleLowerCase('tr');
+    let gorunen = 0;
+    kartlar.forEach(k => {
+      const etiketler = k.dataset.k.split(' ');
+      const filtreOk = kisiUyar(etiketler) &&
+                       (!secim.tur || etiketler.includes(secim.tur));
+      const metin = (k.dataset.ad + ' ' + k.dataset.tur).toLocaleLowerCase('tr');
+      const gorunur = filtreOk && (!q || metin.includes(q));
+      k.classList.toggle('gizli', !gorunur);
+      if (gorunur) gorunen++;
+    });
+    bos.hidden = gorunen > 0;
+    urunSayi.textContent = gorunen + ' ürün';
+  }
+
+  const panel = document.getElementById('filtre-panel');
+  const filtreAc = document.getElementById('filtre-ac');
+  const rozet = document.getElementById('filtre-rozet');
+  const urunSayi = document.getElementById('urun-sayi');
+  const aktifKutu = document.getElementById('aktif-filtreler');
+  const ADLAR = {
+    kadin: 'Kadın', erkek: 'Erkek', unisex: 'Ortak',
+    tesettur: 'Tesettür', triko: 'Triko', dis: 'Dış giyim', spor: 'Spor'
+  };
+
+  function pilBoy() {
+    document.querySelectorAll('.pil').forEach(p => {
+      p.classList.toggle('secili', (secim[p.dataset.g] || '') === p.dataset.f);
+    });
+  }
+
+  function durumBoy() {
+    const adet = (secim.kisi ? 1 : 0) + (secim.tur ? 1 : 0);
+    rozet.hidden = adet === 0;
+    rozet.textContent = adet;
+    const secililer = ['kisi', 'tur'].filter(g => secim[g]);
+    aktifKutu.innerHTML = secililer.map(g =>
+      '<button class="af" type="button" data-g="' + g + '" aria-label="' + ADLAR[secim[g]] + ' filtresini kaldır">' +
+      ADLAR[secim[g]] +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'
+    ).join('');
+    aktifKutu.hidden = secililer.length === 0;
+  }
+
+  function uygula() { durumBoy(); suz(); }
+
+  function panelAc(acik) {
+    panel.classList.toggle('acik', acik);
+    panel.setAttribute('aria-hidden', String(!acik));
+    filtreAc.setAttribute('aria-expanded', String(acik));
+    document.body.style.overflow = acik ? 'hidden' : '';
+    if (acik) document.getElementById('filtre-kapat').focus();
+  }
+
+  filtreAc.addEventListener('click', () => panelAc(true));
+  document.getElementById('filtre-kapat').addEventListener('click', () => { panelAc(false); filtreAc.focus(); });
+  document.getElementById('filtre-uygula').addEventListener('click', () => { panelAc(false); filtreAc.focus(); });
+  document.getElementById('filtre-temizle').addEventListener('click', () => {
+    secim = { kisi: null, tur: null };
+    turPilleriBoy(); pilBoy(); uygula();
+  });
+  panel.addEventListener('click', (e) => {
+    if (e.target === panel) panelAc(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel.classList.contains('acik')) { panelAc(false); filtreAc.focus(); }
+  });
+  const KISI_ETIKET = ['kadin', 'erkek', 'unisex'];
+  const TUR_ONCE = ['triko', 'dis', 'tesettur', 'spor'];
+  const turKabi = document.getElementById('piller-tur');
+
+  function turAdlari() {
+    const harita = new Map();
+    kartlar.forEach(k => {
+      const etiket = (k.dataset.tur || '').split('·')[0].trim();
+      k.dataset.k.split(' ').forEach(t => {
+        if (KISI_ETIKET.includes(t) || harita.has(t)) return;
+        harita.set(t, ADLAR[t] || etiket || t);
+      });
+    });
+    return harita;
+  }
+
+  function turPilleriBoy() {
+    const uniseksVar = kartlar.some(k => k.dataset.k.split(' ').includes('unisex'));
+    const uPil = document.querySelector('#piller-kisi .pil[data-f="unisex"]');
+    if (uPil) uPil.hidden = !uniseksVar;
+    if (!uniseksVar && secim.kisi === 'unisex') secim.kisi = null;
+
+    const adlar = turAdlari();
+    const varOlan = new Set();
+    kartlar.forEach(k => {
+      const e = k.dataset.k.split(' ');
+      if (!kisiUyar(e)) return;
+      e.forEach(t => { if (adlar.has(t)) varOlan.add(t); });
+    });
+    if (secim.tur && !varOlan.has(secim.tur)) secim.tur = null;
+    const sirali = [
+      ...TUR_ONCE.filter(t => varOlan.has(t)),
+      ...[...varOlan].filter(t => !TUR_ONCE.includes(t)).sort()
+    ];
+    turKabi.innerHTML = '<button class="pil" type="button" data-g="tur" data-f="">Hepsi</button>' +
+      sirali.map(t => '<button class="pil" type="button" data-g="tur" data-f="' + t + '">' + adlar.get(t) + '</button>').join('');
+    pilBoy();
+  }
+
+  panel.addEventListener('click', (e) => {
+    const p = e.target.closest('.pil');
+    if (!p) return;
+    secim[p.dataset.g] = p.dataset.f || null;
+    if (p.dataset.g === 'kisi') turPilleriBoy();
+    pilBoy(); uygula();
+  });
+  turPilleriBoy();
+  suz();
+  aktifKutu.addEventListener('click', (e) => {
+    const b = e.target.closest('.af');
+    if (!b) return;
+    secim[b.dataset.g] = null;
+    pilBoy(); uygula();
+  });
+  const ara = document.getElementById('ara');
+  const araBtn = document.getElementById('ara-btn');
+  const araGirdi = document.getElementById('ara-girdi');
+  function araAc(acik) {
+    ara.classList.toggle('acik', acik);
+    araBtn.setAttribute('aria-expanded', acik);
+    document.getElementById('bas').classList.toggle('dolu', acik || window.scrollY > 90);
+    if (acik) setTimeout(() => araGirdi.focus(), 220);
+    else if (!sorgu) araGirdi.value = '';
+  }
+  araBtn.addEventListener('click', () => araAc(!ara.classList.contains('acik')));
+  document.getElementById('ara-kapat').addEventListener('click', () => araAc(false));
+  araGirdi.addEventListener('input', () => {
+    sorgu = araGirdi.value;
+    suz();
+    if (sorgu && document.getElementById('katalog').getBoundingClientRect().top > window.innerHeight - 120) {
+      document.getElementById('katalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') araAc(false);
+    if (e.key === '/' && document.activeElement !== araGirdi) { e.preventDefault(); araAc(true); }
+  });
+
+  const buyut = document.getElementById('buyut');
+  let acikKart = null;
+
+  function goster(k) {
+    document.querySelectorAll('.kart').forEach(x => x.classList.remove('secili'));
+    acikKart = k;
+    if (window.zhrSay && k.id) zhrSay('u-' + k.id, true);
+    k.classList.add('secili');
+    const serit = document.getElementById('b-serit');
+    const noktalar = document.getElementById('b-noktalar');
+    const medya = (k.dataset.fotolar || k.dataset.foto || '').split(',').map((y) => y.trim()).filter(Boolean);
+    const videoMu = (y) => /\.(mp4|webm|mov)$/i.test(y);
+    const altAd = (k.dataset.ad || '').replace(/"/g, '&quot;');
+    const zemin = (y) => `<div class="b-zemin" style="background-image:url('${y}')"></div>`;
+    serit.innerHTML = medya.map((y, i) => videoMu(y)
+      ? `<div class="b-slayt">${videoMu(medya[0]) ? '' : zemin(medya[0])}<video src="${y}" poster="${videoMu(medya[0]) ? '' : medya[0]}" muted loop playsinline preload="none"></video></div>`
+      : `<div class="b-slayt">${zemin(y)}<img src="${y}" alt="${altAd} ${i + 1}"></div>`).join('');
+    noktalar.innerHTML = medya.length > 1
+      ? medya.map((_, i) => `<button type="button" aria-label="${i + 1}. görsel"${i === 0 ? ' class="aktif"' : ''}></button>`).join('')
+      : '';
+    serit.scrollLeft = 0;
+    serit.querySelectorAll('video').forEach((v) => videoGozlem && videoGozlem.observe(v));
+    document.getElementById('b-ad').textContent = k.dataset.ad;
+    document.getElementById('b-tur').textContent = k.dataset.tur;
+    const bf = document.getElementById('b-fiyat');
+    const fiyatHam = k.dataset.fiyat;
+    bf.hidden = !fiyatHam;
+    bf.textContent = fiyatHam ? Number(fiyatHam).toLocaleString('tr-TR') + ' ₺' : '';
+    const bSayfa = document.getElementById('b-sayfa');
+    if (bSayfa) bSayfa.href = 'urun-detay.html?id=' + encodeURIComponent(k.id);
+    document.querySelector('#buyut .lb-yan .not').textContent = fiyatHam
+      ? 'Beden için DM atın.'
+      : 'Fiyat ve beden için DM atın.';
+    benzerKur(k);
+    boyutla();
+  }
+  function ac(k) {
+    goster(k);
+    buyut.classList.add('acik');
+    buyut.scrollTop = 0;
+    boyutla();
+  }
+  const videoGozlem = 'IntersectionObserver' in window ? new IntersectionObserver((girisler) => {
+    girisler.forEach((g) => {
+      const v = g.target;
+      if (g.isIntersecting && !document.hidden) { if (v.paused) v.play().catch(() => {}); }
+      else if (!v.paused) v.pause();
+    });
+  }, { threshold: 0.35 }) : null;
+
+  const kapa = () => {
+    buyut.classList.remove('acik');
+    document.querySelectorAll('#b-serit video').forEach((v) => v.pause());
+    document.querySelectorAll('.kart').forEach(x => x.classList.remove('secili'));
+  };
+  const bSerit = document.getElementById('b-serit');
+  const bNoktalar = document.getElementById('b-noktalar');
+  const bNoktaGuncelle = () => {
+    if (!bSerit || !bNoktalar) return;
+    const i = Math.round(bSerit.scrollLeft / Math.max(1, bSerit.clientWidth));
+    [...bNoktalar.children].forEach((b, j) => b.classList.toggle('aktif', j === i));
+  };
+  bNoktalar.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const i = [...bNoktalar.children].indexOf(b);
+    bSerit.scrollTo({ left: i * bSerit.clientWidth, behavior: 'smooth' });
+  });
+  bSerit.addEventListener('scroll', bNoktaGuncelle, { passive: true });
+
+  const bBenzer = document.getElementById('b-benzer');
+  const bBenzerListe = document.getElementById('b-benzer-liste');
+  const CINSIYET = ['kadin', 'erkek', 'unisex'];
+  function benzerKur(k) {
+    const turler = (k.dataset.k || '').split(' ').filter((t) => t && !CINSIYET.includes(t));
+    const digerleri = kartlar.filter((x) => x !== k);
+    const ayni = digerleri.filter((x) => x.dataset.k.split(' ').some((t) => turler.includes(t)));
+    const secim = (ayni.length ? ayni : digerleri).slice(0, 8);
+    bBenzer.hidden = secim.length === 0;
+    bBenzerListe.innerHTML = secim.map((x) => `
+      <button class="b-mini" type="button" data-id="${x.id}">
+        <img src="${x.dataset.foto}" alt="${(x.dataset.ad || '').replace(/"/g, '&quot;')}" loading="lazy">
+        <span>${x.dataset.ad}</span>
+        ${x.dataset.fiyat ? `<em>${Number(x.dataset.fiyat).toLocaleString('tr-TR')} ₺</em>` : ''}
+      </button>`).join('');
+  }
+  bBenzerListe.addEventListener('click', (e) => {
+    const b = e.target.closest('.b-mini');
+    if (!b) return;
+    const kart = document.getElementById(b.dataset.id);
+    if (!kart) return;
+    goster(kart);
+    buyut.scrollTop = 0;
+    bSerit.scrollIntoView({ block: 'nearest' });
+  });
+
+  const bKap = document.querySelector('.b-foto-kap');
+  const bGovde = document.querySelector('.govde');
+  function boyutla() {
+    if (!buyut.classList.contains('acik')) return;
+    const ilk = document.querySelector('#b-serit img') || document.querySelector('#b-serit video');
+    if (!ilk) return;
+    const en = ilk.naturalWidth || ilk.videoWidth || 0;
+    const boy = ilk.naturalHeight || ilk.videoHeight || 0;
+    if (window.innerWidth <= 900) {
+      bKap.style.width = '100%';
+      bKap.style.height = 'auto';
+      bGovde.style.width = '';
+      if (!en || !boy) ilk.addEventListener(ilk.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', boyutla, { once: true });
+      return;
+    }
+    if (!en || !boy) {
+      // video meta verisi gelene kadar 4:5'lik geçici çerçeve — modal sıfırdan büyümesin
+      const gYan = 300;
+      const gKap = Math.min(window.innerWidth - 56, 1100);
+      const gAlt = bBenzer.hidden ? 0 : bBenzer.offsetHeight;
+      const gYuk = Math.min(window.innerHeight * 0.88, 900) - gAlt - 2;
+      const gGen = Math.max(160, Math.min(gYuk * 0.8, gKap - gYan));
+      bKap.style.width = gGen + 'px';
+      bKap.style.height = Math.min(gYuk, gGen / 0.8) + 'px';
+      bGovde.style.width = Math.min(gKap, gGen + gYan) + 'px';
+      ilk.addEventListener(ilk.tagName === 'VIDEO' ? 'loadedmetadata' : 'load', boyutla, { once: true });
+      return;
+    }
+    const oran = en / boy;
+    const alt = bBenzer.hidden ? 0 : bBenzer.offsetHeight;
+    const yanGen = 300;
+    const kapGen = Math.min(window.innerWidth - 56, 1100);
+    const yuk = Math.min(window.innerHeight * 0.88, 900) - alt - 2;
+    const gen = Math.max(160, Math.min(yuk * oran, kapGen - yanGen));
+    bKap.style.width = gen + 'px';
+    bKap.style.height = Math.min(yuk, gen / oran) + 'px';
+    bGovde.style.width = Math.min(kapGen, gen + yanGen) + 'px';
+  }
+  window.addEventListener('resize', () => { if (buyut.classList.contains('acik')) boyutla(); });
+  document.querySelectorAll('.kutu.kaydirmali').forEach(kutu => {
+    const serit = kutu.querySelector('.serit');
+    const video = kutu.querySelector('video');
+    const noktalar = [...kutu.querySelectorAll('.noktalar-k i')];
+    const guncelle = () => {
+      const i = Math.round(serit.scrollLeft / Math.max(1, serit.clientWidth));
+      noktalar.forEach((n, j) => n.classList.toggle('aktif', j === i));
+      if (!video) return;
+      if (i > 0) { if (video.paused) video.play().catch(() => {}); } else if (!video.paused) video.pause();
+    };
+    serit.addEventListener('scroll', guncelle, { passive: true });
+    guncelle();
+  });
+
+  kartlar.forEach(k => k.querySelector('.k-btn').addEventListener('click', (e) => {
+    const kutu = k.querySelector('.kutu.kaydirmali');
+    if (kutu && e.target.closest('.sayac')) {
+      const serit = kutu.querySelector('.serit');
+      const ileri = serit.scrollLeft < serit.clientWidth / 2;
+      serit.scrollTo({ left: ileri ? serit.clientWidth : 0, behavior: 'smooth' });
+      return;
+    }
+    ac(k);
+  }));
+
+  const slug = (t) => t.replace(/[ıİşŞğĞüÜöÖçÇ]/g, c => ({'ı':'i','İ':'i','ş':'s','Ş':'s','ğ':'g','Ğ':'g','ü':'u','Ü':'u','ö':'o','Ö':'o','ç':'c','Ç':'c'}[c]))
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  function dmMetni(a) {
+    const kart = a.closest('.kart') || (buyut.classList.contains('acik') ? acikKart : null);
+    const ad = kart ? kart.dataset.ad : document.getElementById('k-ad').textContent;
+    const baglanti = kart && kart.dataset.post
+      ? kart.dataset.post
+      : location.origin + location.pathname + '#' + (kart ? kart.id : 'urun-' + slug(ad));
+    return `Merhaba, "${ad}" ürünü için yazıyorum. Ürün: ${baglanti}`;
+  }
+
+  document.querySelectorAll('.k-dm').forEach(a => {
+    a.addEventListener('click', () => {
+      const _k = a.closest('.kart') || (buyut.classList.contains('acik') ? acikKart : null);
+      if (_k && window.zhrSay && _k.id) zhrSay('d-' + _k.id, true);
+      const not = dmMetni(a);
+      if (navigator.clipboard) navigator.clipboard.writeText(not).catch(() => {});
+      const yazi = a.querySelector('span');
+      if (!yazi || a.dataset.eski) return;
+      a.dataset.eski = yazi.textContent;
+      yazi.textContent = 'Mesaj kopyalandı, DM\'e yapıştır';
+      a.classList.add('kopyalandi');
+      setTimeout(() => {
+        yazi.textContent = a.dataset.eski;
+        delete a.dataset.eski;
+        a.classList.remove('kopyalandi');
+      }, 2800);
+    });
+  });
+  function baglantidanAc() {
+    const h = location.hash;
+    if (!h.startsWith('#urun-')) return;
+    const k = document.getElementById(h.slice(1));
+    if (!k || k.classList.contains('gizli')) return;
+    ac(k);
+    k.scrollIntoView({ block: 'center' });
+  }
+  window.addEventListener('hashchange', baglantidanAc);
+  setTimeout(baglantidanAc, 250);
+
+  buyut.addEventListener('click', (e) => {
+    if (e.target === buyut || e.target.closest('.kapa')) return kapa();
+  });
+
+  // Hikâyeler: panelden yayınlanan hikaye/hikaye.json varsa o, yoksa gerçek ürünler.
+  function urunHikayeleri() {
+    const liste = [];
+    document.querySelectorAll('#izgara .kart').forEach((kart) => {
+      if (liste.length >= 10) return;
+      const ad = kart.dataset.ad || '';
+      if (!ad) return;
+      const video = kart.querySelector('.serit video');
+      const foto = kart.dataset.foto || '';
+      const tur = kart.dataset.tur || '';
+      const baglanti = '#' + kart.id;
+      if (video && video.getAttribute('src')) {
+        liste.push({
+          f: video.getAttribute('src'),
+          kapak: video.getAttribute('poster') || foto,
+          tur: 'video', b: ad, m: tur, baglanti, cta: 'Ürüne git →'
+        });
+      } else if (foto) {
+        liste.push({ f: foto, tur: 'resim', b: ad, m: tur, baglanti, cta: 'Ürüne git →' });
+      }
+    });
+    return liste;
+  }
+  const URUN_HIKAYE = urunHikayeleri();
+  let HIKAYE = URUN_HIKAYE.slice();
+  let hImza = '';
+  const hDurum = document.getElementById('h-durum');
+  const hAlt = document.getElementById('h-alt');
+  const hEtiket = document.getElementById('h-etiket');
+  const story = document.getElementById('story');
+  const sImg = document.getElementById('s-img');
+  const sVideo = document.getElementById('s-video');
+  const sBar = document.getElementById('s-barlar');
+  const sAlt = document.getElementById('s-alt');
+  const sBaglanti = document.getElementById('s-baglanti');
+  const halkaImg = document.getElementById('halka-img');
+  const halkaYazi = document.getElementById('halka-yazi');
+  const hRozet = document.getElementById('h-rozet');
+  const DM_BAGLANTI = 'https://ig.me/m/zhr.torbali';
+  let hSira = 0, hZaman = null;
+
+
+  function halkaBoyala() {
+    if (!HIKAYE.length) return;
+    hRozet.textContent = HIKAYE.length;
+    hRozet.hidden = false;
+  }
+
+  async function hikayeleriYukle() {
+    if (document.getElementById('story').classList.contains('acik')) return;
+    try {
+      const cevap = await fetch('hikaye/hikaye.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!cevap.ok) return;
+      const veri = await cevap.json();
+      const liste = (veri.hikayeler || []).filter((h) => h && h.dosya);
+      const imza = liste.map((h) => h.dosya).join('|');
+      if (imza === hImza) return;
+      hImza = imza;
+      if (liste.length) {
+        HIKAYE = liste.map((h) => ({
+          f: h.dosya,
+          kapak: h.kapak || '',
+          tur: h.tur === 'video' ? 'video' : 'resim',
+          canli: true,
+          baglanti: h.baglanti || DM_BAGLANTI,
+          cta: h.baglanti ? 'Devamı →' : 'Bunun için DM at →',
+          b: h.baslik || ('@' + (veri.hesap || 'zhr.torbali')),
+          m: h.metin || ''
+        }));
+        hDurum.innerHTML = '<i class="canli"></i>@' + (veri.hesap || 'zhr.torbali') + ' hikâyeleri · canlı';
+        hAlt.textContent = "Instagram'a gitmeden, burada izle.";
+        hEtiket.textContent = 'Hikayeler · canlı';
+      } else {
+        HIKAYE = URUN_HIKAYE.slice();
+        hDurum.textContent = 'Mağazanın hikâyeleri burada oynuyor.';
+        hAlt.textContent = "Dokun, Instagram'a gitmeden izle.";
+        hEtiket.textContent = 'Hikayeler';
+      }
+      halkaBoyala();
+    } catch (e) { /* çevrimdışı ya da henüz hikâye yok */ }
+  }
+
+  function hGoster(n) {
+    clearTimeout(hZaman);
+    hSira = (n + HIKAYE.length) % HIKAYE.length;
+    const h = HIKAYE[hSira];
+    const video = h.tur === 'video';
+    sVideo.pause();
+    sImg.hidden = video;
+    sVideo.hidden = !video;
+    const sesDugme = document.getElementById('s-ses');
+    if (sesDugme) sesDugme.hidden = true;
+    if (video) {
+      sVideo.src = h.f;
+      if (h.kapak) sVideo.poster = h.kapak; else sVideo.removeAttribute('poster');
+      sVideo.muted = false;
+      sVideo.play().catch(() => {
+        sVideo.muted = true;
+        if (sesDugme) sesDugme.hidden = false;
+        sVideo.play().catch(() => {});
+      });
+    } else {
+      sImg.src = h.f;
+      sImg.alt = h.b || 'Hikaye';
+    }
+    document.getElementById('s-baslik').textContent = h.b || '';
+    document.getElementById('s-metin').textContent = h.m || '';
+    sAlt.classList.toggle('sade', !!h.canli);
+    sBaglanti.href = h.baglanti || DM_BAGLANTI;
+    sBaglanti.textContent = h.cta || 'Bunun için DM at →';
+    sBar.innerHTML = HIKAYE.map((_, i) =>
+      '<i class="' + (i < hSira ? 'biten' : (i === hSira ? 'aktif' : '')) + '"><b></b></i>').join('');
+    const cubuk = sBar.querySelector('i.aktif b');
+    if (video) {
+      if (cubuk) cubuk.style.animationPlayState = 'paused';
+      sVideo.addEventListener('loadedmetadata', () => {
+        const sure = isFinite(sVideo.duration) && sVideo.duration > 0 ? sVideo.duration : 8;
+        if (cubuk) {
+          cubuk.style.animationDuration = sure + 's';
+          cubuk.style.animationPlayState = 'running';
+        }
+        hZaman = setTimeout(() => hGoster(hSira + 1), sure * 1000);
+      }, { once: true });
+    } else {
+      hZaman = setTimeout(() => hGoster(hSira + 1), 5000);
+    }
+    if (HIKAYE.length > 1) {
+      const sonraki = HIKAYE[(hSira + 1) % HIKAYE.length];
+      if (sonraki.tur === 'video') {
+        const on = document.createElement('video');
+        on.preload = 'metadata';
+        on.src = sonraki.f;
+      } else {
+        const on = new Image();
+        on.src = sonraki.f;
+      }
+    }
+  }
+
+  let hAtla = 0;
+  const hBozuk = (oge) => {
+    if (oge.hidden) return;
+    if (hAtla >= HIKAYE.length) { hKapat(); return; }
+    hAtla += 1;
+    hGoster(hSira + 1);
+  };
+  sImg.addEventListener('error', () => hBozuk(sImg));
+  sVideo.addEventListener('error', () => hBozuk(sVideo));
+  sImg.addEventListener('load', () => { hAtla = 0; });
+
+  function hAc(n) {
+    hAtla = 0;
+    story.classList.add('acik');
+    story.setAttribute('aria-hidden', 'false');
+    if (!(history.state && history.state.hikaye)) history.pushState({ hikaye: true }, '', location.href);
+    hGoster(n);
+  }
+  function hKapat(geri) {
+    clearTimeout(hZaman);
+    sVideo.pause();
+    const acikti = story.classList.contains('acik');
+    story.classList.remove('acik');
+    story.setAttribute('aria-hidden', 'true');
+    if (!geri && acikti && history.state && history.state.hikaye) history.back();
+  }
+  window.addEventListener('popstate', () => {
+    if (story.classList.contains('acik')) hKapat(true);
+  });
+
+
+  halkaBoyala();
+  setInterval(() => { if (!document.hidden) hikayeleriYukle(); }, 120000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) hikayeleriYukle(); });
+  document.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => hAc(+b.dataset.i)));
+  hikayeleriYukle();
+  sBaglanti.addEventListener('click', (e) => {
+    const hedef = sBaglanti.getAttribute('href') || '';
+    if (hedef.charAt(0) !== '#') return;
+    e.preventDefault();
+    hKapat(true);
+    const kart = document.querySelector(hedef);
+    if (kart && kart.id) location.href = 'urun-detay.html?id=' + encodeURIComponent(kart.id);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!story.classList.contains('acik')) return;
+    if (e.key === 'Escape') { hKapat(); return; }
+    if (e.key === 'ArrowRight') { e.preventDefault(); hGoster(hSira + 1); return; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); hGoster(hSira - 1); }
+  });
+
+  document.getElementById('s-ses').addEventListener('click', (e) => {
+    e.stopPropagation();
+    sVideo.muted = false;
+    sVideo.volume = 1;
+    sVideo.play().catch(() => {});
+    e.currentTarget.hidden = true;
+  });
+  let hDokunX = null, hDokunY = null, hKaydi = false;
+  story.addEventListener('touchstart', (e) => {
+    const t = e.changedTouches[0];
+    hDokunX = t.clientX; hDokunY = t.clientY; hKaydi = false;
+  }, { passive: true });
+  story.addEventListener('touchmove', (e) => {
+    if (hDokunX === null) return;
+    const t = e.changedTouches[0];
+    if (Math.abs(t.clientX - hDokunX) > 12) hKaydi = true;
+  }, { passive: true });
+  story.addEventListener('touchend', (e) => {
+    if (hDokunX === null) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - hDokunX, dy = t.clientY - hDokunY;
+    hDokunX = null;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy)) return;
+    hGoster(hSira + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  const hZon = (yon) => () => { if (hKaydi) { hKaydi = false; return; } hGoster(hSira + yon); };
+  document.getElementById('s-geri').addEventListener('click', hZon(-1));
+  document.getElementById('s-ileri').addEventListener('click', hZon(1));
+  story.querySelector('.s-kapa').addEventListener('click', hKapat);
+  story.addEventListener('click', (e) => { if (e.target === story) hKapat(); });
+
+  let dokunX = 0;
+  story.addEventListener('touchstart', e => { dokunX = e.touches[0].clientX; }, {passive:true});
+  story.addEventListener('touchend', e => {
+    const d = e.changedTouches[0].clientX - dokunX;
+    if (Math.abs(d) > 50) hGoster(hSira + (d < 0 ? 1 : -1));
+  }, {passive:true});
+
+  document.addEventListener('keydown', (e) => {
+    if (story.classList.contains('acik')) {
+      if (e.key === 'Escape') hKapat();
+      if (e.key === 'ArrowLeft') hGoster(hSira - 1);
+      if (e.key === 'ArrowRight') hGoster(hSira + 1);
+      return;
+    }
+    if (!buyut.classList.contains('acik')) return;
+    if (e.key === 'Escape') kapa();
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      const s2 = document.getElementById('b-serit');
+      if (s2) s2.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * s2.clientWidth, behavior: 'smooth' });
+    }
+  });
+</script>
+<script>
+(() => {
+  const NS = 'zhr-torbali';
+  const G = () => new Date().toISOString().slice(0, 10);
+  const sayilir = () => {
+    if (/HeadlessChrome|bot|crawler|spider|preview|facebookexternalhit/i.test(navigator.userAgent)) return false;
+    if (/[?&](test|onizleme)=1\b/.test(location.search)) return false;
+    try { if (sessionStorage.getItem('zhr-panel') === '1') return false; } catch (e) {}
+    return true;
+  };
+  window.zhrSay = (anahtar, tekil) => {
+    if (!sayilir()) return;
+    if (tekil) {
+      try { if (sessionStorage.getItem('z-' + anahtar)) return; sessionStorage.setItem('z-' + anahtar, '1'); } catch (e) {}
+    }
+    fetch(`https://abacus.jasoncameron.dev/hit/${NS}/${anahtar}`, { mode: 'cors', keepalive: true }).catch(() => {});
+  };
+  const sayfa = location.pathname.includes('kadin') ? 'kadin'
+    : location.pathname.includes('erkek') ? 'erkek' : 'ana';
+  zhrSay('g-' + G());
+  zhrSay('k-' + sayfa);
+  try {
+    const k = 'zhr-t-' + G();
+    if (!localStorage.getItem(k)) { localStorage.setItem(k, '1'); zhrSay('t-' + G()); }
+  } catch (e) {}
+})();
+</script>
+<script>
+(() => {
+  const k = document.getElementById('sinema');
+  if (!k) return;
+  const video = document.getElementById('sn-video');
+  const ad = document.getElementById('sn-ad');
+  const yuk = document.getElementById('sn-yuk');
+  const orta = document.getElementById('sn-orta');
+  const ikon = document.getElementById('sn-ikon');
+  const sesDugme = document.getElementById('sn-ses');
+  const sesIkon = document.getElementById('sn-ses-ikon');
+  const cubuk = document.getElementById('sn-cubuk');
+  const dolu = document.getElementById('sn-dolu');
+  const sure = document.getElementById('sn-sure');
+  const toplam = document.getElementById('sn-toplam');
+  const zemin = document.getElementById('sn-zemin');
+  const sahne = document.getElementById('sn-sahne');
+  const geriBtn = document.getElementById('sn-geri');
+  const ileriBtn = document.getElementById('sn-ileri');
+  const sayacEl = document.getElementById('sn-sayac');
+  const OYNAT = 'M8 5v14l11-7z';
+  const DURAKLAT = 'M7 5h4v14H7zM13 5h4v14h-4z';
+  let acik = false;
+  let liste = [];
+  let sira = 0;
+
+  const bicim = (s) => {
+    s = Math.max(0, Math.floor(Number(s) || 0));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  };
+
+  const dugmeleriYaz = () => {
+    const oynuyor = !video.paused && !video.ended;
+    ikon.innerHTML = '<path d="' + (oynuyor ? DURAKLAT : OYNAT) + '"/>';
+    orta.classList.toggle('gorun', !oynuyor);
+    const sesli = !video.muted && video.volume > 0;
+    sesDugme.setAttribute('aria-label', sesli ? 'Sesi kapat' : 'Sesi aç');
+    sesIkon.style.opacity = sesli ? '1' : '.55';
+  };
+
+  const arkaPlanDurdur = () => {
+    document.querySelectorAll('.kart video').forEach((v) => {
+      if (!v.paused) { v.dataset.snDevam = '1'; v.pause(); }
+    });
+    const lb = document.querySelector('#b-serit video');
+    if (lb && !lb.paused) { lb.dataset.snDevam = '1'; lb.pause(); }
+  };
+
+  const arkaPlanSurdur = () => {
+    const lb = document.querySelector('#b-serit video');
+    const buyut = document.getElementById('buyut');
+    if (lb && lb.dataset.snDevam && buyut && buyut.classList.contains('acik')) {
+      delete lb.dataset.snDevam;
+      lb.play().catch(() => {});
+    }
+  };
+
+  const videoListesi = () => [...document.querySelectorAll('.kart')]
+    .map((kart) => {
+      const v = kart.querySelector('video');
+      if (!v) return null;
+      const kaynak = v.getAttribute('src') || v.currentSrc;
+      if (!kaynak) return null;
+      return {
+        src: kaynak,
+        poster: v.getAttribute('poster') || kart.dataset.foto || '',
+        ad: kart.dataset.ad || ''
+      };
+    })
+    .filter(Boolean);
+
+  function sirayiYukle() {
+    const oge = liste[sira];
+    if (!oge) return;
+    ad.textContent = oge.ad;
+    sayacEl.textContent = liste.length > 1 ? (sira + 1) + ' / ' + liste.length : '';
+    zemin.style.backgroundImage = oge.poster ? 'url("' + oge.poster + '")' : 'none';
+    geriBtn.disabled = liste.length < 2;
+    ileriBtn.disabled = liste.length < 2;
+    yuk.hidden = false;
+    video.muted = true;
+    if (oge.poster) video.setAttribute('poster', oge.poster); else video.removeAttribute('poster');
+    video.src = oge.src;
+    video.currentTime = 0;
+    dolu.style.width = '0%';
+    sure.textContent = '0:00';
+    toplam.textContent = '0:00';
+    dugmeleriYaz();
+    video.play().catch(() => {});
+  }
+
+  function ac(kart) {
+    liste = videoListesi();
+    if (!liste.length) return;
+    const kaynak = kart && kart.querySelector('video');
+    const bulunan = kaynak ? liste.findIndex((o) => o.src === (kaynak.getAttribute('src') || kaynak.currentSrc)) : 0;
+    sira = bulunan < 0 ? 0 : bulunan;
+    k.classList.add('acik');
+    k.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+    arkaPlanDurdur();
+    acik = true;
+    sirayiYukle();
+    document.getElementById('sn-kapa').focus({ preventScroll: true });
+  }
+
+  function kapat() {
+    if (!acik) return;
+    acik = false;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+    k.classList.remove('acik');
+    k.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    arkaPlanSurdur();
+  }
+
+  function gez(yon) {
+    if (liste.length < 2) return;
+    sira = (sira + yon + liste.length) % liste.length;
+    sirayiYukle();
+  }
+
+  const oynatDurdur = () => {
+    if (video.paused || video.ended) video.play().catch(() => {});
+    else video.pause();
+  };
+
+  video.addEventListener('loadeddata', () => { yuk.hidden = true; });
+  video.addEventListener('loadedmetadata', () => { toplam.textContent = bicim(video.duration); });
+  video.addEventListener('timeupdate', () => {
+    const oran = video.duration ? video.currentTime / video.duration : 0;
+    dolu.style.width = (oran * 100).toFixed(2) + '%';
+    cubuk.setAttribute('aria-valuenow', Math.round(oran * 100));
+    sure.textContent = bicim(video.currentTime);
+  });
+  ['play', 'pause', 'ended', 'volumechange'].forEach((o) => video.addEventListener(o, dugmeleriYaz));
+
+  document.addEventListener('play', (e) => {
+    if (acik && e.target.closest && e.target.closest('.kart')) e.target.pause();
+  }, true);
+
+  video.addEventListener('click', oynatDurdur);
+  orta.addEventListener('click', oynatDurdur);
+  document.getElementById('sn-oynat').addEventListener('click', oynatDurdur);
+  document.getElementById('sn-kapa').addEventListener('click', kapat);
+  geriBtn.addEventListener('click', () => gez(-1));
+  ileriBtn.addEventListener('click', () => gez(1));
+
+  sesDugme.addEventListener('click', () => {
+    video.muted = !video.muted;
+    if (!video.muted) video.volume = 1;
+    dugmeleriYaz();
+  });
+
+  document.getElementById('sn-tam').addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    else if (k.requestFullscreen) k.requestFullscreen().catch(() => {});
+  });
+
+  const konumla = (olay) => {
+    const kutu = cubuk.getBoundingClientRect();
+    const oran = Math.min(1, Math.max(0, (olay.clientX - kutu.left) / kutu.width));
+    if (video.duration) video.currentTime = oran * video.duration;
+  };
+  let suruyor = false;
+  cubuk.addEventListener('pointerdown', (e) => { suruyor = true; cubuk.setPointerCapture(e.pointerId); konumla(e); });
+  cubuk.addEventListener('pointermove', (e) => { if (suruyor) konumla(e); });
+  cubuk.addEventListener('pointerup', () => { suruyor = false; });
+
+  let baslaX = null, baslaY = null, kaydi = false;
+  sahne.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) { baslaX = null; return; }
+    baslaX = e.clientX; baslaY = e.clientY; kaydi = false;
+  });
+  sahne.addEventListener('pointermove', (e) => {
+    if (baslaX === null) return;
+    if (Math.abs(e.clientX - baslaX) > 12) kaydi = true;
+  });
+  sahne.addEventListener('pointerup', (e) => {
+    if (baslaX === null) return;
+    const dx = e.clientX - baslaX;
+    const dy = e.clientY - baslaY;
+    baslaX = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) gez(dx < 0 ? 1 : -1);
+  });
+  sahne.addEventListener('click', (e) => {
+    if (kaydi) { kaydi = false; return; }
+    if (e.target === sahne) kapat();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!acik) return;
+    if (e.key === 'Escape') { kapat(); return; }
+    if (e.key === ' ' || e.key === 'k') { e.preventDefault(); oynatDurdur(); return; }
+    if (e.key === 'ArrowRight') { video.currentTime = Math.min(video.duration || 0, video.currentTime + 5); return; }
+    if (e.key === 'ArrowLeft') { video.currentTime = Math.max(0, video.currentTime - 5); return; }
+    if (e.key === 'n' || e.key === 'N') gez(1);
+    if (e.key === 'p' || e.key === 'P') gez(-1);
+  });
+
+  document.querySelectorAll('.kart .sayac').forEach((s) => {
+    const kart = s.closest('.kart');
+    if (!kart || !kart.querySelector('video')) s.remove();
+  });
+
+  document.addEventListener('click', (e) => {
+    const kartHedef = e.target.closest('.kart');
+    if (kartHedef && kartHedef.id && !e.target.closest('a')) {
+      e.preventDefault(); e.stopPropagation();
+      location.href = 'urun-detay.html?id=' + encodeURIComponent(kartHedef.id);
+      return;
+    }
+    const sayac = e.target.closest('.sayac');
+    if (sayac) {
+      e.preventDefault(); e.stopPropagation();
+      ac(sayac.closest('.kart'));
+      return;
+    }
+    const buyutVideo = e.target.closest('#b-serit video');
+    if (buyutVideo) {
+      e.preventDefault(); e.stopPropagation();
+      liste = videoListesi();
+      const adMetni = (document.getElementById('b-ad') || {}).textContent || '';
+      let i = liste.findIndex((o) => o.src === buyutVideo.getAttribute('src'));
+      if (i < 0 && buyutVideo.getAttribute('src')) {
+        liste.unshift({ src: buyutVideo.getAttribute('src'), poster: buyutVideo.getAttribute('poster') || '', ad: adMetni });
+        i = 0;
+      }
+      if (i < 0) return;
+      sira = i;
+      k.classList.add('acik');
+      k.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      arkaPlanDurdur();
+      acik = true;
+      sirayiYukle();
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>

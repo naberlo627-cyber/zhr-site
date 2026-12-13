@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ZHR · Ürün Detayı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --krem:#F6F2EA; --kagit:#FBF8F2; --ink:#1A1613; --soluk:#7C7267;
+    --bordo:#7A2230; --cizgi:rgba(26,22,19,.13); --cizgi-2:rgba(26,22,19,.07);
+    --yesil:#4B6B4A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--krem);color:var(--ink);
+    font-family:'Inter Tight',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+  body{min-height:100vh}
+  a{color:inherit}
+  button,input,select,textarea{font:inherit;color:inherit}
+
+  #panel{max-width:820px;margin:0 auto;padding:30px 20px 96px}
+  .ust{display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding-bottom:18px;border-bottom:1px solid var(--cizgi);margin-bottom:26px}
+  .ust-marka{font-family:'Bodoni Moda',serif;font-size:1.3rem;letter-spacing:.16em;line-height:1.2}
+  .ust-marka span{display:block;font-family:'Inter Tight',sans-serif;font-size:.6rem;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--soluk);margin-top:5px}
+  .ust-sag{display:flex;align-items:center;gap:10px;flex:none}
+  .geri{display:inline-flex;align-items:center;gap:7px;padding:10px 15px;border:1px solid var(--cizgi);
+    border-radius:100px;background:transparent;font-size:.78rem;text-decoration:none;transition:border-color .2s}
+  .geri:hover{border-color:var(--ink)}
+  .kaydet{padding:11px 20px;border:0;border-radius:100px;background:var(--ink);color:var(--krem);
+    font-size:.76rem;letter-spacing:.06em;cursor:pointer;transition:background .25s}
+  .kaydet:hover{background:var(--bordo)}
+  .kaydet[disabled]{opacity:.45;cursor:default}
+
+  .kart{display:flex;gap:14px;align-items:center;padding:14px;border:1px solid var(--cizgi);
+    border-radius:16px;background:var(--kagit);margin-bottom:18px}
+  .kart-foto{width:86px;height:110px;flex:none;border-radius:10px;overflow:hidden;background:#EFE9DF}
+  .kart-foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .kart-ad{font-size:1.02rem;font-weight:500;letter-spacing:-.01em}
+  .kart-alt{font-size:.8rem;color:var(--soluk);margin-top:4px}
+  .rozet{margin-left:auto;align-self:flex-start;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;
+    padding:5px 10px;border-radius:100px;background:rgba(75,107,74,.16);color:#3C5A3B;white-space:nowrap}
+  .rozet.beklemede{background:rgba(176,124,32,.2);color:#8A5A0B}
+
+  .blok{margin-bottom:26px}
+  .blok-bas{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .blok-bas h2{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500}
+  .blok-bas span{font-size:.72rem;color:var(--soluk)}
+  .kutu{border:1px solid var(--cizgi);border-radius:16px;background:var(--kagit);padding:16px}
+
+  .vitrin-satir{display:flex;align-items:center;gap:16px;justify-content:space-between}
+  .vitrin-satir p{font-size:.86rem;color:var(--soluk);line-height:1.55;max-width:44ch}
+  .anahtar{display:inline-flex;align-items:center;gap:10px;flex:none;cursor:pointer;user-select:none}
+  .anahtar small{font-size:.76rem;letter-spacing:.04em}
+  .anahtar input{position:absolute;opacity:0;pointer-events:none}
+  .anahtar i{width:44px;height:26px;border-radius:100px;background:var(--cizgi);position:relative;
+    transition:background .25s;flex:none}
+  .anahtar i::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+    background:#fff;transition:transform .25s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+  .anahtar input:checked + i{background:var(--ink)}
+  .anahtar input:checked + i::after{transform:translateX(18px)}
+
+  .durum-kutu{display:flex;gap:8px;flex-wrap:wrap}
+  .durum{flex:1;min-width:96px;padding:12px 10px;border:1px solid var(--cizgi);border-radius:10px;
+    background:#fff;font-size:.8rem;letter-spacing:.02em;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+  .durum:hover{border-color:var(--ink)}
+  .durum.secili{background:var(--ink);color:var(--krem);border-color:var(--ink)}
+  .durum[data-durum-sec="yayinda"].secili{background:var(--yesil);border-color:var(--yesil);color:#fff}
+  .durum[data-durum-sec="yakinda"].secili{background:#B0771F;border-color:#B0771F;color:#fff}
+  .durum.tehlike{color:var(--bordo)}
+  .durum.tehlike:hover{border-color:var(--bordo);background:rgba(122,34,48,.06)}
+  .ikili{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .kpi{border:1px solid var(--cizgi);border-radius:16px;background:var(--kagit);padding:14px 16px}
+  .kpi-e{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soluk)}
+  .kpi-s{font-size:1.7rem;font-weight:300;letter-spacing:-.03em;margin-top:8px;font-variant-numeric:tabular-nums}
+  .kpi-a{font-size:.72rem;color:var(--soluk);margin-top:4px}
+  .kpi-a b{color:var(--yesil);font-weight:500}
+
+
+  .foto-satir{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .foto-izgara{display:flex;gap:10px;flex-wrap:wrap}
+  .foto-sil{position:absolute;top:4px;right:4px;width:20px;height:20px;border:0;border-radius:50%;
+    background:rgba(26,22,19,.75);color:#fff;font-size:.8rem;line-height:1;cursor:pointer;
+    display:grid;place-items:center;padding:0}
+  .foto-sil:hover{background:var(--bordo)}
+  .foto-ekle{width:86px;height:110px;border:1px dashed var(--cizgi);border-radius:10px;background:transparent;
+    color:var(--soluk);font-size:.72rem;cursor:pointer;display:grid;place-items:center;gap:4px;
+    transition:border-color .2s,color .2s}
+  .foto-ekle:hover{border-color:var(--ink);color:var(--ink)}
+  .foto-ekle b{font-size:1.1rem;font-weight:300;line-height:1}
+  .foto-kutu{width:86px;height:110px;border-radius:10px;overflow:hidden;background:#EFE9DF;position:relative}
+  .foto-kutu img{width:100%;height:100%;object-fit:cover;display:block}
+  .foto-kutu small{position:absolute;left:0;right:0;bottom:0;background:rgba(26,22,19,.6);color:#fff;
+    font-size:.6rem;text-align:center;padding:3px 0;letter-spacing:.08em;text-transform:uppercase}
+  .foto-degistir{padding:10px 14px;border:1px dashed var(--cizgi);border-radius:12px;background:transparent;
+    font-size:.76rem;color:var(--soluk);cursor:pointer;transition:border-color .2s,color .2s}
+  .foto-degistir:hover{border-color:var(--ink);color:var(--ink)}
+
+  .alan{margin-bottom:14px}
+  .alan label{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--soluk);margin-bottom:6px}
+  .alan input,.alan select,.alan textarea{width:100%;padding:12px 14px;border:1px solid var(--cizgi);
+    border-radius:10px;background:#fff;outline:none;font-size:.92rem;transition:border-color .2s}
+  .alan input:focus,.alan select:focus,.alan textarea:focus{border-color:var(--ink)}
+  .alan textarea{min-height:76px;resize:vertical;line-height:1.55}
+  .alan input[readonly]{background:var(--krem);color:var(--soluk)}
+
+  .alt{display:flex;justify-content:space-between;gap:16px;font-size:.72rem;color:var(--soluk);
+    margin-top:6px}
+  .uyari{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:80;
+    background:var(--ink);color:var(--krem);font-size:.8rem;padding:11px 18px;border-radius:100px;
+    opacity:0;pointer-events:none;transition:opacity .25s}
+  .uyari.gorun{opacity:1}
+  .uyari.kotu{background:var(--bordo)}
+  .bos-durum{border:1px solid var(--cizgi);border-radius:16px;padding:26px;text-align:center;color:var(--soluk)}
+
+  @media(max-width:640px){
+    #panel{padding:22px 16px 90px}
+    .ust-marka{font-size:1.12rem}
+    .geri{padding:9px 12px;font-size:.74rem}
+    .kaydet{padding:10px 16px}
+    .vitrin-satir{flex-direction:column;align-items:flex-start;gap:12px}
+  }
+</style>
+</head>
+<body>
+
+<main id="panel">
+  <div class="ust">
+    <a class="ust-marka" href="panel.html" title="Panel ana sayfa" style="text-decoration:none;color:inherit">ZHR<span>ürün detayı</span></a>
+    <div class="ust-sag">
+      <a class="geri" href="urunler.html">← Ürünler</a>
+      <button class="kaydet" id="kaydet" type="button" disabled>Kaydet</button>
+    </div>
+  </div>
+  <div id="govde"></div>
+</main>
+
+<div class="uyari" id="uyari"></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  if (sessionStorage.getItem('zhr-panel') !== '1') { location.replace('panel.html'); return; }
+
+  const GH = 'https://api.github.com';
+  const DEPO = localStorage.getItem('zhr-gh-depo') || 'naberlo627-cyber/zhr-site';
+  const DAL = 'main';
+  const SAYFALAR = ['kadin.html', 'erkek.html', 'index.html'];
+  const TURLER = [
+    ['dis', 'Dış giyim'], ['triko', 'Triko'], ['tesettur', 'Tesettür'],
+    ['spor', 'Spor'], ['gomlek', 'Gömlek'], ['elbise', 'Elbise']
+  ];
+  const FOTO_SINIR = 6;
+  const kacis = (t) => String(t == null ? '' : t)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  let urun = null, kaynak = null, mesgul = false;
+
+  const uyari = (metin, kotu) => {
+    const k = $('uyari');
+    k.textContent = metin;
+    k.classList.toggle('kotu', !!kotu);
+    k.classList.add('gorun');
+    clearTimeout(uyari._z);
+    uyari._z = setTimeout(() => k.classList.remove('gorun'), 3200);
+  };
+
+  function b64(metin) {
+    const bayt = new TextEncoder().encode(metin);
+    let s = '';
+    bayt.forEach((b) => { s += String.fromCharCode(b); });
+    return btoa(s);
+  }
+  function b64Coz(metin) {
+    const bin = atob(metin.replace(/\s/g, ''));
+    const bayt = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bayt[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bayt);
+  }
+
+  async function istek(yol, secenek = {}) {
+    const r = await fetch(GH + yol, {
+      ...secenek,
+      cache: 'no-store',
+      headers: {
+        Authorization: 'Bearer ' + (localStorage.getItem('zhr-gh-anahtar') || ''),
+        Accept: 'application/vnd.github+json',
+        ...(secenek.headers || {})
+      }
+    });
+    const govde = r.status === 204 ? {} : await r.json().catch(() => ({}));
+    return { kod: r.status, govde };
+  }
+
+  async function uzakDosya(yol) {
+    const { kod, govde } = await istek(`/repos/${DEPO}/contents/${yol}?ref=${DAL}`);
+    if (kod !== 200) return null;
+    return { sha: govde.sha, metin: b64Coz(govde.content) };
+  }
+
+  const id = new URLSearchParams(location.search).get('id') || '';
+
+  function kartBul(html, kartId) {
+    const bas = html.indexOf('<div class="kart" id="' + kartId + '"');
+    if (bas === -1) return null;
+    const sonraki = html.indexOf('<div class="kart"', bas + 20);
+    return { bas, son: sonraki === -1 ? html.length : sonraki };
+  }
+
+  function al(blok, ad) {
+    return (blok.match(new RegExp(ad + '="([^"]*)"')) || ['', ''])[1];
+  }
+
+  async function urunOku() {
+    if (!id) return null;
+    for (const sayfa of SAYFALAR) {
+      const r = await fetch(sayfa + '?t=' + Date.now(), { cache: 'no-store' }).catch(() => null);
+      if (!r || !r.ok) continue;
+      const html = await r.text();
+      const sinir = kartBul(html, id);
+      if (!sinir) continue;
+      const blok = html.slice(sinir.bas, sinir.son);
+      const turMetni = (blok.match(/<div class="tur">([^<]*)<\/div>/) || ['', ''])[1];
+      const [turAdi, renk] = turMetni.split('·').map((t) => (t || '').trim());
+      const k = al(blok, 'data-k');
+      const fotoListesi = (al(blok, 'data-fotolar') || '').split(',')
+        .map((f) => f.trim()).filter(Boolean);
+      const kapak = al(blok, 'data-foto');
+      const renkler = (renk || '').split(',').map((r) => r.trim()).filter(Boolean);
+      return {
+        id,
+        sayfa,
+        ad: al(blok, 'data-ad'),
+        turKod: (k.split(' ')[1] || 'dis').trim(),
+        turAdi: turAdi || al(blok, 'data-tur'),
+        renk: renk || '',
+        renkler,
+        fotolar: fotoListesi.length ? fotoListesi : (kapak ? [kapak] : []),
+        aciklama: al(blok, 'data-aciklama'),
+        foto: al(blok, 'data-foto'),
+        vitrin: al(blok, 'data-vitrin') === '1',
+        durum: al(blok, 'data-durum') === 'yakinda' ? 'yakinda' : 'yayinda',
+        kisi: k.includes('unisex') ? 'unisex' : k.includes('erkek') ? 'erkek' : 'kadin',
+        sayfaAdi: k.includes('unisex') ? 'Ortak' : k.includes('erkek') ? 'Erkek Giyim' : 'Kadın Giyim'
+      };
+    }
+    return null;
+  }
+
+  function ciz() {
+    if (!urun) {
+      $('govde').innerHTML = '<div class="bos-durum">Ürün bulunamadı. <a href="urunler.html">Ürünlere dön</a>.</div>';
+      return;
+    }
+    const turSecenekleri = TURLER.slice();
+    if (urun.turKod && !turSecenekleri.some(([k]) => k === urun.turKod)) {
+      turSecenekleri.push([urun.turKod, urun.turAdi || urun.turKod]);
+    }
+    $('govde').innerHTML = `
+      <div class="kart">
+        <div class="kart-foto">${urun.foto ? `<img src="${kacis(urun.foto)}" alt="">` : ''}</div>
+        <div>
+          <div class="kart-ad">${kacis(urun.ad)}</div>
+          <div class="kart-alt">${kacis(urun.sayfaAdi)} · ${kacis(urun.turAdi)}</div>
+        </div>
+        <span class="rozet${urun.durum === 'yakinda' ? ' beklemede' : ''}" id="kart-rozet">${urun.durum === 'yakinda' ? 'Yakında' : 'Yayında'}</span>
+      </div>
+
+      <div class="blok">
+        <div class="blok-bas"><h2>Durum</h2><span>sitede nasıl görünsün</span></div>
+        <div class="kutu durum-kutu">
+          <button class="durum${urun.durum === 'yakinda' ? '' : ' secili'}" type="button" data-durum-sec="yayinda">Yayında</button>
+          <button class="durum${urun.durum === 'yakinda' ? ' secili' : ''}" type="button" data-durum-sec="yakinda">Yakında</button>
+          <button class="durum tehlike" type="button" data-durum-sec="sil">Sil</button>
+        </div>
+      </div>
+
+      <div class="blok">
+        <div class="kutu vitrin-satir">
+          <div>
+            <strong style="font-size:.94rem;font-weight:500">Öne Çıkar</strong>
+            <p>Kategori sayfasında listenin başında görünsün.</p>
+          </div>
+          <label class="anahtar">
+            <small id="vitrin-durum">${urun.vitrin ? 'Açık' : 'Kapalı'}</small>
+            <input type="checkbox" id="vitrin" ${urun.vitrin ? 'checked' : ''}>
+            <i></i>
+          </label>
+        </div>
+      </div>
+
+      <div class="blok">
+        <div class="blok-bas"><h2>Ürüne özel analizler</h2><span>salt okunur</span></div>
+        <div class="ikili">
+          <div class="kpi">
+            <div class="kpi-e">Görüntülenme</div>
+            <div class="kpi-s" id="kpi-bakma">—</div>
+            <div class="kpi-a" id="kpi-bakma-alt">&nbsp;</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-e">DM tıklama</div>
+            <div class="kpi-s" id="kpi-dm">—</div>
+            <div class="kpi-a" id="kpi-dm-alt">&nbsp;</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="blok">
+        <div class="blok-bas"><h2>Ürün görselleri</h2><span>${urun.fotolar.length}/${FOTO_SINIR}</span></div>
+        <div class="kutu">
+          <div class="foto-izgara">
+            ${urun.fotolar.map((yol, i) => `
+              <div class="foto-kutu">
+                <img src="${kacis(yol)}" alt="">
+                <small>${i === 0 ? 'Kapak' : i + 1}</small>
+                <button class="foto-sil" type="button" data-foto-sil="${kacis(yol)}"
+                  aria-label="Fotoğrafı çıkar">×</button>
+              </div>`).join('')}
+            ${urun.fotolar.length < FOTO_SINIR ? `
+              <button class="foto-ekle" type="button" id="foto-sec"><b>+</b>Ekle</button>` : ''}
+          </div>
+          <input type="file" id="foto-girdi" accept="image/*" hidden>
+        </div>
+      </div>
+
+      <div class="blok">
+        <div class="blok-bas"><h2>Ürün bilgileri</h2></div>
+        <div class="kutu">
+          <div class="alan">
+            <label for="f-ad">Ürün adı</label>
+            <input id="f-ad" value="${kacis(urun.ad)}">
+          </div>
+          <div class="alan">
+            <label for="f-sayfa">Sayfa</label>
+            <input id="f-sayfa" value="${kacis(urun.sayfaAdi)}" readonly>
+          </div>
+          <div class="alan">
+            <label for="f-tur">Tür</label>
+            <select id="f-tur">
+              ${turSecenekleri.map(([k, a]) => `<option value="${k}"${k === urun.turKod ? ' selected' : ''}>${a}</option>`).join('')}
+            </select>
+          </div>
+          <div class="alan">
+            <label for="f-renk">Renk / varyant</label>
+            <input id="f-renk" value="${kacis(urun.renkler.length ? urun.renkler.join(', ') : urun.renk)}"
+              placeholder="Bordo, Siyah, Bej">
+          </div>
+          <div class="alan">
+            <label for="f-aciklama">Kısa açıklama</label>
+            <textarea id="f-aciklama" placeholder="Kışlık kesim, suni kürk detaylı yakası çıkarılabilir kaban">${kacis(urun.aciklama)}</textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="alt">
+        <span id="son-guncelleme">Son güncelleme: —</span>
+        <a href="urunler.html">Ürünlere dön →</a>
+      </div>`;
+
+    $('kaydet').disabled = false;
+    $('govde').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-durum-sec]');
+      if (!b) return;
+      const secim = b.dataset.durumSec;
+      if (secim === 'sil') {
+        if (!confirm('"' + urun.ad + '" tamamen silinsin mi? Siteden ve panelden kalkar, geri alınamaz.')) return;
+        location.href = 'urunler.html?sil=' + encodeURIComponent(urun.id);
+        return;
+      }
+      urun.durum = secim;
+      $('govde').querySelectorAll('[data-durum-sec]').forEach((x) =>
+        x.classList.toggle('secili', x.dataset.durumSec === secim));
+      const rozet = $('kart-rozet');
+      rozet.textContent = secim === 'yakinda' ? 'Yakında' : 'Yayında';
+      rozet.classList.toggle('beklemede', secim === 'yakinda');
+      $('kaydet').disabled = false;
+    });
+    $('vitrin').addEventListener('change', (e) => {
+      $('vitrin-durum').textContent = e.target.checked ? 'Açık' : 'Kapalı';
+      urun.vitrin = e.target.checked;
+      $('kaydet').disabled = false;
+    });
+    if ($('foto-sec')) $('foto-sec').addEventListener('click', () => $('foto-girdi').click());
+    $('foto-girdi').addEventListener('change', fotografYukle);
+    $('govde').addEventListener('click', (e) => {
+      const sil = e.target.closest('[data-foto-sil]');
+      if (sil) fotografSil(sil.dataset.fotoSil);
+    });
+    ['f-ad', 'f-tur', 'f-renk', 'f-aciklama'].forEach((f) =>
+      $(f).addEventListener('input', () => { $('kaydet').disabled = false; }));
+    analizYaz();
+  }
+
+  async function analizYaz() {
+    const snap = await fetch('panel/veri.json?t=' + Date.now(), { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    const ist = (snap && snap.urunler && snap.urunler[urun.id]) || { bakma: 0, dm: 0 };
+    const bakma = ist.bakma || 0, dm = ist.dm || 0;
+    const oran = bakma ? ((dm / bakma) * 100).toFixed(1).replace('.', ',') : '0';
+    $('kpi-bakma').textContent = bakma.toLocaleString('tr-TR');
+    $('kpi-dm').textContent = dm.toLocaleString('tr-TR');
+    $('kpi-bakma-alt').textContent = 'ürün kartı görüntülenmesi';
+    $('kpi-dm-alt').textContent = '%' + oran + ' dönüşüm';
+
+    const g = (snap && snap.guncelleme) || '';
+    if (g) {
+      const t = new Date(g);
+      $('son-guncelleme').textContent = 'Son güncelleme: ' +
+        t.toLocaleDateString('tr-TR', { day: '2-digit', month: 'long' }) + ' ' +
+        t.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+    }
+  }
+
+  function kartDuzenle(html, degistir) {
+    const sinir = kartBul(html, urun.id);
+    if (!sinir) return html;
+    return html.slice(0, sinir.bas) + degistir(html.slice(sinir.bas, sinir.son)) + html.slice(sinir.son);
+  }
+
+  async function sayfalaraYaz(degistir, mesaj) {
+    if (!localStorage.getItem('zhr-gh-anahtar')) {
+      throw new Error('GitHub anahtarı yok. Ürün ekle sayfasından bir kez gir.');
+    }
+    let degisen = 0;
+    for (const sayfa of SAYFALAR) {
+      const dosya = await uzakDosya(sayfa);
+      if (!dosya || !dosya.metin.includes('id="' + urun.id + '"')) continue;
+      const yeniHtml = kartDuzenle(dosya.metin, degistir);
+      if (yeniHtml === dosya.metin) continue;
+      const { kod, govde } = await istek(`/repos/${DEPO}/contents/${sayfa}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: mesaj, content: b64(yeniHtml), sha: dosya.sha, branch: DAL })
+      });
+      if (kod !== 200 && kod !== 201) throw new Error(govde.message || 'yazılamadı (' + sayfa + ', ' + kod + ')');
+      degisen++;
+    }
+    return degisen;
+  }
+
+  function bilgileriIsle(blok, yeni) {
+    const turMetni = yeni.turAdi + (yeni.renkler.length ? ' · ' + yeni.renkler.join(', ') : '');
+    const kKod = urun.kisi + ' ' + yeni.turKod;
+    const eskiKapak = (blok.match(/data-foto="([^"]*)"/) || ['', ''])[1];
+    const yeniKapak = yeni.fotolar[0] || '';
+
+    blok = blok
+      .replace(/(data-ad=")[^"]*(")/, `$1${kacis(yeni.ad)}$2`)
+      .replace(/(data-tur=")[^"]*(")/, `$1${kacis(turMetni)}$2`)
+      .replace(/(data-k=")[^"]*(")/, `$1${kKod}$2`)
+      .replace(/(<h3>)[^<]*(<\/h3>)/, `$1${kacis(yeni.ad)}$2`)
+      .replace(/(<div class="tur">)[^<]*(<\/div>)/, `$1${kacis(turMetni)}$2`)
+      .replace(/(data-dm=")[^"]*(")/, `$1Merhaba, ${kacis(yeni.ad)} hakkında bilgi almak istiyorum.$2`)
+      .replace(/(alt=")[^"]*(")/, `$1${kacis(yeni.ad.toLowerCase())}$2`);
+
+    if (yeni.fotolar.length) {
+      const liste = yeni.fotolar.join(',');
+      blok = /data-fotolar="/.test(blok)
+        ? blok.replace(/(data-fotolar=")[^"]*(")/, `$1${liste}$2`)
+        : blok.replace(/(<div class="kart" id="[^"]*"[^>]*?)(>)/, `$1 data-fotolar="${liste}"$2`);
+      if (yeniKapak && eskiKapak !== yeniKapak) {
+        blok = /data-foto="/.test(blok)
+          ? blok.replace(/(data-foto=")[^"]*(")/, `$1${yeniKapak}$2`)
+          : blok.replace(/(<div class="kart" id="[^"]*"[^>]*?)(>)/, `$1 data-foto="${yeniKapak}"$2`);
+        if (eskiKapak) blok = blok.replace(`src="${eskiKapak}"`, `src="${yeniKapak}"`);
+      }
+    }
+
+    if (/data-aciklama="/.test(blok)) {
+      blok = blok.replace(/(data-aciklama=")[^"]*(")/, `$1${kacis(yeni.aciklama)}$2`);
+    } else if (yeni.aciklama) {
+      blok = blok.replace(/(<div class="kart" id="[^"]*"[^>]*?)(>)/, `$1 data-aciklama="${kacis(yeni.aciklama)}"$2`);
+    }
+
+    if (yeni.vitrin) {
+      blok = /data-vitrin="/.test(blok)
+        ? blok.replace(/(data-vitrin=")[^"]*(")/, '$11$2')
+        : blok.replace(/(<div class="kart" id="[^"]*"[^>]*?)(>)/, '$1 data-vitrin="1"$2');
+    } else if (/data-vitrin="/.test(blok)) {
+      blok = blok.replace(/\s*data-vitrin="[^"]*"/, '');
+    }
+
+    if (yeni.durum === 'yakinda') {
+      if (/data-durum="/.test(blok)) blok = blok.replace(/(data-durum=")[^"]*(")/, '$1yakinda$2');
+      else blok = blok.replace(/(<div class="kart" id="[^"]*"[^>]*?)(>)/, '$1 data-durum="yakinda"$2');
+    } else if (/data-durum="/.test(blok)) {
+      blok = blok.replace(/\s*data-durum="[^"]*"/, '');
+    }
+
+    const pEtiketi = /<p class="k-aciklama">/;
+    if (yeni.aciklama) {
+      const p = `<p class="k-aciklama">${kacis(yeni.aciklama)}</p>`;
+      blok = pEtiketi.test(blok)
+        ? blok.replace(/<p class="k-aciklama">[^<]*<\/p>/, p)
+        : blok.replace(/(<div class="tur">[^<]*<\/div>)/, `$1${p}`);
+    } else if (pEtiketi.test(blok)) {
+      blok = blok.replace(/\s*<p class="k-aciklama">[^<]*<\/p>/, '');
+    }
+    return blok;
+  }
+
+  function formDegerleri() {
+    const turKod = $('f-tur').value;
+    return {
+      ad: $('f-ad').value.trim() || urun.ad,
+      turKod,
+      turAdi: (TURLER.find(([k]) => k === turKod) || ['', urun.turAdi])[1] || urun.turAdi,
+      renkler: $('f-renk').value.split(',').map((r) => r.trim()).filter(Boolean),
+      aciklama: $('f-aciklama').value.trim(),
+      vitrin: $('vitrin').checked,
+      durum: urun.durum,
+      fotolar: urun.fotolar
+    };
+  }
+
+  async function kaydet() {
+    if (mesgul) return;
+    const yeni = formDegerleri();
+    mesgul = true;
+    $('kaydet').disabled = true;
+    $('kaydet').textContent = 'Kaydediliyor…';
+    try {
+      const degisti = await sayfalaraYaz((blok) => bilgileriIsle(blok, yeni), `${yeni.ad} güncellendi`);
+      if (!degisti) { uyari('Değişiklik yok.'); return; }
+      uyari('Kaydedildi. Yayına 1-2 dakikada yansır.');
+      setTimeout(() => location.reload(), 1200);
+    } catch (hata) {
+      uyari(hata.message || 'Kaydedilemedi.', true);
+      $('kaydet').disabled = false;
+    } finally {
+      $('kaydet').textContent = 'Kaydet';
+      mesgul = false;
+    }
+  }
+
+  function fotoKucult(dosya, enFazla = 1320) {
+    return new Promise((coz, reddet) => {
+      const okuyucu = new FileReader();
+      okuyucu.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const olcek = Math.min(1, enFazla / Math.max(img.width, img.height));
+          const tuval = document.createElement('canvas');
+          tuval.width = Math.round(img.width * olcek);
+          tuval.height = Math.round(img.height * olcek);
+          tuval.getContext('2d').drawImage(img, 0, 0, tuval.width, tuval.height);
+          coz(tuval.toDataURL('image/jpeg', 0.9).split(',')[1]);
+        };
+        img.onerror = () => reddet(new Error('Görsel açılamadı.'));
+        img.src = okuyucu.result;
+      };
+      okuyucu.onerror = () => reddet(new Error('Dosya okunamadı.'));
+      okuyucu.readAsDataURL(dosya);
+    });
+  }
+
+  async function fotografYukle(olay) {
+    const dosya = olay.target.files && olay.target.files[0];
+    olay.target.value = '';
+    if (!dosya) return;
+    if (urun.fotolar.length >= FOTO_SINIR) { uyari('En fazla ' + FOTO_SINIR + ' fotoğraf.', true); return; }
+    uyari('Fotoğraf yükleniyor…');
+    try {
+      const icerik = await fotoKucult(dosya);
+      const yol = 'img/hd/' + urun.id.replace('urun-', '') + '-' + Date.now() + '.jpg';
+      const yukleme = await istek(`/repos/${DEPO}/contents/${yol}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: `${urun.ad} fotoğrafı`, content: icerik, branch: DAL })
+      });
+      if (yukleme.kod !== 200 && yukleme.kod !== 201) {
+        throw new Error(yukleme.govde.message || 'fotoğraf yüklenemedi');
+      }
+      const yeni = formDegerleri();
+      yeni.fotolar = [...urun.fotolar, yol];
+      await sayfalaraYaz((blok) => bilgileriIsle(blok, yeni), `${urun.ad} fotoğrafı eklendi`);
+      urun.fotolar = yeni.fotolar;
+      uyari('Fotoğraf eklendi.');
+      setTimeout(() => location.reload(), 1000);
+    } catch (hata) {
+      uyari(hata.message || 'Fotoğraf yüklenemedi.', true);
+    }
+  }
+
+  async function fotografSil(yol) {
+    if (urun.fotolar.length <= 1) { uyari('En az bir fotoğraf kalmalı.', true); return; }
+    if (!confirm('Bu fotoğraf çıkarılsın mı?')) return;
+    try {
+      const yeni = formDegerleri();
+      yeni.fotolar = urun.fotolar.filter((f) => f !== yol);
+      await sayfalaraYaz((blok) => bilgileriIsle(blok, yeni), `${urun.ad} fotoğrafı çıkarıldı`);
+      urun.fotolar = yeni.fotolar;
+      uyari('Fotoğraf çıkarıldı.');
+      setTimeout(() => location.reload(), 1000);
+    } catch (hata) {
+      uyari(hata.message || 'Fotoğraf çıkarılamadı.', true);
+    }
+  }
+
+  $('kaydet').addEventListener('click', kaydet);
+
+  (async () => {
+    urun = await urunOku();
+    ciz();
+  })();
+})();
+</script>
+
+<script>
+(() => {
+  const ANAHTAR = 'zhr-konum-' + location.pathname.split('/').pop();
+  window.addEventListener('scroll', () => {
+    sessionStorage.setItem(ANAHTAR, String(Math.round(window.scrollY)));
+  }, { passive: true });
+  window.addEventListener('load', () => {
+    const y = Number(sessionStorage.getItem(ANAHTAR) || 0);
+    if (y > 40) setTimeout(() => window.scrollTo(0, y), 160);
+  });
+})();
+</script>
+</body>
+</html>

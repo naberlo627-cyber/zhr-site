@@ -1,0 +1,46 @@
+name: Hikayeler
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/hikaye.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hikaye
+  cancel-in-progress: false
+
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: pynacl kur
+        run: pip install --quiet pynacl
+      - name: Hikâyeleri çek
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_SESSIONID: ${{ secrets.IG_SESSIONID }}
+          SIR_ANAHTAR: ${{ secrets.SIR_ANAHTAR }}
+        run: python3 hikaye_cek.py
+      - name: Yayına işle
+        run: |
+          git config user.name "ZHR Hikaye"
+          git config user.email "bot@users.noreply.github.com"
+          [ -d hikaye ] && git add -A hikaye
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok."
+            exit 0
+          fi
+          git commit -m "Hikayeler güncellendi"
+          git push

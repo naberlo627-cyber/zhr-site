@@ -1,0 +1,48 @@
+{
+  "kayan": [
+    {
+      "foto": "img/vitrin/1797168748544-4406.jpg",
+      "ad": "",
+      "tur": ""
+    },
+    {
+      "foto": "img/vitrin/1797168761729-4416.jpg",
+      "ad": "",
+      "tur": ""
+    },
+    {
+      "foto": "img/hd/f6.jpg",
+      "ad": "",
+      "tur": ""
+    },
+    {
+      "foto": "img/hd/p-kaban-gri.jpg",
+      "ad": "Gri Kaban",
+      "tur": "Dış giyim · 2 renk",
+      "dm": "Merhaba, gri kaban için bilgi alabilir miyim?"
+    },
+    {
+      "foto": "img/hd/f7.jpg",
+      "ad": "",
+      "tur": ""
+    },
+    {
+      "foto": "img/hd/p-kazak.jpg",
+      "ad": "Triko Kazak",
+      "tur": "Triko · 5 renk",
+      "dm": "Merhaba, triko kazak için bilgi alabilir miyim?"
+    },
+    {
+      "foto": "img/hd/p-kaban-kahve.jpg",
+      "ad": "Kürk Detaylı Kaban",
+      "tur": "Dış giyim · 3 renk",
+      "dm": "Merhaba, kürk detaylı kaban için bilgi alabilir miyim?"
+    },
+    {
+      "foto": "img/hd/p-hirka.jpg",
+      "ad": "Bordo Hırka",
+      "tur": "Triko · 4 renk",
+      "dm": "Merhaba, bordo hırka için bilgi alabilir miyim?"
+    }
+  ]
+}

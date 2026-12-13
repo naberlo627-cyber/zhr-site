@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ZHR · Vitrin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --krem:#F6F2EA; --kagit:#FBF8F2; --ink:#1A1613; --soluk:#7C7267;
+    --bordo:#7A2230; --cizgi:rgba(26,22,19,.13); --yesil:#4B6B4A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--krem);color:var(--ink);
+    font-family:'Inter Tight',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+  a{color:inherit}
+  button,input,select{font:inherit;color:inherit}
+
+  #sayfa{max-width:960px;margin:0 auto;padding:34px 24px 80px}
+  .ust{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+  .ust-marka{font-family:'Bodoni Moda',serif;font-size:1.35rem;letter-spacing:.16em}
+  .ust-marka span{font-family:'Inter Tight',sans-serif;font-size:.62rem;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--soluk);margin-left:10px;vertical-align:middle}
+  .geri{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--soluk);text-decoration:none;margin-bottom:22px}
+  .geri:hover{color:var(--ink)}
+
+  .sekmeler{display:flex;gap:26px;border-bottom:1px solid var(--cizgi);margin-bottom:16px}
+  .sekme{padding:0 0 11px;border:0;background:none;font-size:.78rem;letter-spacing:.01em;
+    color:var(--soluk);cursor:pointer;position:relative;transition:color .2s}
+  .sekme:hover{color:var(--ink)}
+  .sekme.secili{color:var(--ink)}
+  .sekme.secili::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink)}
+  .ozet{font-size:.72rem;color:var(--soluk);margin-bottom:16px}
+
+  .izgara{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .yuva{position:relative;background:var(--kagit);border:1px solid var(--cizgi);border-radius:12px;
+    overflow:hidden;aspect-ratio:4/5;touch-action:pan-y;cursor:grab;
+    -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+    transition:transform .16s,box-shadow .16s,opacity .16s}
+  .izgara,.yuva img,.urun-foto img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .yuva img,.urun-foto img{-webkit-user-drag:none;pointer-events:none}
+  .yuva.tut{transform:scale(1.03);box-shadow:0 10px 26px rgba(26,22,19,.24);opacity:.92;z-index:5;cursor:grabbing}
+  .yuva.hedef{outline:2px solid var(--ink);outline-offset:-2px}
+  .yuva.secili::after,.urun-yuva.secili .urun-foto::after{content:"";position:absolute;inset:0;
+    background:rgba(26,22,19,.5);pointer-events:none}
+  .yuva.secili,.urun-yuva.secili{outline:3px solid var(--ink);outline-offset:-3px}
+  .yuva img{width:100%;height:100%;object-fit:cover;display:block}
+  .yuva .bos{width:100%;height:100%;display:grid;place-items:center;color:var(--soluk);font-size:.72rem}
+  .rozet{position:absolute;left:10px;top:10px;background:rgba(26,22,19,.82);color:var(--krem);
+    font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:100px}
+  .arac{position:absolute;left:8px;right:8px;bottom:8px;display:flex;gap:6px;justify-content:flex-end}
+  .arac button{width:34px;height:34px;border:0;border-radius:50%;background:rgba(251,248,242,.94);
+    color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s;
+    box-shadow:0 1px 4px rgba(26,22,19,.18)}
+  .arac button:hover{background:var(--ink);color:var(--krem)}
+  .arac svg{width:15px;height:15px}
+  .arac .sil:hover{background:var(--bordo)}
+  .kapak{position:absolute;left:10px;top:10px;background:var(--yesil);color:#fff;font-size:.58rem;
+    letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border-radius:100px}
+
+  .ekle-yuva{border:1px dashed rgba(26,22,19,.3);background:transparent;border-radius:12px;
+    aspect-ratio:4/5;display:grid;place-items:center;gap:8px;cursor:pointer;color:var(--soluk);
+    text-align:center;padding:14px;transition:border-color .2s,color .2s,background .2s}
+  .ekle-yuva:hover{border-color:var(--ink);color:var(--ink);background:rgba(26,22,19,.03)}
+  .ekle-yuva svg{width:26px;height:26px}
+  .ekle-yuva span{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+
+  .urun-yuva{background:var(--kagit);border:1px solid var(--cizgi);border-radius:12px;overflow:hidden;
+    display:flex;flex-direction:column}
+  .urun-foto{position:relative;aspect-ratio:4/5;overflow:hidden;background:#EFE9DF}
+  .urun-foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .urun-ad{padding:11px 12px 12px;font-size:.8rem;line-height:1.35}
+  .urun-ad small{display:block;color:var(--soluk);font-size:.66rem;margin-top:3px}
+
+  .uyari{background:#FBF3E4;border:1px solid rgba(122,34,48,.22);border-radius:12px;
+    padding:16px 18px;font-size:.8rem;line-height:1.6;margin-bottom:18px}
+  .uyari a{color:var(--bordo)}
+  .uyari b{font-weight:600}
+
+  .katman{position:fixed;inset:0;background:rgba(26,22,19,.42);display:flex;align-items:flex-end;
+    justify-content:center;z-index:80;padding:0}
+  .katman[hidden]{display:none}
+  .katman-ic{background:var(--kagit);width:100%;max-width:520px;border-radius:18px 18px 0 0;
+    padding:22px 20px 26px;max-height:86vh;overflow-y:auto;animation:yukari .22s ease-out}
+  @keyframes yukari{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+  .katman-ic h3{font-size:1.02rem;font-weight:400;letter-spacing:-.02em;margin-bottom:16px}
+  .secim-btn{display:block;width:100%;text-align:left;padding:16px 18px;margin-bottom:9px;
+    border:1px solid var(--cizgi);border-radius:12px;background:#fff;font-size:.88rem;cursor:pointer;
+    transition:border-color .2s,background .2s}
+  .secim-btn:hover{border-color:var(--ink);background:#fff}
+  .secim-btn small{display:block;color:var(--soluk);font-size:.7rem;margin-top:4px}
+  .secim-ust{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .kapat{width:32px;height:32px;border:0;border-radius:50%;background:rgba(26,22,19,.06);
+    font-size:1.1rem;line-height:1;cursor:pointer;flex:none}
+  .kapat:hover{background:rgba(26,22,19,.12)}
+  .secim-ara{width:100%;padding:13px 15px;border:1px solid var(--cizgi);border-radius:100px;
+    background:#fff;outline:none;font-size:.86rem;margin-bottom:14px;position:sticky;top:0;z-index:3;
+    box-shadow:0 8px 16px -12px rgba(26,22,19,.5)}
+  .secim-ara:focus{border-color:var(--ink)}
+  .secim-liste{display:flex;flex-direction:column;gap:6px}
+  .secim-satir{display:flex;align-items:center;gap:12px;padding:8px;border-radius:10px;background:none;
+    border:0;text-align:left;width:100%;cursor:pointer;transition:background .16s}
+  .secim-satir:hover{background:rgba(26,22,19,.05)}
+  .secim-satir img{width:44px;height:56px;object-fit:cover;border-radius:6px;background:#EFE9DF;flex:none;
+    -webkit-touch-callout:none;user-select:none;pointer-events:none}
+  .secim-satir span{font-size:.84rem;line-height:1.3}
+  .secim-satir small{display:block;color:var(--soluk);font-size:.68rem;margin-top:3px}
+  .secim-satir b{margin-left:auto;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--soluk);border:1px solid var(--cizgi);border-radius:100px;padding:3px 8px;flex:none}
+  .secim-satir[disabled]{opacity:.45;cursor:default}
+  .secim-bos{font-size:.8rem;color:var(--soluk);padding:10px 4px}
+  .secim-satir.secili{background:rgba(26,22,19,.07);box-shadow:inset 0 0 0 1px var(--ink)}
+  .secim-satir.secili::after{content:"\2713";margin-left:auto;font-size:.8rem;color:var(--ink)}
+  .secim-uygula-kap{position:sticky;bottom:-26px;margin:14px -20px -26px;padding:12px 20px 18px;
+    background:linear-gradient(rgba(251,248,242,0),var(--kagit) 34%)}
+  .secim-uygula{width:100%;padding:15px;border:0;border-radius:100px;background:var(--ink);
+    color:var(--krem);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;
+    transition:background .2s,opacity .2s}
+  .secim-uygula:hover:not([disabled]){background:var(--bordo)}
+  .secim-uygula[disabled]{opacity:.35;cursor:default}
+  .secim-alt{margin-top:14px;font-size:.76rem;color:var(--soluk);text-align:center}
+  .secim-alt a{color:var(--bordo)}
+
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;
+    background:var(--ink);color:var(--krem);padding:11px 18px;border-radius:100px;font-size:.8rem;
+    pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;max-width:calc(100vw - 40px)}
+  .toast.gorun{opacity:1;transform:translate(-50%,0)}
+  .toast.hata{background:var(--bordo)}
+
+  @media(max-width:560px){
+    #sayfa{padding:22px 16px 64px}
+    .ust{flex-direction:row;align-items:center;gap:12px}
+    .izgara{gap:9px}
+    .arac button{width:30px;height:30px}
+    .arac svg{width:13px;height:13px}
+  }
+  @media(min-width:820px){ .izgara{grid-template-columns:repeat(3,1fr)} }
+</style>
+</head>
+<body>
+<main id="sayfa">
+  <a class="geri" href="panel.html">&larr; Panel</a>
+  <div class="ust">
+    <a class="ust-marka" href="panel.html" title="Panel ana sayfa" style="text-decoration:none;color:inherit">ZHR <span>Vitrin</span></a>
+  </div>
+
+  <div class="sekmeler" role="tablist">
+    <button class="sekme secili" type="button" data-tip="kayan" role="tab">Kayan vitrin</button>
+    <button class="sekme" type="button" data-tip="ana" role="tab">Ana sayfa vitrini</button>
+  </div>
+  <p class="ozet" id="ozet"></p>
+
+  <div id="uyari"></div>
+  <div class="izgara" id="izgara"></div>
+</main>
+
+<div class="katman" id="katman" hidden><div class="katman-ic" id="katman-ic"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="dosya" accept="image/*" hidden>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  if (sessionStorage.getItem('zhr-panel') !== '1') { location.replace('panel.html'); return; }
+
+  const GH = 'https://api.github.com';
+  const DAL = 'main';
+  const VARSAYILAN_DEPO = 'naberlo627-cyber/zhr-site';
+  const depo = () => localStorage.getItem('zhr-gh-depo') || VARSAYILAN_DEPO;
+  const anahtar = () => localStorage.getItem('zhr-gh-anahtar') || '';
+
+  const MAKS = 15;
+  const ANA_MAKS = 12;
+  const DURUM = { tip: 'kayan', kayan: [], urunler: [], hedef: -1, yukleniyor: false, eylem: null, secim: null, ciftTik: null };
+
+  const kacis = (t) => String(t == null ? '' : t)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  function bildir(metin, hata) {
+    const t = $('toast');
+    t.textContent = metin;
+    t.className = 'toast gorun' + (hata ? ' hata' : '');
+    clearTimeout(bildir.z);
+    bildir.z = setTimeout(() => { t.className = 'toast'; }, 3200);
+  }
+
+  async function istek(yol, secenek = {}) {
+    const cevap = await fetch(GH + yol, {
+      ...secenek,
+      cache: 'no-store',
+      headers: {
+        Authorization: 'Bearer ' + anahtar(),
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        ...(secenek.headers || {})
+      }
+    });
+    let govde = null;
+    try { govde = await cevap.json(); } catch (e) { govde = null; }
+    return { kod: cevap.status, govde };
+  }
+
+  async function yaz(yol, icerikB64, mesaj) {
+    const mevcut = await istek(`/repos/${depo()}/contents/${yol}?ref=${DAL}`);
+    const govde = { message: mesaj, content: icerikB64, branch: DAL };
+    if (mevcut.kod === 200) govde.sha = mevcut.govde.sha;
+    const { kod } = await istek(`/repos/${depo()}/contents/${yol}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(govde)
+    });
+    if (kod !== 200 && kod !== 201) throw new Error('GitHub yazmayı reddetti (' + kod + '). Anahtarın Contents: Read and write izni var mı?');
+  }
+
+  const b64 = (bayt) => {
+    let ikili = '';
+    for (let i = 0; i < bayt.length; i += 8192) ikili += String.fromCharCode.apply(null, bayt.subarray(i, i + 8192));
+    return btoa(ikili);
+  };
+
+  function kucult(dosya, en = 1600) {
+    return new Promise((coz, red) => {
+      const url = URL.createObjectURL(dosya);
+      const img = new Image();
+      let bitti = false;
+      const bitir = (fn, deger) => {
+        if (bitti) return;
+        bitti = true;
+        clearTimeout(saat);
+        URL.revokeObjectURL(url);
+        fn(deger);
+      };
+      const saat = setTimeout(() => bitir(red, new Error(
+        'Fotoğraf tarayıcıda açılamadı (HEIC olabilir). iPhone: Ayarlar → Kamera → Biçimler → "En Uyumlu" seç ya da ekran görüntüsü kullan.')), 15000);
+      img.onload = () => {
+        try {
+          const oran = Math.min(1, en / Math.max(img.width, img.height));
+          const tuval = document.createElement('canvas');
+          tuval.width = Math.round(img.width * oran);
+          tuval.height = Math.round(img.height * oran);
+          tuval.getContext('2d').drawImage(img, 0, 0, tuval.width, tuval.height);
+          tuval.toBlob((blob) => bitir(coz, blob || dosya), 'image/jpeg', 0.84);
+        } catch (e) {
+          bitir(coz, dosya);
+        }
+      };
+      img.onerror = () => bitir(red, new Error(
+        'Fotoğraf açılamadı. iPhone HEIC fotoğraflar için Ayarlar → Kamera → Biçimler → "En Uyumlu" seç.'));
+      img.src = url;
+    });
+  }
+
+  const slug = (t) => String(t || 'foto').replace(/[çğıöşüÇĞİÖŞÜ]/g, (h) => ({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u',Ç:'c',Ğ:'g',İ:'i',Ö:'o',Ş:'s',Ü:'u'})[h])
+    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'foto';
+
+  function uyariYaz() {
+    $('uyari').innerHTML = anahtar() ? '' :
+      `<div class="uyari"><b>Fotoğraf yüklemek için GitHub anahtarı gerek.</b><br>
+      Panel girişinde anahtarı bir kez yapıştırman yeterli. Yoksa
+      <a href="https://github.com/settings/personal-access-tokens/new?name=ZHR%20yay%C4%B1n&description=ZHR%20site%20yay%C4%B1n%C4%B1%20i%C3%A7in&target_name=naberlo627-cyber&permissions%5Bcontents%5D=write" target="_blank" rel="noopener">buradan oluştur</a>
+      (Contents: Read and write).</div>`;
+  }
+
+  async function kayanOku() {
+    if (anahtar()) {
+      try {
+        const v = JSON.parse(await oku('vitrin.json'));
+        return Array.isArray(v.kayan) ? v.kayan : [];
+      } catch (e) { /* anahtar geçersizse siteye düş */ }
+    }
+    try {
+      const r = await fetch('vitrin.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) return [];
+      const v = await r.json();
+      return Array.isArray(v.kayan) ? v.kayan : [];
+    } catch (e) { return []; }
+  }
+
+  async function urunOku() {
+    if (anahtar()) {
+      try {
+        return kartlariCoz(await oku('index.html')).map(({ id, ad, tur, foto }) => ({ id, ad, tur, foto }));
+      } catch (e) { /* anahtar geçersizse siteye düş */ }
+    }
+    try {
+      const html = await fetch('index.html?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.text());
+      return [...html.matchAll(/<div class="kart" id="(urun-[^"]+)"([^>]*)>/g)].map((m) => {
+        const al = (n) => (m[2].match(new RegExp(n + '="([^"]*)"')) || ['', ''])[1];
+        return { id: m[1], ad: al('data-ad'), tur: al('data-tur'), foto: al('data-foto') };
+      });
+    } catch (e) { return []; }
+  }
+
+  function ciz() {
+    const izgara = $('izgara');
+    if (DURUM.tip === 'kayan') {
+      $('ozet').textContent = DURUM.kayan.length + ' / ' + MAKS + ' fotoğraf';
+      izgara.innerHTML = DURUM.kayan.map((f, i) => `
+        <div class="yuva${DURUM.secim && DURUM.secim.tip === 'kayan' && DURUM.secim.i === i ? ' secili' : ''}" data-i="${i}">
+          <img src="${kacis(f.foto)}" alt="" draggable="false">
+          ${i === 0 ? '<span class="kapak">İlk kare</span>' : `<span class="rozet">${i + 1}</span>`}
+          <div class="arac">
+            <button type="button" class="kalem" data-menu="${i}" aria-label="Fotoğrafı düzenle">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.2V21h3.8L17.8 9.9l-3.8-3.8L3 17.2zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.9 1.9 3.8 3.8L20.7 7z"/></svg>
+            </button>
+          </div>
+        </div>`).join('') + (DURUM.kayan.length < MAKS ? `
+        <button class="ekle-yuva" type="button" id="kayan-ekle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Fotoğraf ekle</span>
+        </button>` : '');
+      return;
+    }
+
+    $('ozet').textContent = DURUM.urunler.length + ' / ' + ANA_MAKS + ' ürün';
+    izgara.innerHTML = DURUM.urunler.map((u, i) => `
+      <div class="urun-yuva${DURUM.secim && DURUM.secim.tip === 'ana' && DURUM.secim.i === i ? ' secili' : ''}" data-i="${i}">
+        <div class="urun-foto">
+          <img src="${kacis(u.foto)}" alt="" loading="lazy" draggable="false">
+          <div class="arac">
+            <button type="button" class="kalem" data-menu-urun="${i}" aria-label="Ürünü düzenle">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.2V21h3.8L17.8 9.9l-3.8-3.8L3 17.2zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0l-1.9 1.9 3.8 3.8L20.7 7z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="urun-ad">${kacis(u.ad)}<small>${kacis((u.tur || '').split('·')[0].trim())}</small></div>
+      </div>`).join('') + `
+      <button class="ekle-yuva" type="button" id="ana-ekle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>
+        <span>Ürün ekle</span>
+      </button>`;
+  }
+
+  async function kaydet(mesaj) {
+    await yaz('vitrin.json', b64(new TextEncoder().encode(JSON.stringify({ kayan: DURUM.kayan }, null, 2) + '\n')), mesaj);
+  }
+
+  async function oku(yol) {
+    const r = await istek(`/repos/${depo()}/contents/${yol}?ref=${DAL}`);
+    if (r.kod !== 200) throw new Error('Dosya okunamadı (' + r.kod + '). Anahtar gerekli.');
+    return new TextDecoder().decode(Uint8Array.from(atob(r.govde.content.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+  }
+
+  function kartBlok(html, id) {
+    const bas = html.indexOf('<div class="kart" id="' + id + '"');
+    if (bas < 0) return '';
+    const re = /<div\b|<\/div>/g;
+    re.lastIndex = bas;
+    let derinlik = 0, m;
+    while ((m = re.exec(html))) {
+      derinlik += m[0] === '</div>' ? -1 : 1;
+      if (derinlik === 0) return html.slice(bas, m.index + 6);
+    }
+    return '';
+  }
+
+  const kartlariCoz = (html) => [...html.matchAll(/<div class="kart" id="(urun-[^"]+)"([^>]*)>/g)].map((m) => {
+    const al = (n) => (m[2].match(new RegExp(n + '="([^"]*)"')) || ['', ''])[1];
+    return { id: m[1], ad: al('data-ad'), tur: al('data-tur'), foto: al('data-foto'), kat: al('data-k') };
+  });
+
+  let urunOnbellek = null;
+  async function urunHavuzu() {
+    if (urunOnbellek) return urunOnbellek;
+    const sayfalar = ['kadin.html', 'erkek.html'];
+    const metinler = await Promise.all(sayfalar.map((y) =>
+      fetch(y + '?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.text()).catch(() => '')));
+    const harita = new Map();
+    metinler.forEach((html, i) => kartlariCoz(html).forEach((u) => {
+      if (!harita.has(u.id)) harita.set(u.id, { ...u, sayfa: sayfalar[i] });
+    }));
+    urunOnbellek = [...harita.values()];
+    return urunOnbellek;
+  }
+
+  async function anaIdler() {
+    const html = await fetch('index.html?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.text()).catch(() => '');
+    return new Set(kartlariCoz(html).map((u) => u.id));
+  }
+
+  function katmanAc(html) {
+    $('katman-ic').innerHTML = html;
+    $('katman').hidden = false;
+  }
+  function katmanKapat() { $('katman').hidden = true; }
+
+  function sorAc(hedef = -1) {
+    if (hedef < 0 && DURUM.kayan.length >= MAKS) { bildir('Vitrin en fazla ' + MAKS + ' fotoğraf alır.', true); return; }
+    DURUM.hedef = hedef;
+    katmanAc(`<div class="secim-ust"><h3>${hedef < 0 ? 'Vitrine ne eklensin?' : 'Fotoğrafını mı değiştirelim, yoksa mevcut bir ürünle mi?'}</h3>
+        <button class="kapat" type="button" data-kapat aria-label="Kapat">&times;</button></div>
+      <button class="secim-btn" type="button" data-sec="foto">Fotoğraf yükle<small>Telefondan yeni bir kare</small></button>
+      <button class="secim-btn" type="button" data-sec="urun">Mevcut ürünlerden seç<small>Sitedeki bir ürünün fotoğrafı</small></button>`);
+  }
+
+  function eylemAc(tip, i) {
+    if (tip === 'kayan') {
+      const f = DURUM.kayan[i];
+      if (!f) return;
+      katmanAc(`<div class="secim-ust"><h3>${kacis(f.ad || 'Vitrin fotoğrafı')}</h3>
+          <button class="kapat" type="button" data-kapat aria-label="Kapat">&times;</button></div>
+        <button class="secim-btn" type="button" data-eylem="degistir">Değiştir<small>Yeni fotoğraf yükle</small></button>
+        <button class="secim-btn" type="button" data-eylem="sil">Sil<small>Vitrinden kaldır · ürün mağazada kalır</small></button>`);
+    } else {
+      const u = DURUM.urunler[i];
+      if (!u) return;
+      katmanAc(`<div class="secim-ust"><h3>${kacis(u.ad)}</h3>
+          <button class="kapat" type="button" data-kapat aria-label="Kapat">&times;</button></div>
+        <button class="secim-btn" type="button" data-eylem="degistir">Değiştir<small>Ürün sayfasında düzenle</small></button>
+        <button class="secim-btn" type="button" data-eylem="sil">Sil<small>Vitrinden çıkar · ürün mağazada kalır</small></button>`);
+    }
+    DURUM.eylem = { tip, i };
+  }
+
+  async function kayanSil(i) {
+    DURUM.secim = null;
+    DURUM.kayan.splice(i, 1);
+    ciz();
+    try { await kaydet('Vitrin fotoğrafı kaldırıldı'); bildir('Kaldırıldı.'); }
+    catch (hata) { bildir(hata.message, true); }
+  }
+
+  async function anaSil(i) {
+    const u = DURUM.urunler[i];
+    if (!u) return;
+    if (!anahtar()) { bildir('Önce panel girişinde GitHub anahtarını gir.', true); return; }
+    bildir('Çıkarılıyor…');
+    try {
+      const html = await oku('index.html');
+      const blok = kartBlok(html, u.id);
+      if (!blok) throw new Error('Kart bulunamadı.');
+      let yeni = html.split(blok).join('');
+      let n = 0;
+      yeni = yeni.replace(/class="k-no">\d+</g, () => 'class="k-no">' + String(++n).padStart(2, '0') + '<');
+      const kartAdet = (yeni.match(/<div class="kart"/g) || []).length;
+      yeni = yeni.replace(/(<(?:span|p) class="urun-sayi" id="urun-sayi">)[^<]*(<\/(?:span|p)>)/,
+        (m, a, b) => a + kartAdet + ' ürün' + b);
+      await yaz('index.html', b64(new TextEncoder().encode(yeni)), 'Ana sayfa vitrininden çıkarıldı: ' + u.ad);
+      DURUM.urunler.splice(i, 1);
+      ciz();
+      bildir(u.ad + ' vitrinden çıkarıldı.');
+    } catch (hata) { bildir(hata.message || 'Çıkarılamadı.', true); }
+  }
+
+  async function urunSecAc(tip, hedef = -1) {
+    const degistiriyor = hedef >= 0;
+    katmanAc(`<div class="secim-ust">
+        <h3>${degistiriyor ? 'Yerine hangi ürün koyulsun?' : tip === 'ana' ? 'Ana sayfaya hangi ürün eklensin?' : 'Vitrine hangi ürün eklensin?'}</h3>
+        <button class="kapat" type="button" data-kapat aria-label="Kapat">&times;</button>
+      </div>
+      <input class="secim-ara" id="secim-ara" type="search" placeholder="Ürün ara" autocomplete="off">
+      <div class="secim-liste" id="secim-liste"><p class="secim-bos">Yükleniyor…</p></div>
+      <div class="secim-uygula-kap"><button class="secim-uygula" id="secim-uygula" type="button" disabled>
+        ${degistiriyor ? 'Değiştir' : 'Ekle'}</button></div>`);
+
+    const [urunler, ekli] = await Promise.all([
+      urunHavuzu(),
+      tip === 'ana'
+        ? anaIdler()
+        : Promise.resolve(new Set(DURUM.kayan.map((x) => x.id).filter(Boolean)))
+    ]);
+
+    let secilen = null;
+    const uygulaDugme = $('secim-uygula');
+
+    const cizListe = (q) => {
+      const arama = q.trim().toLocaleLowerCase('tr');
+      const kalan = urunler.filter((u) => !ekli.has(u.id));
+      const bulunan = kalan.filter((u) =>
+        !arama || (u.ad + ' ' + u.tur).toLocaleLowerCase('tr').includes(arama));
+      $('secim-liste').innerHTML = bulunan.length ? bulunan.map((u) => `
+        <button class="secim-satir${secilen && secilen.id === u.id ? ' secili' : ''}" type="button" data-urun="${kacis(u.id)}">
+          <img src="${kacis(u.foto)}" alt="" draggable="false">
+          <span>${kacis(u.ad)}<small>${kacis((u.tur || '').split('·')[0].trim())}</small></span>
+        </button>`).join('')
+        : `<p class="secim-bos">${kalan.length ? 'Eşleşen ürün yok.' : 'Eklenebilecek başka ürün yok — önce vitrinden birini çıkar.'}</p>`;
+    };
+    cizListe('');
+
+    const ara = $('secim-ara');
+    ara.addEventListener('input', () => cizListe(ara.value));
+    setTimeout(() => ara.focus({ preventScroll: true }), 60);
+
+    $('secim-liste').addEventListener('click', (e) => {
+      const satir = e.target.closest('[data-urun]');
+      if (!satir) return;
+      secilen = urunler.find((u) => u.id === satir.dataset.urun) || null;
+      cizListe(ara.value);
+      uygulaDugme.disabled = !secilen;
+    });
+
+    uygulaDugme.addEventListener('click', async () => {
+      if (!secilen) return;
+      const urun = secilen;
+      uygulaDugme.disabled = true;
+      const kayit = {
+        id: urun.id, foto: urun.foto, ad: urun.ad, tur: urun.tur,
+        dm: 'Merhaba, ' + urun.ad + ' için bilgi alabilir miyim?', urun: true
+      };
+      if (tip === 'kayan') {
+        if (!degistiriyor && DURUM.kayan.length >= MAKS) { bildir('Vitrin en fazla ' + MAKS + ' fotoğraf alır.', true); uygulaDugme.disabled = false; return; }
+        const yedek = DURUM.kayan.slice();
+        if (degistiriyor) DURUM.kayan[hedef] = kayit;
+        else DURUM.kayan.push(kayit);
+        DURUM.secim = null;
+        try {
+          await kaydet(degistiriyor ? 'Vitrin fotoğrafı değiştirildi' : 'Vitrine ürün eklendi');
+          ciz();
+          katmanKapat();
+          bildir(urun.ad + (degistiriyor ? ' yerine kondu.' : ' vitrine eklendi.'));
+        } catch (hata) {
+          DURUM.kayan = yedek;
+          ciz();
+          uygulaDugme.disabled = false;
+          bildir(hata.message || 'Kaydedilemedi.', true);
+        }
+        return;
+      }
+      if (!degistiriyor && DURUM.urunler.length >= ANA_MAKS) { bildir('Ana sayfa vitrini en fazla ' + ANA_MAKS + ' ürün alır.', true); return; }
+      if (!anahtar()) { bildir('Önce panel girişinde GitHub anahtarını gir.', true); return; }
+      bildir(degistiriyor ? 'Değiştiriliyor…' : 'Ana sayfaya ekleniyor…');
+      try {
+        const html = await oku('index.html');
+        const kaynak = await fetch(urun.sayfa + '?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.text());
+        const blok = kartBlok(kaynak, urun.id);
+        if (!blok) throw new Error('Ürün kartı bulunamadı.');
+
+        let yeni;
+        if (degistiriyor) {
+          const eskiBlok = kartBlok(html, DURUM.urunler[hedef].id);
+          if (!eskiBlok) throw new Error('Eski kart bulunamadı.');
+          yeni = html.split(eskiBlok).join(blok.trim());
+        } else {
+          yeni = html.replace('<!-- YENI-URUN -->', blok.trim() + '\n      <!-- YENI-URUN -->');
+        }
+        let n = 0;
+        yeni = yeni.replace(/class="k-no">\d+</g, () => 'class="k-no">' + String(++n).padStart(2, '0') + '<');
+
+        await yaz('index.html', b64(new TextEncoder().encode(yeni)),
+          degistiriyor ? 'Ana sayfa vitrini değiştirildi: ' + urun.ad : 'Ana sayfa vitrinine ürün eklendi: ' + urun.ad);
+        const yeniKayit = { id: urun.id, ad: urun.ad, tur: urun.tur, foto: urun.foto };
+        if (degistiriyor) DURUM.urunler[hedef] = yeniKayit;
+        else DURUM.urunler.push(yeniKayit);
+        DURUM.secim = null;
+        ciz();
+        katmanKapat();
+        bildir(urun.ad + (degistiriyor ? ' yerine kondu.' : ' ana sayfaya eklendi.'));
+      } catch (hata) {
+        uygulaDugme.disabled = false;
+        bildir(hata.message || 'Eklenemedi.', true);
+      }
+    });
+  }
+
+  function dosyaSec(hedef) {
+    DURUM.hedef = hedef;
+    $('dosya').value = '';
+    $('dosya').click();
+  }
+
+  $('dosya').addEventListener('change', async (e) => {
+    const secili = e.target.files && e.target.files[0];
+    if (!secili) return;
+    if (!anahtar()) { bildir('Önce panel girişinde GitHub anahtarını gir.', true); return; }
+    if (DURUM.yukleniyor) return;
+    if (DURUM.hedef < 0 && DURUM.kayan.length >= MAKS) {
+      bildir('Vitrin en fazla ' + MAKS + ' fotoğraf alır.', true);
+      return;
+    }
+    DURUM.yukleniyor = true;
+    bildir('Fotoğraf yükleniyor…');
+    try {
+      const blob = await kucult(secili);
+      const bayt = new Uint8Array(await blob.arrayBuffer());
+      const ad = `img/vitrin/${Date.now()}-${slug(secili.name.replace(/\.[^.]+$/, ''))}.jpg`;
+      bildir('Yükleniyor… (' + Math.max(1, Math.round(bayt.length / 1024)) + ' KB)');
+      await yaz(ad, b64(bayt), 'Vitrin fotoğrafı: ' + ad);
+
+      const onceki = DURUM.hedef >= 0 ? DURUM.kayan[DURUM.hedef] : null;
+      if (onceki) DURUM.kayan[DURUM.hedef] = { ...onceki, foto: ad };
+      else DURUM.kayan.push({ foto: ad, ad: '', tur: '' });
+      await kaydet('Vitrin güncellendi');
+
+      const kontrol = await oku('vitrin.json');
+      if (!kontrol.includes(ad)) throw new Error('Kayıt doğrulanamadı, tekrar dene.');
+
+      ciz();
+      bildir('Yüklendi ve kaydedildi. Site ~1 dakikada yenilenir.');
+    } catch (hata) {
+      bildir(hata.message || 'Yükleme başarısız.', true);
+    } finally {
+      DURUM.yukleniyor = false;
+    }
+  });
+
+  $('izgara').addEventListener('click', async (e) => {
+    const ekle = e.target.closest('#kayan-ekle');
+    if (ekle) { sorAc(); return; }
+    const kart = e.target.closest('.yuva') || e.target.closest('.urun-yuva');
+    if (DURUM.secim && DURUM.secim.tip === 'kayan' && DURUM.tip === 'kayan' && kart) {
+      const i = Number(kart.dataset.i);
+      const secili = DURUM.secim.i;
+      if (i === secili) { secimiBirak(); return; }
+      const simdi = Date.now();
+      if (DURUM.ciftTik && DURUM.ciftTik.i === i && simdi - DURUM.ciftTik.t < 700) {
+        await yerDegistir(secili, i);
+        return;
+      }
+      DURUM.ciftTik = { i, t: simdi };
+      kart.classList.add('hedef');
+      setTimeout(() => kart.classList.remove('hedef'), 700);
+      bildir('Bir kez daha dokun: yerleri değişsin.');
+      return;
+    }
+    if (DURUM.secim) {
+      if (kart) {
+        const i = Number(kart.dataset.i);
+        if (!Number.isNaN(i) && !(DURUM.secim.tip === DURUM.tip && DURUM.secim.i === i)) {
+          DURUM.secim = { tip: DURUM.tip, i };
+          ciz();
+          return;
+        }
+      } else {
+        const simdi = Date.now();
+        if (DURUM.sonBosTik && simdi - DURUM.sonBosTik < 400) {
+          DURUM.secim = null;
+          DURUM.sonBosTik = 0;
+          ciz();
+          return;
+        }
+        DURUM.sonBosTik = simdi;
+        return;
+      }
+    }
+    const menu = e.target.closest('[data-menu]');
+    if (menu) { eylemAc('kayan', Number(menu.dataset.menu)); return; }
+    const menuUrun = e.target.closest('[data-menu-urun]');
+    if (menuUrun) { eylemAc('ana', Number(menuUrun.dataset.menuUrun)); return; }
+  });
+
+  $('izgara').addEventListener('contextmenu', (e) => {
+    if (e.target.closest('.yuva') || e.target.closest('.urun-yuva')) e.preventDefault();
+  });
+
+  let basiliZaman = null;
+  let basiliYuva = null;
+
+  function secimiBirak() {
+    DURUM.secim = null;
+    DURUM.ciftTik = null;
+    ciz();
+  }
+
+  async function yerDegistir(a, b) {
+    DURUM.secim = null;
+    DURUM.ciftTik = null;
+    [DURUM.kayan[a], DURUM.kayan[b]] = [DURUM.kayan[b], DURUM.kayan[a]];
+    ciz();
+    try {
+      await kaydet('Vitrin sırası değişti');
+      bildir('Yerleri değişti.');
+    } catch (hata) {
+      [DURUM.kayan[a], DURUM.kayan[b]] = [DURUM.kayan[b], DURUM.kayan[a]];
+      ciz();
+      bildir(hata.message || 'Kaydedilemedi.', true);
+    }
+  }
+
+  $('izgara').addEventListener('pointerdown', (e) => {
+    if (DURUM.tip !== 'kayan') return;
+    const yuva = e.target.closest('.yuva');
+    if (!yuva || e.target.closest('button') || e.target.closest('a')) return;
+    basiliYuva = yuva;
+    const i = Number(yuva.dataset.i);
+    basiliZaman = setTimeout(() => {
+      basiliZaman = null;
+      yuva.classList.add('tut');
+      if (navigator.vibrate) navigator.vibrate(12);
+      DURUM.secim = { tip: 'kayan', i };
+      DURUM.ciftTik = null;
+      ciz();
+      bildir('Yer değiştirmek istediğin kareye iki kez dokun.');
+    }, 260);
+  });
+
+  const basmayiBitir = () => {
+    if (basiliZaman) { clearTimeout(basiliZaman); basiliZaman = null; }
+    if (basiliYuva) { basiliYuva.classList.remove('tut'); basiliYuva = null; }
+  };
+  window.addEventListener('pointerup', basmayiBitir);
+  window.addEventListener('pointercancel', basmayiBitir);
+
+  function doluUyari() {
+    katmanAc(`<div class="secim-ust"><h3>Ana sayfa vitrini dolu</h3>
+        <button class="kapat" type="button" data-kapat aria-label="Kapat">&times;</button></div>
+      <p style="font-size:.84rem;color:var(--soluk);line-height:1.6;margin-bottom:16px">
+        Vitrinde ${DURUM.urunler.length} ürün var (en fazla ${ANA_MAKS}).
+        Yeni ürün eklemek için önce içindekilerden birini kaldır: kaleme bas → <b>Sil</b>.
+        Sonra “Ürün ekle” ile yerine koy.
+      </p>
+      <button class="secim-btn" type="button" data-kapat>Tamam</button>`);
+  }
+
+  $('izgara').addEventListener('click', (e) => {
+    if (!e.target.closest('#ana-ekle')) return;
+    if (DURUM.urunler.length >= ANA_MAKS) doluUyari();
+    else urunSecAc('ana');
+  });
+
+  $('katman').addEventListener('click', (e) => {
+    if (e.target === $('katman') || e.target.closest('[data-kapat]')) { katmanKapat(); return; }
+    const sec = e.target.closest('[data-sec]');
+    if (sec) {
+      katmanKapat();
+      if (sec.dataset.sec === 'foto') dosyaSec(DURUM.hedef);
+      else urunSecAc('kayan', DURUM.hedef);
+      return;
+    }
+    const ey = e.target.closest('[data-eylem]');
+    if (!ey || !DURUM.eylem) return;
+    const { tip, i } = DURUM.eylem;
+    DURUM.eylem = null;
+    katmanKapat();
+    if (ey.dataset.eylem === 'degistir') {
+      if (tip === 'kayan') sorAc(i);
+      else urunSecAc('ana', i);
+    } else if (tip === 'kayan') {
+      kayanSil(i);
+    } else {
+      anaSil(i);
+    }
+  });
+
+  document.querySelectorAll('.sekme').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll('.sekme').forEach((x) => x.classList.toggle('secili', x === b));
+    DURUM.tip = b.dataset.tip;
+    DURUM.secim = null;
+    ciz();
+  }));
+
+  (async () => {
+    uyariYaz();
+    const tip = new URLSearchParams(location.search).get('tip');
+    if (tip === 'ana') {
+      DURUM.tip = 'ana';
+      document.querySelectorAll('.sekme').forEach((x) => x.classList.toggle('secili', x.dataset.tip === 'ana'));
+    }
+    DURUM.kayan = await kayanOku();
+    DURUM.urunler = await urunOku();
+    ciz();
+  })();
+})();
+</script>
+<script>
+(() => {
+  const ANAHTAR = 'zhr-konum-' + location.pathname.split('/').pop();
+  window.addEventListener('scroll', () => {
+    sessionStorage.setItem(ANAHTAR, String(Math.round(window.scrollY)));
+  }, { passive: true });
+  window.addEventListener('load', () => {
+    const y = Number(sessionStorage.getItem(ANAHTAR) || 0);
+    if (y > 40) setTimeout(() => window.scrollTo(0, y), 160);
+  });
+})();
+</script>
+</body>
+</html>

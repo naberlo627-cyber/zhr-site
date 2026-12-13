@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ZHR · Hikâyeler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --krem:#F6F2EA; --kagit:#FBF8F2; --ink:#1A1613; --soluk:#7C7267;
+    --bordo:#7A2230; --cizgi:rgba(26,22,19,.13); --yesil:#4B6B4A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--krem);color:var(--ink);
+    font-family:'Inter Tight',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+  a{color:inherit}
+  button,input,textarea,select{font:inherit;color:inherit}
+
+  #sayfa{max-width:960px;margin:0 auto;padding:34px 24px 90px}
+  .ust{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+  .ust-marka{font-family:'Bodoni Moda',serif;font-size:1.35rem;letter-spacing:.16em;
+    text-decoration:none;color:inherit}
+  .ust-marka span{font-family:'Inter Tight',sans-serif;font-size:.62rem;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--soluk);margin-left:10px;vertical-align:middle}
+  .geri{display:inline-flex;align-items:center;gap:7px;font-size:.72rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--soluk);text-decoration:none;margin-bottom:22px}
+  .geri:hover{color:var(--ink)}
+
+  .kutu{background:var(--kagit);border:1px solid var(--cizgi);border-radius:14px;padding:22px;margin-bottom:16px}
+  .kutu h2{font-family:'Bodoni Moda',serif;font-size:1.05rem;font-weight:500;letter-spacing:.02em;margin-bottom:4px}
+  .kutu p.ipucu{font-size:.78rem;color:var(--soluk);line-height:1.6;margin-bottom:16px}
+
+  .damla{border:1px dashed rgba(26,22,19,.24);border-radius:12px;padding:26px 18px;text-align:center;
+    cursor:pointer;transition:background .2s,border-color .2s}
+  .damla:hover,.damla.uzerinde{background:rgba(26,22,19,.03);border-color:rgba(26,22,19,.45)}
+  .damla strong{display:block;font-size:.92rem;font-weight:500}
+  .damla small{display:block;font-size:.76rem;color:var(--soluk);margin-top:5px}
+
+  .yeni-liste{display:grid;gap:10px;margin-top:16px}
+  .yeni{display:grid;grid-template-columns:86px 1fr auto;gap:12px;align-items:start;
+    background:#fff;border:1px solid var(--cizgi);border-radius:12px;padding:10px}
+  .yeni .onizleme{width:86px;height:120px;border-radius:8px;overflow:hidden;background:#EFE9DF;position:relative}
+  .yeni .onizleme img,.yeni .onizleme video{width:100%;height:100%;object-fit:cover;display:block}
+  .yeni .onizleme span{position:absolute;left:6px;top:6px;background:rgba(26,22,19,.8);color:var(--krem);
+    font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:100px}
+  .alan{display:block;margin-bottom:8px}
+  .alan:last-child{margin-bottom:0}
+  .alan span{display:block;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soluk);margin-bottom:4px}
+  .alan input,.alan textarea{width:100%;border:1px solid var(--cizgi);border-radius:8px;padding:8px 10px;
+    background:#fff;font-size:.86rem;outline:none;transition:border-color .2s}
+  .alan input:focus,.alan textarea:focus{border-color:rgba(26,22,19,.5)}
+  .alan textarea{resize:vertical;min-height:52px}
+
+  .dugme{border:0;border-radius:100px;padding:11px 20px;font-size:.82rem;letter-spacing:.02em;cursor:pointer;
+    background:var(--ink);color:var(--krem);transition:opacity .2s,transform .2s}
+  .dugme:hover{opacity:.88}
+  .dugme:disabled{opacity:.45;cursor:default}
+  .dugme.sade{background:transparent;color:var(--ink);border:1px solid var(--cizgi)}
+  .dugme.tehlike{background:transparent;color:var(--bordo);border:1px solid rgba(122,34,48,.3)}
+  .dugme.mini{padding:6px 12px;font-size:.72rem}
+
+  .satirlar{display:grid;gap:10px;margin-top:6px}
+  .satir{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;
+    background:#fff;border:1px solid var(--cizgi);border-radius:12px;padding:9px}
+  .satir .kapak{width:64px;height:88px;border-radius:8px;overflow:hidden;background:#EFE9DF}
+  .satir .kapak img,.satir .kapak video{width:100%;height:100%;object-fit:cover;display:block}
+  .satir .ad{font-size:.9rem;font-weight:500}
+  .satir .alt{font-size:.74rem;color:var(--soluk);margin-top:3px;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;max-width:44ch}
+  .satir .arac{display:flex;gap:6px;align-items:center}
+  .satir .arac button{width:32px;height:32px;border-radius:50%;border:1px solid var(--cizgi);background:#fff;
+    display:grid;place-items:center;cursor:pointer;font-size:.9rem;color:var(--soluk);transition:all .2s}
+  .satir .arac button:hover{color:var(--ink);border-color:rgba(26,22,19,.4)}
+  .satir .arac button.sil:hover{color:var(--bordo);border-color:rgba(122,34,48,.4)}
+  .bos-not{font-size:.82rem;color:var(--soluk);padding:14px 0}
+
+  .ig-satir{display:flex;align-items:center;gap:9px;font-size:.82rem;color:var(--soluk);line-height:1.5}
+  .ig-nok{width:8px;height:8px;border-radius:50%;background:#C9C1B6;flex:0 0 auto}
+  .ig-satir.canli .ig-nok{background:var(--yesil);box-shadow:0 0 0 4px rgba(47,107,71,.14)}
+  .ig-satir.kapali .ig-nok{background:var(--bordo);box-shadow:0 0 0 4px rgba(122,34,48,.12)}
+  .ig-satir b{color:var(--ink);font-weight:500}
+  .durum{font-size:.78rem;color:var(--soluk);min-height:20px;margin-top:12px}
+  .durum.hata{color:var(--bordo)}
+  .durum.iyi{color:var(--yesil)}
+
+  .anahtar{display:flex;gap:8px;align-items:center}
+  .anahtar input{flex:1;border:1px solid var(--cizgi);border-radius:8px;padding:9px 11px;background:#fff;font-size:.85rem}
+
+  @media(max-width:640px){
+    #sayfa{padding:22px 16px 70px}
+    .yeni{grid-template-columns:64px 1fr}
+    .yeni .onizleme{width:64px;height:92px}
+    .yeni .dugme{grid-column:1/-1}
+    .satir{grid-template-columns:52px 1fr}
+    .satir .kapak{width:52px;height:72px}
+    .satir .arac{grid-column:1/-1;justify-content:flex-end}
+  }
+</style>
+</head>
+<body>
+<main id="sayfa">
+  <a class="geri" href="panel.html">&larr; Panel</a>
+  <div class="ust">
+    <a class="ust-marka" href="panel.html" title="Panel ana sayfa">ZHR <span>Hikâyeler</span></a>
+  </div>
+
+  <div class="kutu" id="anahtar-kutu" hidden>
+    <h2>Yayın anahtarı</h2>
+    <p class="ipucu">Yayın anahtarını bir kez gir; bu tarayıcıda saklanır. Anahtar yoksa yazılımcından iste.</p>
+    <div class="anahtar">
+      <input id="anahtar-girdi" type="password" placeholder="Yayın anahtarı" autocomplete="off">
+      <button class="dugme" id="anahtar-kaydet" type="button">Kaydet</button>
+    </div>
+  </div>
+
+  <div class="kutu">
+    <h2>Instagram bağlantısı</h2>
+    <p class="ipucu">ZHR hikâyeyi Instagram'a atar; site 10 dakikada bir otomatik çeker, burada oynatır.
+      Sitede yayınlanan hikâye yoksa ürünlerden üretilen tanıtım hikâyeleri oynar.</p>
+    <div class="ig-satir" id="ig-durum"><span class="ig-nok"></span><span>Kontrol ediliyor…</span></div>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="dugme" id="ig-cek" type="button">Instagram'dan şimdi çek</button>
+    </div>
+    <div class="durum" id="ig-mesaj"></div>
+    <details style="margin-top:10px">
+      <summary class="ipucu" style="cursor:pointer;margin:0">Bağlantı yoksa ne olur?</summary>
+      <ol class="ipucu" style="margin:10px 0 0 18px;line-height:1.9">
+        <li>Hikâyeyi Instagram'a attığında site onu kendisi çeker, burada oynatır.</li>
+        <li>Bunun için Instagram hesabının <b>İşletme</b> hesabı olması yeterli.</li>
+        <li>Kurulana kadar sitede ürünlerden üretilen tanıtım hikâyeleri oynar.</li>
+        <li>Bağlantı kurulu değilse <b>yazılımcına ulaş</b> — kurulumu o bir kez yapar, senin bir şey yapman gerekmez.</li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="kutu">
+    <h2>Hikâye ekle</h2>
+    <p class="ipucu">Videoyu ya da fotoğrafı buradan seç; sitede Instagram'a gitmeden, izin istemeden oynar.
+      Dikey (9:16) video en iyi sonuç verir. Tek seferde birkaç dosya seçebilirsin.</p>
+    <div class="damla" id="damla">
+      <strong>Dosya seç ya da buraya bırak</strong>
+      <small>Video (mp4) veya fotoğraf (jpg/png) · video için en fazla 12 MB</small>
+    </div>
+    <input type="file" id="dosya" accept="image/*,video/*" multiple hidden>
+    <div class="yeni-liste" id="yeni-liste"></div>
+    <div class="durum" id="durum"></div>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="dugme" id="yayinla" type="button" disabled>Hikâyeleri yayınla</button>
+      <button class="dugme sade" id="temizle" type="button" hidden>Seçimi temizle</button>
+    </div>
+  </div>
+
+  <div class="kutu">
+    <h2>Sitedeki hikâyeler</h2>
+    <p class="ipucu">Sıra, sitedeki oynatma sırasıdır. Hikâyeler 5 saniyede bir otomatik geçer; videolar kendi süresinde oynar.</p>
+    <div class="satirlar" id="satirlar"><p class="bos-not">Yükleniyor…</p></div>
+    <div class="durum" id="liste-durum"></div>
+  </div>
+</main>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  if (sessionStorage.getItem('zhr-panel') !== '1') { location.replace('panel.html'); return; }
+
+  const GH = 'https://api.github.com';
+  const DAL = 'main';
+  const VARSAYILAN_DEPO = 'naberlo627-cyber/zhr-site';
+  const KLASOR = 'hikaye';
+  const DOSYA = KLASOR + '/hikaye.json';
+  const depo = () => localStorage.getItem('zhr-gh-depo') || VARSAYILAN_DEPO;
+  const anahtar = () => localStorage.getItem('zhr-gh-anahtar') || '';
+  const MAKS_VIDEO = 12 * 1024 * 1024;
+
+  const DURUM = { yeni: [], mevcut: null, mesgul: false };
+
+  const kacis = (t) => String(t == null ? '' : t)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+  function yaz(metin, hata, hedef) {
+    const k = hedef || $('durum');
+    k.textContent = metin;
+    k.className = 'durum' + (hata ? ' hata' : metin ? ' iyi' : '');
+  }
+
+  const b64 = (metin) => btoa(String.fromCharCode(...new TextEncoder().encode(metin)));
+  const b64Coz = (metin) => new TextDecoder().decode(Uint8Array.from(atob(metin.replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+
+  async function istek(yol, secenek = {}) {
+    const cevap = await fetch(GH + yol, {
+      ...secenek,
+      cache: 'no-store',
+      headers: {
+        Authorization: 'Bearer ' + anahtar(),
+        Accept: 'application/vnd.github+json',
+        ...(secenek.headers || {})
+      }
+    });
+    let govde = null;
+    try { govde = await cevap.json(); } catch (e) { govde = null; }
+    return { kod: cevap.status, govde };
+  }
+
+  async function dosyaOku(yol) {
+    const { kod, govde } = await istek(`/repos/${depo()}/contents/${yol}?ref=${DAL}`);
+    if (kod !== 200) return null;
+    return { sha: govde.sha, metin: b64Coz(govde.content || '') };
+  }
+
+  function hataCoz(kod, cevap) {
+    const ham = (cevap && cevap.message) || '';
+    if (kod === 401) return new Error('Anahtar geçersiz. Yeni bir anahtar gir.');
+    if (kod === 403 || /not accessible/i.test(ham)) return new Error('Anahtar geçersiz görünüyor. Yazılımcından yeni anahtar iste.');
+    if (kod === 404) return new Error('Site bulunamadı. Yazılımcına haber ver.');
+    return new Error(ham || ('Yazılamadı (' + kod + ')'));
+  }
+
+  async function yazDosya(yol, icerikB64, mesaj) {
+    const dene = async (sha) => {
+      const govde = { message: mesaj, content: icerikB64, branch: DAL };
+      if (sha) govde.sha = sha;
+      const { kod, govde: cevap } = await istek(`/repos/${depo()}/contents/${yol}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(govde)
+      });
+      if (kod !== 200 && kod !== 201) { const h = hataCoz(kod, cevap); h.kod = kod; throw h; }
+    };
+    const guncelSha = async () => {
+      const m = await istek(`/repos/${depo()}/contents/${yol}?ref=${DAL}`);
+      return m.kod === 200 ? m.govde.sha : null;
+    };
+    let sha = await guncelSha();
+    for (let d = 1; d <= 4; d++) {
+      try { await dene(sha); return; }
+      catch (hata) {
+        if (!(hata.kod === 409 || hata.kod === 422) || d === 4) throw hata;
+        await new Promise((r) => setTimeout(r, 700 * d));
+        sha = await guncelSha();
+      }
+    }
+  }
+
+  const veriUrl = (yol) => `${yol}?t=${Date.now()}`;
+
+  async function hikayeVerisi() {
+    if (anahtar()) {
+      const d = await dosyaOku(DOSYA).catch(() => null);
+      if (d) { try { return { veri: JSON.parse(d.metin), sha: d.sha }; } catch (e) { /* bozuksa aşağı düş */ } }
+      return { veri: { hesap: 'zhr.torbali', hikayeler: [] }, sha: null };
+    }
+    try {
+      const c = await fetch(veriUrl(DOSYA), { cache: 'no-store' });
+      if (c.ok) return { veri: await c.json(), sha: null };
+    } catch (e) {}
+    return { veri: { hesap: 'zhr.torbali', hikayeler: [] }, sha: null };
+  }
+
+  /* ---------- fotoğraf küçültme ---------- */
+  function fotoKucult(dosya) {
+    return new Promise((coz, red) => {
+      const url = URL.createObjectURL(dosya);
+      const img = new Image();
+      img.onload = () => {
+        const en = 1080, boy = 1920;
+        const olcek = Math.min(1, en / img.width, boy / img.height);
+        const tuval = document.createElement('canvas');
+        tuval.width = Math.round(img.width * olcek);
+        tuval.height = Math.round(img.height * olcek);
+        tuval.getContext('2d').drawImage(img, 0, 0, tuval.width, tuval.height);
+        URL.revokeObjectURL(url);
+        coz(tuval.toDataURL('image/jpeg', 0.82).split(',')[1]);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); red(new Error('Fotoğraf okunamadı: ' + dosya.name)); };
+      img.src = url;
+    });
+  }
+
+  function dosyaOkuB64(dosya) {
+    return new Promise((coz, red) => {
+      const okuyucu = new FileReader();
+      okuyucu.onload = () => coz(String(okuyucu.result).split(',')[1]);
+      okuyucu.onerror = () => red(new Error('Dosya okunamadı: ' + dosya.name));
+      okuyucu.readAsDataURL(dosya);
+    });
+  }
+
+  /* ---------- yeni dosya seçimi ---------- */
+  function yeniCiz() {
+    $('yeni-liste').innerHTML = DURUM.yeni.map((y, i) => `
+      <div class="yeni" data-i="${i}">
+        <div class="onizleme">
+          ${y.tur === 'video'
+            ? `<video src="${y.onizleme}" muted playsinline preload="metadata"></video>`
+            : `<img src="${y.onizleme}" alt="">`}
+          <span>${y.tur === 'video' ? 'Video' : 'Fotoğraf'}</span>
+        </div>
+        <div>
+          <label class="alan"><span>Başlık</span>
+            <input data-alan="baslik" value="${kacis(y.baslik)}" placeholder="Yeni gelenler"></label>
+          <label class="alan"><span>Açıklama (isteğe bağlı)</span>
+            <textarea data-alan="metin" placeholder="Kaban, triko ve gömlekler rafa çıktı.">${kacis(y.metin)}</textarea></label>
+          <label class="alan"><span>Bağlantı (isteğe bağlı)</span>
+            <input data-alan="baglanti" value="${kacis(y.baglanti)}" placeholder="https://ig.me/m/zhr.torbali"></label>
+        </div>
+        <button class="dugme tehlike mini" type="button" data-kaldir="${i}">Kaldır</button>
+      </div>`).join('');
+    $('yayinla').disabled = !DURUM.yeni.length || DURUM.mesgul;
+    $('temizle').hidden = !DURUM.yeni.length;
+    const adet = DURUM.yeni.length;
+    if (adet) yaz(adet + ' dosya hazır. Başlıkları kontrol edip yayınla.');
+  }
+
+  function dosyalariAl(liste) {
+    [...liste].forEach((dosya) => {
+      const video = /^video\//.test(dosya.type);
+      const foto = /^image\//.test(dosya.type);
+      if (!video && !foto) return;
+      if (video && dosya.size > MAKS_VIDEO) {
+        yaz(dosya.name + ' çok büyük (' + (dosya.size / 1048576).toFixed(1) + ' MB). Video en fazla 12 MB olmalı.', true);
+        return;
+      }
+      DURUM.yeni.push({
+        dosya,
+        tur: video ? 'video' : 'resim',
+        onizleme: URL.createObjectURL(dosya),
+        baslik: '',
+        metin: '',
+        baglanti: ''
+      });
+    });
+    yeniCiz();
+  }
+
+  $('damla').addEventListener('click', () => $('dosya').click());
+  $('dosya').addEventListener('change', (e) => { dosyalariAl(e.target.files); e.target.value = ''; });
+  ['dragenter', 'dragover'].forEach((o) => $('damla').addEventListener(o, (e) => {
+    e.preventDefault(); $('damla').classList.add('uzerinde');
+  }));
+  ['dragleave', 'drop'].forEach((o) => $('damla').addEventListener(o, (e) => {
+    e.preventDefault(); $('damla').classList.remove('uzerinde');
+  }));
+  $('damla').addEventListener('drop', (e) => { if (e.dataTransfer && e.dataTransfer.files) dosyalariAl(e.dataTransfer.files); });
+
+  $('yeni-liste').addEventListener('input', (e) => {
+    const kutu = e.target.closest('.yeni');
+    if (!kutu) return;
+    const i = Number(kutu.dataset.i);
+    const alan = e.target.dataset.alan;
+    if (alan && DURUM.yeni[i]) DURUM.yeni[i][alan] = e.target.value;
+  });
+  $('yeni-liste').addEventListener('click', (e) => {
+    const k = e.target.closest('[data-kaldir]');
+    if (!k) return;
+    const i = Number(k.dataset.kaldir);
+    if (DURUM.yeni[i]) URL.revokeObjectURL(DURUM.yeni[i].onizleme);
+    DURUM.yeni.splice(i, 1);
+    yeniCiz();
+    if (!DURUM.yeni.length) yaz('');
+  });
+  $('temizle').addEventListener('click', () => {
+    DURUM.yeni.forEach((y) => URL.revokeObjectURL(y.onizleme));
+    DURUM.yeni = [];
+    yeniCiz();
+    yaz('');
+  });
+
+  /* ---------- yayınla ---------- */
+  function adUret(dosya, i) {
+    const uzanti = (dosya.name.split('.').pop() || '').toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin';
+    return `${KLASOR}/h-${Date.now()}-${i}.${uzanti}`;
+  }
+
+  $('yayinla').addEventListener('click', async () => {
+    if (DURUM.mesgul || !DURUM.yeni.length) return;
+    if (!anahtar()) { anahtarKutusu(true); yaz('Önce yayın anahtarını gir.', true); return; }
+    DURUM.mesgul = true;
+    $('yayinla').disabled = true;
+    const toplam = DURUM.yeni.length;
+    try {
+      const { veri } = await hikayeVerisi();
+      const hikayeler = Array.isArray(veri.hikayeler) ? veri.hikayeler.slice() : [];
+      for (let i = 0; i < toplam; i++) {
+        const y = DURUM.yeni[i];
+        yaz(`Yükleniyor ${i + 1}/${toplam}: ${y.dosya.name}`);
+        const yol = adUret(y.dosya, i + 1);
+        const icerik = y.tur === 'video' ? await dosyaOkuB64(y.dosya) : await fotoKucult(y.dosya);
+        await yazDosya(yol, icerik, 'Hikâye eklendi: ' + (y.baslik || y.dosya.name));
+        hikayeler.push({
+          dosya: yol,
+          tur: y.tur,
+          baslik: y.baslik.trim(),
+          metin: y.metin.trim(),
+          baglanti: y.baglanti.trim(),
+          tarih: new Date().toISOString()
+        });
+      }
+      yaz('Liste güncelleniyor…');
+      veri.hikayeler = hikayeler;
+      veri.hesap = veri.hesap || 'zhr.torbali';
+      veri.guncelleme = new Date().toISOString();
+      await yazDosya(DOSYA, b64(JSON.stringify(veri, null, 2)), 'Hikâyeler güncellendi (' + toplam + ')');
+      DURUM.yeni.forEach((y) => URL.revokeObjectURL(y.onizleme));
+      DURUM.yeni = [];
+      yeniCiz();
+      yaz(toplam + ' hikâye yayınlandı. Site 1 dakika içinde gösterir.', false);
+      await listeyiYukle();
+    } catch (hata) {
+      yaz(hata.message || 'Yayınlanamadı.', true);
+    } finally {
+      DURUM.mesgul = false;
+      $('yayinla').disabled = !DURUM.yeni.length;
+    }
+  });
+
+  /* ---------- mevcut liste ---------- */
+  function satirCiz() {
+    const liste = (DURUM.mevcut && DURUM.mevcut.hikayeler) || [];
+    if (!liste.length) {
+      $('satirlar').innerHTML = '<p class="bos-not">Henüz hikâye yok. Site şimdilik mağaza fotoğraflarını gösteriyor.</p>';
+      return;
+    }
+    $('satirlar').innerHTML = liste.map((h, i) => `
+      <div class="satir" data-i="${i}">
+        <div class="kapak">${h.tur === 'video'
+          ? `<video src="${kacis(h.dosya)}#t=0.1" muted playsinline preload="metadata"></video>`
+          : `<img src="${kacis(h.dosya)}" alt="">`}</div>
+        <div>
+          <div class="ad">${kacis(h.baslik || (h.tur === 'video' ? 'Video hikâye' : 'Fotoğraf hikâye'))}</div>
+          <div class="alt">${kacis(h.metin || h.dosya)}</div>
+        </div>
+        <div class="arac">
+          <button type="button" data-yukari="${i}" title="Yukarı" ${i === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" data-asagi="${i}" title="Aşağı" ${i === liste.length - 1 ? 'disabled' : ''}>↓</button>
+          <button class="sil" type="button" data-sil="${i}" title="Sil">✕</button>
+        </div>
+      </div>`).join('');
+  }
+
+  async function listeyiYukle() {
+    const { veri } = await hikayeVerisi();
+    DURUM.mevcut = veri;
+    satirCiz();
+  }
+
+  async function veriYaz(veri, mesaj) {
+    veri.guncelleme = new Date().toISOString();
+    await yazDosya(DOSYA, b64(JSON.stringify(veri, null, 2)), mesaj);
+    DURUM.mevcut = veri;
+    satirCiz();
+  }
+
+  $('satirlar').addEventListener('click', async (e) => {
+    const yukari = e.target.closest('[data-yukari]');
+    const asagi = e.target.closest('[data-asagi]');
+    const sil = e.target.closest('[data-sil]');
+    const veri = DURUM.mevcut;
+    if (!veri || !Array.isArray(veri.hikayeler)) return;
+    if (!anahtar()) { anahtarKutusu(true); yaz('Önce yayın anahtarını gir.', true, $('liste-durum')); return; }
+
+    if (yukari || asagi) {
+      const i = Number((yukari || asagi).dataset[yukari ? 'yukari' : 'asagi']);
+      const hedef = yukari ? i - 1 : i + 1;
+      if (hedef < 0 || hedef >= veri.hikayeler.length) return;
+      const kopya = veri.hikayeler.slice();
+      [kopya[i], kopya[hedef]] = [kopya[hedef], kopya[i]];
+      veri.hikayeler = kopya;
+      try { await veriYaz(veri, 'Hikâye sırası değişti'); yaz('Sıra güncellendi.', false, $('liste-durum')); }
+      catch (hata) { yaz(hata.message, true, $('liste-durum')); }
+      return;
+    }
+
+    if (sil) {
+      const i = Number(sil.dataset.sil);
+      const h = veri.hikayeler[i];
+      if (!h) return;
+      if (!confirm('Bu hikâye silinsin mi?')) return;
+      const kopya = veri.hikayeler.slice();
+      kopya.splice(i, 1);
+      veri.hikayeler = kopya;
+      try {
+        await veriYaz(veri, 'Hikâye silindi: ' + (h.baslik || h.dosya));
+        const kalan = JSON.stringify(veri);
+        if (h.dosya && !kalan.includes(h.dosya)) {
+          const d = await istek(`/repos/${depo()}/contents/${h.dosya}?ref=${DAL}`);
+          if (d.kod === 200) {
+            await istek(`/repos/${depo()}/contents/${h.dosya}`, {
+              method: 'DELETE',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ message: 'Hikâye dosyası silindi: ' + h.dosya, sha: d.govde.sha, branch: DAL })
+            }).catch(() => {});
+          }
+        }
+        yaz('Hikâye silindi.', false, $('liste-durum'));
+      } catch (hata) { yaz(hata.message, true, $('liste-durum')); }
+    }
+  });
+
+  /* ---------- Instagram bağlantısı ---------- */
+  async function igDurum() {
+    const k = $('ig-durum'), m = $('ig-mesaj');
+    let sir = null;
+    const s = await istek('/repos/' + depo() + '/actions/secrets');
+    if (s.kod === 200 && s.govde) sir = (s.govde.secrets || []).map((x) => x.name);
+    const bagli = sir ? sir.some((n) => n === 'IG_TOKEN' || n === 'IG_SESSIONID') : null;
+
+    let kosu = null;
+    const c = await istek('/repos/' + depo() + '/actions/workflows/hikaye.yml/runs?per_page=1');
+    if (c.kod === 200 && c.govde && (c.govde.workflow_runs || []).length) kosu = c.govde.workflow_runs[0];
+
+    let adet = 0;
+    const d = await dosyaOku(DOSYA);
+    if (d) { try { adet = (JSON.parse(d.metin).hikayeler || []).length; } catch (e) { adet = 0; } }
+
+    const parca = [];
+    if (bagli === true) parca.push('<b>Bağlı</b> — hikâyeler otomatik çekiliyor');
+    else if (bagli === false) parca.push('<b>Bağlı değil</b> — yazılımcın kurulumu yapmalı');
+    else parca.push('Bağlantı durumu görülemedi — yazılımcına sor');
+    parca.push('sitede <b>' + adet + '</b> hikâye');
+    if (kosu) {
+      const t = new Date(kosu.created_at);
+      const dk = Math.round((Date.now() - t.getTime()) / 60000);
+      const ne = kosu.conclusion === 'success' ? 'başarılı' : kosu.conclusion === 'failure' ? 'hata' : (kosu.status || 'çalışıyor');
+      parca.push('son çekim ' + (dk < 60 ? dk + ' dk önce' : Math.round(dk / 60) + ' sa önce') + ' (' + ne + ')');
+    }
+    k.className = 'ig-satir ' + (bagli ? 'canli' : bagli === false ? 'kapali' : '');
+    k.innerHTML = '<span class="ig-nok"></span><span>' + parca.join(' · ') + '</span>';
+    if (bagli === false) {
+      m.className = 'durum hata';
+      m.textContent = 'Otomatik çekim henüz kurulmadı. Yazılımcına haber ver, kurulumu o yapar.';
+    } else {
+      m.className = 'durum';
+      m.textContent = '';
+    }
+  }
+
+  $('ig-cek').addEventListener('click', async () => {
+    const m = $('ig-mesaj');
+    $('ig-cek').disabled = true;
+    m.className = 'durum';
+    m.textContent = 'İstek gönderiliyor…';
+    const r = await istek('/repos/' + depo() + '/actions/workflows/hikaye.yml/dispatches', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: DAL })
+    });
+    if (r.kod === 204) {
+      m.className = 'durum iyi';
+      m.textContent = 'Çekim başladı. 1-2 dakika içinde hikâyeler güncellenir.';
+      setTimeout(() => { igDurum(); listeyiYukle(); }, 45000);
+    } else if (r.kod === 403 || r.kod === 404) {
+      m.className = 'durum hata';
+      m.textContent = 'Bu işlem için yetki yok. Yazılımcına haber ver, o çeksin.';
+    } else {
+      m.className = 'durum hata';
+      m.textContent = 'Çekim başlatılamadı (HTTP ' + r.kod + ').';
+    }
+    $('ig-cek').disabled = false;
+  });
+
+  /* ---------- anahtar ---------- */
+  function anahtarKutusu(goster) {
+    $('anahtar-kutu').hidden = !goster;
+    if (goster) $('anahtar-girdi').focus({ preventScroll: true });
+  }
+  $('anahtar-kaydet').addEventListener('click', async () => {
+    const deger = $('anahtar-girdi').value.trim();
+    if (!deger) return;
+    localStorage.setItem('zhr-gh-anahtar', deger);
+    $('anahtar-girdi').value = '';
+    anahtarKutusu(false);
+    yaz('Anahtar kaydedildi.', false);
+    await listeyiYukle();
+  });
+
+  anahtarKutusu(!anahtar());
+  if (anahtar()) igDurum().catch(() => {});
+  else $('ig-durum').innerHTML = '<span class="ig-nok"></span><span>Yayın anahtarını girince durum burada görünür.</span>';
+  listeyiYukle().catch(() => { $('satirlar').innerHTML = '<p class="bos-not">Liste okunamadı.</p>'; });
+})();
+</script>
+</body>
+</html>

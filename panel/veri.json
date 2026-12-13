@@ -1,0 +1,106 @@
+{
+ "guncelleme": "2026-12-13T12:03:10Z",
+ "gunler": {
+  "2026-11-14": 0,
+  "2026-11-15": 0,
+  "2026-11-16": 0,
+  "2026-11-17": 0,
+  "2026-11-18": 0,
+  "2026-11-19": 0,
+  "2026-11-20": 0,
+  "2026-11-21": 0,
+  "2026-11-22": 0,
+  "2026-11-23": 0,
+  "2026-11-24": 0,
+  "2026-11-25": 0,
+  "2026-11-26": 0,
+  "2026-11-27": 0,
+  "2026-11-28": 0,
+  "2026-11-29": 0,
+  "2026-11-30": 0,
+  "2026-12-01": 0,
+  "2026-12-02": 0,
+  "2026-12-03": 0,
+  "2026-12-04": 0,
+  "2026-12-05": 0,
+  "2026-12-06": 0,
+  "2026-12-07": 0,
+  "2026-12-08": 0,
+  "2026-12-09": 0,
+  "2026-12-10": 0,
+  "2026-12-11": 0,
+  "2026-12-12": 0,
+  "2026-12-13": 0
+ },
+ "sayfalar": {
+  "ana": 0,
+  "kadin": 0,
+  "erkek": 0
+ },
+ "urunler": {
+  "urun-valla-iyi-siir": {
+   "bakma": 0,
+   "dm": 0
+  },
+  "urun-siir-atri-cocuk": {
+   "bakma": 0,
+   "dm": 0
+  },
+  "urun-cocuk": {
+   "bakma": 0,
+   "dm": 0
+  },
+  "urun-test-kaban": {
+   "bakma": 0,
+   "dm": 0
+  },
+  "urun-kurk-detayli-kaban": {
+   "bakma": 0,
+   "dm": 0
+  },
+  "urun-triko-kazak": {
+   "bakma": 0,
+   "dm": 0
+  },
+  "urun-gri-kaban": {
+   "bakma": 0,
+   "dm": 0
+  },
+  "urun-bordo-hirka": {
+   "bakma": 0,
+   "dm": 0
+  },
+  "urun-nane-triko-kazak": {
+   "bakma": 0,
+   "dm": 0
+  },
+  "urun-lila-triko-kazak": {
+   "bakma": 0,
+   "dm": 0
+  },
+  "urun-siyah-kurk-kaban": {
+   "bakma": 0,
+   "dm": 0
+  },
+  "urun-bej-kase-kaban": {
+   "bakma": 0,
+   "dm": 0
+  },
+  "urun-zumrut-hirka": {
+   "bakma": 0,
+   "dm": 0
+  },
+  "urun-lacivert-hirka": {
+   "bakma": 0,
+   "dm": 0
+  },
+  "urun-erkek-triko-kazak": {
+   "bakma": 0,
+   "dm": 0
+  },
+  "urun-erkek-hirka": {
+   "bakma": 0,
+   "dm": 0
+  }
+ }
+}

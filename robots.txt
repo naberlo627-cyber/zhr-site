@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /panel.html
+Disallow: /urunler.html
+Disallow: /urun-ekle.html
+Disallow: /urun.html
+Disallow: /vitrin.html
+Disallow: /hikaye.html
+Disallow: /panel/
+
+Sitemap: https://naberlo627-cyber.github.io/zhr-site/sitemap.xml

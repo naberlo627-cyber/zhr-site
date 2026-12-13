@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#F7F3EC">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Ürün · ZHR Giyim</title>
+<meta name="description" content="ZHR Giyim ürünü — Torbalı mağazasında deneyerek alın.">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="ZHR Giyim">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Ürün · ZHR Giyim">
+<meta property="og:description" content="Torbalı mağazasında deneyerek alın.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://naberlo627-cyber.github.io/zhr-site/urun-detay.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
+<style>
+  :root{color-scheme:only light}
+  [hidden]{display:none !important}
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#F7F3EC; --ink:#17130F; --bordo:#7A2230; --paper:#EDE6DA;
+    --soluk:rgba(23,19,15,.72); --cizgi:rgba(23,19,15,.13);
+  }
+  body{background:var(--bg);color:var(--ink);font-family:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+  img,video{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--bordo);outline-offset:3px}
+
+  .ust{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:24px;
+    padding:16px clamp(18px,4vw,56px);background:rgba(247,243,236,.92);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--cizgi)}
+  .marka{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-size:1.32rem;letter-spacing:.17em;line-height:1}
+  .ust nav{display:flex;gap:20px;margin-left:auto;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+  .ust nav a{color:var(--soluk)}
+  .ust nav a:hover{color:var(--ink)}
+  .ust .ig{font-size:.82rem;color:var(--bordo);white-space:nowrap}
+
+  main{padding:clamp(18px,3vw,40px) clamp(18px,4vw,56px) 72px}
+  .izle{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,60px);align-items:start}
+
+.medya{position:relative}
+  .g-ok{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:40px;height:40px;border-radius:50%;
+    border:1px solid rgba(26,22,19,.14);background:rgba(247,243,236,.92);color:var(--ink);cursor:pointer;
+    display:grid;place-items:center;font-size:16px;line-height:1;transition:background .18s}
+  .g-ok:hover{background:#fff}
+  .g-ok[hidden]{display:none}
+  .g-sol{left:10px}
+  .g-sag{right:10px}
+  @media (max-width:640px){.g-ok{width:36px;height:36px;font-size:15px}.g-sol{left:6px}.g-sag{right:6px}}
+  .sahne{position:relative;background:var(--paper);border:1px solid var(--cizgi);overflow:hidden}
+  .sahne img,.sahne video{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;-webkit-user-drag:none;user-select:none}
+  .sahne .sayac{position:absolute;right:12px;bottom:12px;padding:5px 10px;font-size:.72rem;
+    letter-spacing:.06em;background:rgba(23,19,15,.72);color:#F7F3EC}
+    opacity:.6;transition:opacity .2s,border-color .2s}
+
+  .bilgi{padding-top:6px;position:sticky;top:96px}
+  .geri{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--soluk);margin-bottom:18px}
+  .geri:hover{color:var(--ink)}
+  h1{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-size:clamp(2rem,4.2vw,3.1rem);
+    line-height:1.06;letter-spacing:-.02em}
+  .tur{font-size:.86rem;color:var(--soluk);margin-top:10px;letter-spacing:.02em}
+  .fiyat{font-size:1.5rem;font-weight:500;letter-spacing:-.02em;margin-top:18px;font-variant-numeric:tabular-nums}
+  .aciklama{font-size:.95rem;line-height:1.75;color:var(--soluk);margin-top:16px;max-width:38ch}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .dm,.dene{display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;
+    font-size:.88rem;letter-spacing:.02em;border:1px solid var(--ink);transition:background .2s,color .2s}
+  .dm{background:var(--ink);color:var(--bg)}
+  .dm:hover{background:var(--bordo);border-color:var(--bordo)}
+  .dene{color:var(--ink)}
+  .dene:hover{background:var(--ink);color:var(--bg)}
+  .notlar{list-style:none;margin-top:26px;padding-top:22px;border-top:1px solid var(--cizgi);
+    display:grid;gap:10px;font-size:.85rem;color:var(--soluk)}
+  .notlar li{display:flex;gap:10px;align-items:baseline}
+  .notlar li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--bordo);flex:0 0 auto;transform:translateY(-2px)}
+
+  .benzer{margin-top:clamp(44px,6vw,84px)}
+  .benzer h2{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soluk);
+    padding-bottom:14px;border-bottom:1px solid var(--cizgi)}
+  .benzer-liste{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px);margin-top:24px}
+  .b-kart{display:block}
+  .b-kart .kutu{overflow:hidden;background:var(--paper);border:1px solid var(--cizgi)}
+  .b-kart img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s ease}
+  .b-kart:hover img{transform:scale(1.04)}
+  .b-kart h3{font-size:.95rem;font-weight:500;margin-top:10px;letter-spacing:-.01em}
+  .b-kart .b-fiyat{font-size:.86rem;color:var(--soluk);margin-top:3px;font-variant-numeric:tabular-nums}
+
+  .bos{max-width:44ch;padding:14vh 0}
+  .bos h1{font-size:clamp(1.7rem,3.4vw,2.4rem)}
+  .bos p{margin-top:14px;color:var(--soluk);line-height:1.75}
+  .bos a{display:inline-block;margin-top:22px;color:var(--bordo);font-size:.9rem}
+
+  .alt{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;
+    padding:26px clamp(18px,4vw,56px);border-top:1px solid var(--cizgi);font-size:.8rem;color:var(--soluk)}
+
+  @media (max-width:900px){
+    .izle{grid-template-columns:1fr;gap:22px}
+    .bilgi{position:static;padding-top:0}
+    .benzer-liste{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ust nav{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="index.html">ZHR</a>
+  <nav>
+    <a href="kadin.html">Kadın</a>
+    <a href="erkek.html">Erkek</a>
+    <a href="index.html#magaza">Mağaza</a>
+  </nav>
+  <a class="ig" href="https://www.instagram.com/zhr.torbali/" target="_blank" rel="noopener">@zhr.torbali</a>
+</header>
+
+<main id="sayfa">
+  <div class="izle" id="izle" hidden>
+    <div class="medya">
+      <div class="sahne" id="sahne"></div>
+      <button class="g-ok g-sol" id="g-sol" type="button" aria-label="Önceki görsel" hidden>&larr;</button>
+      <button class="g-ok g-sag" id="g-sag" type="button" aria-label="Sonraki görsel" hidden>&rarr;</button>
+    </div>
+    <div class="bilgi">
+      <a class="geri" id="geri" href="kadin.html">&larr; <span id="geri-ad">Geri</span></a>
+      <h1 id="ad">Ürün</h1>
+      <p class="tur" id="tur"></p>
+      <p class="fiyat" id="fiyat"></p>
+      <p class="aciklama" id="aciklama" hidden></p>
+      <div class="cta">
+        <a class="dm" id="dm" href="https://ig.me/m/zhr.torbali" target="_blank" rel="noopener">DM'den sor &rarr;</a>
+        <a class="dene" href="https://www.google.com/maps/dir/?api=1&amp;destination=ZHR+Giyim+Torbal%C4%B1+%C4%B0zmir" target="_blank" rel="noopener">Mağazada dene</a>
+      </div>
+      <ul class="notlar">
+        <li>Torbalı mağazasında deneyerek al</li>
+        <li>Her gün 09:00 — 21:00 açık</li>
+        <li>Beden ve stok için Instagram'dan DM</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bos" id="bos" hidden>
+    <h1>Ürün bulunamadı.</h1>
+    <p>Aradığın ürün kaldırılmış olabilir. Kataloğa dönüp tekrar bakabilirsin.</p>
+    <a href="index.html">&larr; Ana sayfaya dön</a>
+  </div>
+
+  <section class="benzer" id="benzer" hidden>
+    <h2>Benzer ürünler</h2>
+    <div class="benzer-liste" id="benzer-liste"></div>
+  </section>
+</main>
+
+<footer class="alt">
+  <span>ZHR Giyim · Torbalı, İzmir</span>
+  <span>Erdinç Tekirli Cad. No:6 · 09:00—21:00</span>
+</footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const kacis = (t) => String(t == null ? '' : t)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const fiyatYaz = (ham) => {
+    const sayi = Number(String(ham || '').replace(/\D/g, ''));
+    return sayi ? sayi.toLocaleString('tr-TR') + ' ₺' : '';
+  };
+  const kimlik = new URLSearchParams(location.search).get('id') || '';
+  const KAYNAKLAR = ['index.html', 'kadin.html', 'erkek.html'];
+  let MEDYA = [], SIRA = 0;
+
+  async function kartBul() {
+    for (const kaynak of KAYNAKLAR) {
+      try {
+        const cevap = await fetch(kaynak, { cache: 'no-store' });
+        if (!cevap.ok) continue;
+        const belge = new DOMParser().parseFromString(await cevap.text(), 'text/html');
+        const kart = belge.getElementById(kimlik);
+        if (kart && kart.classList.contains('kart')) return { kart, belge, kaynak };
+      } catch (e) { /* sıradaki kaynağı dene */ }
+    }
+    return null;
+  }
+
+  function medyaTopla(kart) {
+    const liste = [];
+    kart.querySelectorAll('img').forEach((img) => {
+      if (img.src) liste.push({ tur: 'resim', src: img.getAttribute('src'), alt: img.getAttribute('alt') || '' });
+    });
+    kart.querySelectorAll('video').forEach((v) => {
+      if (v.getAttribute('src')) liste.push({
+        tur: 'video', src: v.getAttribute('src'), kapak: v.getAttribute('poster') || '', alt: ''
+      });
+    });
+    const kapak = kart.dataset.foto;
+    if (kapak && !liste.some((m) => m.src === kapak)) liste.unshift({ tur: 'resim', src: kapak, alt: '' });
+    return liste;
+  }
+
+  function sahneCiz() {
+    const m = MEDYA[SIRA];
+    if (!m) return;
+    const sahne = $('sahne');
+    if (m.tur === 'video') {
+      sahne.innerHTML = '<video src="' + kacis(m.src) + '"' + (m.kapak ? ' poster="' + kacis(m.kapak) + '"' : '') +
+        ' controls autoplay muted loop playsinline></video>';
+    } else {
+      sahne.innerHTML = '<img src="' + kacis(m.src) + '" alt="' + kacis(m.alt || $('ad').textContent) + '" decoding="async">';
+    }
+    sahne.insertAdjacentHTML('beforeend',
+      MEDYA.length > 1 ? '<span class="sayac">' + (SIRA + 1) + ' / ' + MEDYA.length + '</span>' : '');
+    document.getElementById('g-sol').hidden = MEDYA.length < 2;
+    document.getElementById('g-sag').hidden = MEDYA.length < 2;
+  }
+
+  function benzerCiz(belge, kart, kaynak) {
+    const kategori = (kart.dataset.k || '').split(' ')[0];
+    const liste = [...belge.querySelectorAll('.kart')]
+      .filter((k) => k.id !== kart.id && (k.dataset.k || '').split(' ')[0] === kategori)
+      .slice(0, 4);
+    if (!liste.length) return;
+    $('benzer-liste').innerHTML = liste.map((k) => {
+      const fiyat = fiyatYaz(k.dataset.fiyat);
+      return '<a class="b-kart" href="urun-detay.html?id=' + encodeURIComponent(k.id) + '">' +
+        '<div class="kutu"><img src="' + kacis(k.dataset.foto) + '" alt="' + kacis(k.dataset.ad) + '" loading="lazy" decoding="async"></div>' +
+        '<h3>' + kacis(k.dataset.ad) + '</h3>' +
+        (fiyat ? '<div class="b-fiyat">' + fiyat + '</div>' : '') + '</a>';
+    }).join('');
+    $('benzer').hidden = false;
+    $('benzer').dataset.kaynak = kaynak;
+  }
+
+  function geriBagla(kart, kaynak) {
+    const erkek = (kart.dataset.k || '').includes('erkek');
+    const hedef = erkek ? 'erkek.html' : 'kadin.html';
+    $('geri').href = hedef;
+    $('geri-ad').textContent = erkek ? 'Erkek' : 'Kadın';
+  }
+
+  async function kur() {
+    const bulunan = await kartBul();
+    if (!bulunan) { $('bos').hidden = false; document.title = 'Ürün bulunamadı · ZHR Giyim'; return; }
+    const { kart, belge, kaynak } = bulunan;
+
+    const ad = kart.dataset.ad || 'Ürün';
+    const tur = kart.dataset.tur || '';
+    const fiyat = fiyatYaz(kart.dataset.fiyat);
+    const aciklama = (kart.dataset.aciklama || '').trim();
+
+    MEDYA = medyaTopla(kart);
+    $('ad').textContent = ad;
+    $('tur').textContent = tur;
+    $('fiyat').textContent = fiyat || 'Fiyat için DM';
+    $('fiyat').style.color = fiyat ? '' : 'var(--soluk)';
+    $('fiyat').style.fontSize = fiyat ? '' : '1rem';
+    if (aciklama) { $('aciklama').textContent = aciklama; $('aciklama').hidden = false; }
+
+    const dm = $('dm');
+    dm.href = 'https://ig.me/m/zhr.torbali';
+    dm.setAttribute('aria-label', ad + ' için Instagram DM');
+
+    document.title = ad + ' · ZHR Giyim';
+    const aciklamaMeta = [tur, fiyat].filter(Boolean).join(' · ');
+    document.querySelector('meta[name="description"]').content = aciklamaMeta
+      ? ad + ' — ' + aciklamaMeta + '. Torbalı mağazasında deneyerek alın.'
+      : ad + ' — ZHR Giyim, Torbalı.';
+    const ogBaslik = document.querySelector('meta[property="og:title"]');
+    if (ogBaslik) ogBaslik.content = ad + ' · ZHR Giyim';
+    const ogResim = document.querySelector('meta[property="og:image"]');
+    if (ogResim && kart.dataset.foto) ogResim.content = new URL(kart.dataset.foto, location.href).href;
+    const kanonik = document.querySelector('link[rel="canonical"]');
+    if (kanonik) kanonik.href = location.href.split('?')[0] + '?id=' + encodeURIComponent(kimlik);
+
+    geriBagla(kart, kaynak);
+    sahneCiz();
+    benzerCiz(belge, kart, kaynak);
+    $('izle').hidden = false;
+
+    document.addEventListener('keydown', (e) => {
+      if (MEDYA.length < 2) return;
+      if (e.key === 'ArrowRight') { SIRA = (SIRA + 1) % MEDYA.length; sahneCiz(); }
+      if (e.key === 'ArrowLeft') { SIRA = (SIRA - 1 + MEDYA.length) % MEDYA.length; sahneCiz(); }
+    });
+
+    const sahneEl = $('sahne');
+    const gec = (yon) => {
+      if (MEDYA.length < 2) return;
+      SIRA = (SIRA + yon + MEDYA.length) % MEDYA.length;
+      sahneCiz();
+    };
+    document.getElementById('g-sol').addEventListener('click', (e) => { e.stopPropagation(); gec(-1); });
+    document.getElementById('g-sag').addEventListener('click', (e) => { e.stopPropagation(); gec(1); });
+    let basX = null, basY = null;
+    sahneEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) { basX = null; return; }
+      basX = e.touches[0].clientX; basY = e.touches[0].clientY;
+    }, { passive: true });
+    sahneEl.addEventListener('touchend', (e) => {
+      if (basX === null) return;
+      const d = e.changedTouches[0];
+      const dx = d.clientX - basX, dy = d.clientY - basY;
+      basX = null;
+      if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy)) gec(dx < 0 ? 1 : -1);
+    }, { passive: true });
+    let fareX = null;
+    sahneEl.addEventListener('mousedown', (e) => { fareX = e.clientX; });
+    sahneEl.addEventListener('mouseup', (e) => {
+      if (fareX === null) return;
+      const dx = e.clientX - fareX;
+      fareX = null;
+      if (Math.abs(dx) > 35) gec(dx < 0 ? 1 : -1);
+    });
+    sahneEl.addEventListener('dragstart', (e) => e.preventDefault());
+  }
+
+  kur();
+})();
+</script>
+</body>
+</html>

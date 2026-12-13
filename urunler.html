@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ZHR · Ürünler</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --krem:#F6F2EA; --kagit:#FBF8F2; --ink:#1A1613; --soluk:#7C7267;
+    --bordo:#7A2230; --cizgi:rgba(26,22,19,.13); --cizgi-2:rgba(26,22,19,.07);
+    --yesil:#4B6B4A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--krem);color:var(--ink);
+    font-family:'Inter Tight',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+  body{min-height:100vh}
+  a{color:inherit}
+  button,input{font:inherit;color:inherit}
+
+  /* ---- giriş ---- */
+  #giris{min-height:100vh;display:grid;place-items:center;padding:32px}
+  #giris[hidden],#panel[hidden]{display:none}
+  .giris-kutu{width:100%;max-width:390px}
+  .giris-marka{font-family:'Bodoni Moda',serif;font-size:1.6rem;letter-spacing:.16em;margin-bottom:34px}
+  .giris-marka span{font-family:'Inter Tight',sans-serif;font-size:.66rem;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--soluk);margin-left:12px;vertical-align:middle}
+  .giris-bas{font-size:1.5rem;font-weight:400;letter-spacing:-.03em;margin-bottom:8px}
+  .giris-not{font-size:.86rem;color:var(--soluk);margin-bottom:26px}
+  .giris-form{display:flex;flex-direction:column;gap:12px}
+  .giris-form input{width:100%;padding:15px 16px;background:var(--kagit);
+    border:1px solid var(--cizgi);border-radius:2px;outline:none;letter-spacing:.02em}
+  .giris-form input:focus{border-color:var(--ink)}
+  .giris-form button{padding:15px 16px;background:var(--ink);color:var(--krem);border:0;
+    border-radius:2px;letter-spacing:.12em;text-transform:uppercase;font-size:.72rem;cursor:pointer;
+    transition:background .25s}
+  .giris-form button:hover{background:var(--bordo)}
+  .hata{font-size:.8rem;color:var(--bordo);min-height:18px}
+
+  /* ---- panel ---- */
+  #panel{max-width:1180px;margin:0 auto;padding:38px 32px 72px}
+  .ust{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding-right:150px;
+    padding-bottom:20px;border-bottom:1px solid var(--cizgi);margin-bottom:38px}
+  .ust-marka{font-family:'Bodoni Moda',serif;font-size:1.35rem;letter-spacing:.16em}
+  .ust-marka span{font-family:'Inter Tight',sans-serif;font-size:.62rem;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--soluk);margin-left:10px;vertical-align:middle}
+  .ust-sag{display:flex;align-items:center;gap:18px}
+
+  .kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--cizgi);
+    border:1px solid var(--cizgi);margin-bottom:38px}
+  .kpi-c{background:var(--kagit);padding:26px 24px 24px}
+  .kpi-e{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soluk)}
+  .kpi-s{font-size:clamp(2.1rem,4vw,2.7rem);line-height:1;font-weight:300;
+    margin-top:14px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+  .kpi-a{font-size:.74rem;color:var(--soluk);margin-top:10px}
+  .kpi-a b{color:var(--yesil);font-weight:500}
+
+  .blok{margin-bottom:44px}
+  .blok-bas{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+  .blok-bas h2{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+  .blok-bas span{font-size:.74rem;color:var(--soluk)}
+
+  .grafik-kap{border:1px solid var(--cizgi);background:var(--kagit);padding:26px 22px 12px}
+  .grafik svg{display:block;width:100%;height:auto;overflow:visible}
+  .cubuk{fill:var(--ink);transition:fill .2s}
+  .cubuk:hover{fill:var(--bordo)}
+  .eksen{stroke:var(--cizgi);stroke-width:1}
+  .etiket{fill:var(--soluk);font-size:9px;letter-spacing:.02em}
+  .deger{fill:var(--ink);font-size:9px;font-variant-numeric:tabular-nums}
+
+  .ikili{display:grid;grid-template-columns:1fr 1.35fr;gap:44px}
+  .liste{display:flex;flex-direction:column}
+  .satir{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--cizgi-2)}
+  .satir:first-child{border-top:1px solid var(--cizgi-2)}
+  .satir-ad{flex:1;font-size:.94rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .satir-s{font-size:.86rem;color:var(--soluk);font-variant-numeric:tabular-nums;min-width:42px;text-align:right}
+  .bar{height:3px;background:var(--cizgi);width:74px;flex:0 0 auto;position:relative}
+  .bar i{position:absolute;inset:0 auto 0 0;background:var(--bordo)}
+  .bos{font-size:.86rem;color:var(--soluk);padding:18px 0}
+
+  .sil-hucre{width:1%;white-space:nowrap;text-align:right;padding-right:0!important}
+  .sil-dugme{padding:5px 9px;line-height:1;border:1px solid var(--cizgi-2);border-radius:6px;
+    font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;
+    background:#fff;color:var(--soluk);cursor:pointer}
+  .sil-dugme:hover{color:#7a2230;border-color:rgba(122,34,48,.4)}
+  .sil-dugme[disabled]{opacity:.5;cursor:default}
+
+  .tablo{width:100%;border-collapse:collapse}
+  .tablo th{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soluk);
+    font-weight:500;text-align:right;padding:0 0 12px}
+  .tablo th:first-child{text-align:left}
+  .tablo td{padding:13px 0;border-top:1px solid var(--cizgi-2);font-size:.9rem;text-align:right;
+    font-variant-numeric:tabular-nums}
+  .tablo td:first-child{text-align:left}
+  .tablo .tur{color:var(--soluk);font-size:.78rem;margin-left:8px}
+  .tablo .sifir{color:var(--soluk)}
+
+  .alt{display:flex;
+    justify-content:space-between;gap:20px;font-size:.74rem;color:var(--soluk)}
+  .alt a{text-decoration:none;border-bottom:1px solid var(--cizgi)}
+
+  .iskelet{background:linear-gradient(90deg,var(--cizgi-2),rgba(26,22,19,.03),var(--cizgi-2));
+    background-size:200% 100%;animation:kay .9s infinite linear;border-radius:2px;color:transparent}
+  @keyframes kay{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+  /* ---- ürün ekle ---- */
+  .ekle-ac{position:fixed;top:18px;right:18px;z-index:70;background:var(--ink);color:var(--krem);
+    border:0;border-radius:2px;padding:10px 16px;font-size:.7rem;letter-spacing:.12em;
+    text-transform:uppercase;cursor:pointer;transition:background .25s;
+    box-shadow:0 3px 18px rgba(26,22,19,.18)}
+  .ekle-ac:hover{background:var(--bordo)}
+  
+  
+  
+  @keyframes iceri{from{transform:translateX(24px);opacity:.4}to{transform:none;opacity:1}}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  .alan{display:flex;flex-direction:column;gap:7px;min-width:0}
+  .alan label{font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soluk)}
+  .alan input[type=text],.alan input[type=password],.alan select,.alan textarea{
+    padding:11px 13px;background:#fff;border:1px solid var(--cizgi);border-radius:2px;
+    outline:none;font-size:.9rem;width:100%}
+  .alan textarea{resize:vertical;min-height:72px}
+  .alan input:focus,.alan select:focus,.alan textarea:focus{border-color:var(--ink)}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  .secenek-satir{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 0}
+  .secenek-satir + .secenek-satir{border-top:1px solid var(--cizgi)}
+  .secenek-satir strong{display:block;font-size:.86rem;font-weight:600}
+  .secenek-satir em{font-style:normal;display:block;font-size:.72rem;color:var(--soluk);margin-top:2px}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  .ad-hucre{cursor:text}
+  .ad-hucre:hover{color:var(--bordo)}
+  .ad-girdi{width:100%;padding:6px 8px;border:1px solid var(--ink);border-radius:2px;
+    font:inherit;font-size:.86rem;background:#fff}
+  .ad-dugme{display:inline-flex;gap:8px;margin-top:6px}
+  .ad-kaydet,.ad-vazgec{background:none;border:1px solid var(--cizgi);border-radius:2px;
+    padding:4px 10px;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .ad-kaydet{background:var(--bordo);color:#fff;border-color:var(--bordo)}
+  
+  
+  
+  .ayar summary{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soluk);
+    cursor:pointer;padding:4px 0}
+  .ayar-ic{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:12px}
+
+  @media(max-width:860px){
+    #panel{padding:26px 20px 56px}
+    .ekle-ac{top:12px;right:12px;padding:9px 13px;font-size:.64rem}
+    .ust{padding-right:0}
+    
+    
+    .kpi{grid-template-columns:1fr 1fr}
+    .ikili{grid-template-columns:1fr;gap:34px}
+    .ust{flex-direction:column;align-items:flex-start;gap:14px}
+    .bar{width:48px}
+  }
+.geri{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soluk);
+    text-decoration:none;transition:.2s}
+  .geri:hover{color:var(--ink)}
+
+  .kat{border-top:1px solid var(--cizgi)}
+  .kat:last-of-type{border-bottom:1px solid var(--cizgi)}
+  .kat summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:20px 0}
+  .kat summary::-webkit-details-marker{display:none}
+  .kat-ad{flex:1;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+  .kat-sayi{font-size:.8rem;color:var(--soluk)}
+  .kat-ok{width:11px;height:11px;color:var(--soluk);transition:transform .25s}
+  .kat[open] .kat-ok{transform:rotate(90deg)}
+  .kat-ic{padding:0 0 22px}
+  .kat-bos{margin:0;padding:4px 0 8px;font-size:.86rem;color:var(--soluk)}
+  .kat .tablo th{padding-top:0}
+  .kat .tablo td:first-child{padding-left:0}
+
+  .p-filtre{margin-bottom:22px}
+  .p-ara{width:100%;padding:13px 16px;border:1px solid var(--cizgi);border-radius:12px;
+    background:#fff;outline:none;font-size:.92rem}
+  .p-ara:focus{border-color:var(--ink)}
+  .p-cips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .pcip.mod{background:var(--ink);color:var(--krem);border-color:var(--ink);letter-spacing:.04em}
+  .p-sirala{margin-right:4px;padding:9px 12px;border:1px solid var(--cizgi);border-radius:100px;
+    background:#fff;font:inherit;font-size:.74rem;color:var(--ink);cursor:pointer;appearance:none;
+    background-image:linear-gradient(45deg,transparent 50%,var(--soluk) 50%),linear-gradient(135deg,var(--soluk) 50%,transparent 50%);
+    background-position:calc(100% - 15px) 50%,calc(100% - 11px) 50%;background-size:4px 4px,4px 4px;background-repeat:no-repeat;
+    padding-right:30px}
+  .p-sirala:hover{border-color:var(--ink)}
+  .pcip{padding:9px 15px;border:1px solid var(--cizgi);border-radius:100px;background:transparent;
+    font-size:.8rem;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+  .pcip:hover{border-color:rgba(26,22,19,.45)}
+  .pcip.secili{background:var(--ink);color:var(--krem);border-color:var(--ink)}
+
+  .p-liste{display:flex;flex-direction:column;gap:12px}
+  .sayfalama{display:flex;justify-content:center;gap:8px;padding-top:22px}
+  .sayfalama button{width:38px;height:38px;border:1px solid var(--cizgi);border-radius:50%;
+    background:#fff;font:inherit;font-size:.82rem;color:var(--ink);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .sayfalama button:hover{border-color:var(--ink)}
+  .sayfalama button.secili{background:var(--ink);color:var(--krem);border-color:var(--ink)}
+  .p-kart{display:flex;gap:14px;padding:13px;border:1px solid var(--cizgi);border-radius:16px;
+    background:var(--kagit);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+  .p-kart:hover{border-color:rgba(26,22,19,.35);box-shadow:0 6px 22px rgba(26,22,19,.06)}
+  .p-foto{width:84px;height:106px;flex:none;border-radius:10px;overflow:hidden;background:#EFE9DF;
+    position:relative}
+  .p-foto img{width:100%;height:100%;object-fit:cover;display:block}
+  .p-foto small{position:absolute;left:0;right:0;bottom:0;background:rgba(26,22,19,.55);color:#fff;
+    font-size:.58rem;text-align:center;padding:3px 0;letter-spacing:.08em;text-transform:uppercase}
+  .p-govde{min-width:0;flex:1}
+  .p-ad{font-size:.98rem;font-weight:500;letter-spacing:-.01em}
+  .p-meta{font-size:.78rem;color:var(--soluk);margin-top:4px}
+  .p-renk{font-size:.8rem;margin-top:6px}
+  .p-not{font-size:.78rem;color:var(--soluk);margin-top:6px;line-height:1.5;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .p-sag{display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex:none}
+  .p-rozet{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;
+    border-radius:100px;background:rgba(75,107,74,.16);color:#3C5A3B;white-space:nowrap}
+  .p-rozet.vitrin{background:rgba(122,34,48,.11);color:var(--bordo)}
+  .p-rozet.beklemede{background:rgba(176,124,32,.2);color:#8A5A0B}
+  .p-dugme{display:flex;gap:6px;margin-top:auto}
+  .mini{padding:6px 11px;border:1px solid var(--cizgi);border-radius:100px;background:#fff;
+    font-size:.68rem;letter-spacing:.04em;cursor:pointer;text-decoration:none;color:var(--ink);
+    transition:border-color .2s,color .2s;line-height:1.4}
+  .mini:hover{border-color:var(--ink)}
+  .mini.sil:hover{color:var(--bordo);border-color:rgba(122,34,48,.45)}
+  @media(max-width:640px){
+    .p-kart{flex-wrap:wrap}
+    .p-sag{width:100%;flex-direction:row;align-items:center;justify-content:space-between}
+    .p-dugme{margin-top:0}
+  }
+
+  .p-kart{position:relative}
+  .sec-kutu{position:absolute;top:10px;left:10px;z-index:2;width:22px;height:22px;border-radius:50%;
+    border:1px solid rgba(26,22,19,.32);background:rgba(251,248,242,.92);cursor:pointer;display:grid;place-items:center}
+  .sec-kutu::after{content:'';width:9px;height:9px;border-radius:50%;background:transparent}
+  .p-kart.secili{outline:1px solid rgba(26,22,19,.32);outline-offset:2px}
+  .p-kart.secili .sec-kutu{background:#1A1613;border-color:#1A1613}
+  .p-kart.secili .sec-kutu::after{background:#FBF8F2}
+  #sec-cubuk{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:none;
+    align-items:center;gap:12px;padding:9px 10px 9px 18px;border-radius:100px;background:#1A1613;color:#FBF8F2;
+    box-shadow:0 16px 40px rgba(26,22,19,.3);font-size:.85rem}
+  #sec-cubuk.acik{display:flex}
+  #sec-cubuk button{border:0;border-radius:100px;padding:8px 14px;font-size:.82rem;cursor:pointer;font:inherit}
+  #sec-cubuk .sil{background:#7A2230;color:#fff}
+  #sec-cubuk .vazgec{background:transparent;color:rgba(251,248,242,.72);border:1px solid rgba(251,248,242,.25)}
+  #sil-bildirim button{margin-left:10px;border:0;border-radius:100px;padding:6px 12px;font:inherit;
+    background:rgba(251,248,242,.18);color:#FBF8F2;cursor:pointer}
+</style>
+
+</head>
+<body>
+
+<main id="panel">
+  <div class="ust">
+    <a class="ust-marka" href="panel.html" title="Panel ana sayfa" style="text-decoration:none;color:inherit">ZHR<span>ürünler</span></a>
+    <div class="ust-sag">
+      <a class="geri" href="panel.html">← Panel</a>
+      <a class="ekle-ac" href="urun-ekle.html">+ Ürün ekle</a>
+    </div>
+  </div>
+
+  <div class="p-filtre">
+    <input class="p-ara" id="p-ara" type="search" placeholder="Ürün adı ya da renk varyantı ara…" aria-label="Ürün ara">
+    <div class="p-cips" id="p-cips">
+      <select class="p-sirala" id="p-sirala" aria-label="Sıralama">
+        <option value="site">Site sırası</option>
+        <option value="yeni">En yeni eklenen</option>
+        <option value="eski">En eski eklenen</option>
+        <option value="az">Ada göre A–Z</option>
+      </select>
+      <button class="pcip secili" type="button" data-kat="">Tümü</button>
+      <button class="pcip" type="button" data-kat="kadin">Kadın Giyim</button>
+      <button class="pcip" type="button" data-kat="erkek">Erkek Giyim</button>
+      <button class="pcip" type="button" data-kat="ortak">Ortak</button>
+      <button class="pcip mod" type="button" id="p-mod" hidden></button>
+
+    </div>
+  </div>
+
+  <div class="p-liste" id="liste"></div>
+  <nav class="sayfalama" id="sayfalama" aria-label="Sayfalar" hidden></nav>
+
+  <div class="alt">
+    <a href="./">Siteye dön →</a>
+  </div>
+</main>
+
+<script>
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    if (sessionStorage.getItem('zhr-panel') !== '1') { location.replace('panel.html'); return; }
+
+    const SNAP = 'panel/veri.json';
+    const KATLAR = [
+      { kod: 'kadin', ad: 'Kadın Giyim' },
+      { kod: 'erkek', ad: 'Erkek Giyim' },
+      { kod: 'ortak', ad: 'Ortak' }
+    ];
+    const kategori = (k) => k.includes('unisex') ? 'ortak' : k.includes('erkek') ? 'erkek' : 'kadin';
+    const kacis = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+
+    const DURUM = { kat: '', sorgu: '', liste: [], istat: {}, sayfa: 1, sirala: 'site', secili: new Set() };
+    const SAYFA_BOY = 8;
+
+    const URUN_SAYFALARI = ['index.html', 'kadin.html', 'erkek.html'];
+
+    const SILINEN = 'zhr-silinen-kimlikler';
+    function silinenler() {
+      try { return JSON.parse(localStorage.getItem(SILINEN) || '{}'); } catch (e) { return {}; }
+    }
+    function silindiIsaretle(idler) {
+      const veri = silinenler();
+      const an = Date.now();
+      idler.forEach((id) => { veri[id] = an; });
+      Object.keys(veri).forEach((id) => { if (an - veri[id] > 20 * 60 * 1000) delete veri[id]; });
+      localStorage.setItem(SILINEN, JSON.stringify(veri));
+    }
+    function silinenTemizle() { localStorage.removeItem(SILINEN); }
+
+    async function urunler() {
+      const apiBekle = async () => {
+        if (!localStorage.getItem('zhr-gh-anahtar')) return false;
+        for (let i = 0; i < 24 && typeof window.zhrDosya !== 'function'; i++) {
+          await new Promise((r) => setTimeout(r, 50));
+        }
+        return typeof window.zhrDosya === 'function';
+      };
+      const apiVar = await apiBekle();
+      const sayfaOku = async (sayfa) => {
+        if (apiVar) {
+          try {
+            const d = await window.zhrDosya(sayfa);
+            if (d && typeof d.metin === 'string' && d.metin) return d.metin;
+          } catch (e) { /* API okunamazsa yayındaki kopyaya düş */ }
+        }
+        return fetch(sayfa + '?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.text()).catch(() => '');
+      };
+      const metinler = await Promise.all(URUN_SAYFALARI.map(sayfaOku));
+      const atilan = silinenler();
+      const gorulen = new Set();
+      const anaUrunler = new Set([...metinler[0].matchAll(/<div class="kart" id="(urun-[^"]+)"/g)].map((m) => m[1]));
+      const liste = [];
+      metinler.forEach((html) => {
+        [...html.matchAll(/<div class="kart" id="(urun-[^"]+)"([^>]*)>/g)].forEach((m) => {
+          if (gorulen.has(m[1])) return;
+          gorulen.add(m[1]);
+          const al = (n) => (m[2].match(new RegExp(n + '="([^"]*)"')) || ['', ''])[1];
+          const [turAdi, renkHam] = al('data-tur').split('·').map((t) => (t || '').trim());
+          const sadeceSayi = ((renkHam || '').match(/^(\d+)\s*renk$/i) || [])[1];
+          const renkler = (renkHam && !sadeceSayi)
+            ? renkHam.split(',').map((r) => r.trim()).filter(Boolean) : [];
+          const gorseller = (al('data-fotolar') || '').split(',').map((f) => f.trim()).filter(Boolean);
+          liste.push({
+            id: m[1],
+            ad: al('data-ad'),
+            tur: turAdi,
+            renk: renkler.length ? renkler.length + ' renk · ' + renkler.join(', ')
+              : (sadeceSayi ? sadeceSayi + ' renk' : renkHam),
+            aciklama: al('data-aciklama'),
+            foto: al('data-foto'),
+            gorsel: gorseller.length || (al('data-foto') ? 1 : 0),
+            vitrin: al('data-vitrin') === '1',
+            durum: al('data-durum') === 'yakinda' ? 'yakinda' : 'yayinda',
+            kat: kategori(al('data-k')),
+            anaSayfa: anaUrunler.has(m[1])
+          });
+        });
+      });
+      return liste.filter((u) => !atilan[u.id]);
+    }
+
+    function ciz() {
+      const kucuk = DURUM.sorgu.toLocaleLowerCase('tr');
+      const suzulen = DURUM.liste.filter((u) => {
+        if (DURUM.kat === 'vitrin') { if (!u.vitrin) return false; }
+        else if (DURUM.kat === 'ana') { if (!u.anaSayfa) return false; }
+        else if (DURUM.kat && u.kat !== DURUM.kat) return false;
+        if (!kucuk) return true;
+        return (u.ad + ' ' + u.tur + ' ' + u.renk + ' ' + u.aciklama)
+          .toLocaleLowerCase('tr').includes(kucuk);
+      });
+      if (DURUM.sirala === 'yeni') suzulen.reverse();
+      else if (DURUM.sirala === 'az') suzulen.sort((a, b) => (a.ad || '').localeCompare(b.ad || '', 'tr'));
+
+      const toplamSayfa = Math.max(1, Math.ceil(suzulen.length / SAYFA_BOY));
+      if (DURUM.sayfa > toplamSayfa) DURUM.sayfa = toplamSayfa;
+      const bas = (DURUM.sayfa - 1) * SAYFA_BOY;
+      const gorunen = suzulen.slice(bas, bas + SAYFA_BOY);
+      const MOD = { vitrin: 'Kayan vitrin', ana: 'Ana sayfa vitrini' }[DURUM.kat] || '';
+      $('liste').innerHTML = gorunen.length ? gorunen.map((u) => {
+        const katAd = (KATLAR.find((k) => k.kod === u.kat) || {}).ad || '';
+        const bag = 'urun.html?id=' + encodeURIComponent(u.id);
+        return `
+        <div class="p-kart${DURUM.secili.has(u.id) ? ' secili' : ''}" data-git="${bag}" data-id="${u.id}">
+          <button class="sec-kutu" type="button" data-sec-id="${u.id}" aria-label="${kacis(u.ad)} seç"></button>
+          <div class="p-foto">${u.foto ? `<img src="${kacis(u.foto)}" alt="" loading="lazy">` : ''}<small>Kapak</small></div>
+          <div class="p-govde">
+            <div class="p-ad">${kacis(u.ad)}</div>
+            <div class="p-meta">${kacis(katAd)}${u.tur ? ' · ' + kacis(u.tur) : ''}${u.gorsel ? ' · ' + u.gorsel + ' görsel' : ''}</div>
+            ${u.renk ? `<div class="p-renk">${kacis(u.renk)}</div>` : ''}
+            ${u.aciklama ? `<div class="p-not">${kacis(u.aciklama)}</div>` : ''}
+          </div>
+          <div class="p-sag">
+            <span class="p-rozet${u.durum === 'yakinda' ? ' beklemede' : u.vitrin ? ' vitrin' : ''}">${u.durum === 'yakinda' ? 'Yakında' : u.vitrin ? 'Vitrinde' : 'Yayında'}</span>
+            <div class="p-dugme">
+              <a class="mini" href="${bag}">Düzenle</a>
+              <button class="mini sil" type="button" data-sil-id="${u.id}" data-sil-ad="${kacis(u.ad)}">Sil</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('') : '<p class="kat-bos">Aramaya uyan ürün yok.</p>';
+      const modCip = $('p-mod');
+      modCip.hidden = !MOD;
+      if (MOD) modCip.textContent = MOD + ' ✕';
+      sayfalariCiz(toplamSayfa);
+    }
+
+    function sayfalariCiz(toplamSayfa) {
+      const nav = $('sayfalama');
+      nav.innerHTML = '';
+      nav.hidden = toplamSayfa <= 1;
+      if (nav.hidden) return;
+      for (let s = 1; s <= toplamSayfa; s++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = s;
+        if (s === DURUM.sayfa) b.classList.add('secili');
+        b.addEventListener('click', () => {
+          DURUM.sayfa = s;
+          ciz();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        nav.appendChild(b);
+      }
+    }
+
+    async function yukle() {
+      const [liste, snap] = await Promise.all([
+        urunler().catch(() => []),
+        fetch(SNAP, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      ]);
+      DURUM.liste = liste;
+      DURUM.istat = (snap && snap.urunler) || {};
+      ciz();
+    }
+
+    const ilkKat = new URLSearchParams(location.search).get('kat');
+    if (ilkKat) {
+      const cip = $('p-cips').querySelector(`.pcip[data-kat="${ilkKat}"]`);
+      if (cip) {
+        DURUM.kat = ilkKat;
+        $('p-cips').querySelectorAll('.pcip').forEach((x) => x.classList.toggle('secili', x === cip));
+      } else if (ilkKat === 'vitrin' || ilkKat === 'ana') {
+        DURUM.kat = ilkKat;
+      }
+    }
+
+    $('p-mod').addEventListener('click', () => {
+      DURUM.kat = '';
+      DURUM.sayfa = 1;
+      $('p-cips').querySelectorAll('.pcip').forEach((x) => x.classList.toggle('secili', x.dataset.kat === ''));
+      ciz();
+    });
+
+    $('p-sirala').addEventListener('change', (e) => {
+      DURUM.sirala = e.target.value;
+      DURUM.sayfa = 1;
+      ciz();
+    });
+
+    $('p-ara').addEventListener('input', (e) => { DURUM.sorgu = e.target.value.trim(); DURUM.sayfa = 1; ciz(); });
+    $('p-cips').addEventListener('click', (e) => {
+      const b = e.target.closest('.pcip');
+      if (!b) return;
+      DURUM.kat = b.dataset.kat;
+      DURUM.sayfa = 1;
+      $('p-cips').querySelectorAll('.pcip').forEach((x) => x.classList.toggle('secili', x === b));
+      ciz();
+    });
+
+    $('liste').addEventListener('click', (e) => {
+      const sec = e.target.closest('[data-sec-id]');
+      if (sec) {
+        e.preventDefault();
+        e.stopPropagation();
+        const id = sec.dataset.secId;
+        if (DURUM.secili.has(id)) DURUM.secili.delete(id);
+        else DURUM.secili.add(id);
+        const kart = sec.closest('.p-kart');
+        if (kart) kart.classList.toggle('secili', DURUM.secili.has(id));
+        secGuncelle();
+        return;
+      }
+      if (e.target.closest('[data-sil-id]') || e.target.closest('a')) return;
+      const kart = e.target.closest('.p-kart');
+      if (kart) location.href = kart.dataset.git;
+    });
+
+    const yaziyor = () => document.activeElement &&
+      /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+    const oto = () => { if (!document.hidden && !yaziyor()) yukle(); };
+
+    window.zhrListe = yukle;
+
+    function secCubuk() {
+      let cubuk = document.getElementById('sec-cubuk');
+      if (!cubuk) {
+        cubuk = document.createElement('div');
+        cubuk.id = 'sec-cubuk';
+        cubuk.innerHTML = '<span id="sec-sayi"></span>' +
+          '<button class="sil" type="button" id="sec-sil">Sil</button>' +
+          '<button class="vazgec" type="button" id="sec-vazgec">Vazgeç</button>';
+        document.body.appendChild(cubuk);
+        cubuk.querySelector('#sec-vazgec').addEventListener('click', () => {
+          DURUM.secili.clear();
+          ciz();
+          secGuncelle();
+        });
+        cubuk.querySelector('#sec-sil').addEventListener('click', secilenleriSil);
+      }
+      return cubuk;
+    }
+
+    function secGuncelle() {
+      const cubuk = secCubuk();
+      const n = DURUM.secili.size;
+      const sayi = document.getElementById('sec-sayi');
+      if (sayi) sayi.textContent = n + ' seçili';
+      cubuk.classList.toggle('acik', n > 0);
+    }
+
+    async function secilenleriSil() {
+      const idler = [...DURUM.secili];
+      if (!idler.length) return;
+      if (!confirm(idler.length + ' ürün silinsin mi? Bu işlem geri alınamaz.')) return;
+      const onceki = DURUM.liste.slice();
+      DURUM.liste = DURUM.liste.filter((u) => !idler.includes(u.id));
+      DURUM.secili.clear();
+      ciz();
+      secGuncelle();
+      silBildir('Siliniyor…');
+      try {
+        await window.urunSil(idler);
+        await yukle();
+        silBildir(idler.length + ' ürün silindi.', false, true);
+      } catch (hata) {
+        DURUM.liste = onceki;
+        ciz();
+        silBildir(hata.message || 'Silinemedi.', true);
+      }
+    }
+
+    function silBildir(metin, hata, geriAl) {
+      let k = document.getElementById('sil-bildirim');
+      if (!k) {
+        k = document.createElement('div');
+        k.id = 'sil-bildirim';
+        k.style.cssText = 'position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99;' +
+          'padding:11px 18px;border-radius:100px;font-size:.86rem;box-shadow:0 10px 30px rgba(26,22,19,.16);' +
+          'background:#1A1613;color:#FBF8F2;max-width:90vw;display:flex;align-items:center;gap:6px';
+        document.body.appendChild(k);
+      }
+      k.innerHTML = '';
+      const yazi = document.createElement('span');
+      yazi.textContent = metin;
+      k.appendChild(yazi);
+      k.style.background = hata ? '#7A2230' : '#1A1613';
+      if (geriAl) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = 'Geri al';
+        b.addEventListener('click', async () => {
+          b.disabled = true;
+          b.textContent = 'Geri alınıyor…';
+          try {
+            await window.silmeyiGeriAl();
+            silinenTemizle();
+            await yukle();
+            silBildir('Silme geri alındı.');
+          } catch (e) {
+            silBildir(e.message || 'Geri alınamadı.', true);
+          }
+        });
+        k.appendChild(b);
+      }
+      clearTimeout(silBildir.z);
+      silBildir.z = setTimeout(() => { k.remove(); }, geriAl ? 12000 : 6000);
+    }
+
+    const KONUM = 'zhr-liste-konum';
+    let konumGeri = true;
+    window.addEventListener('scroll', () => {
+      if (!konumGeri) return;
+      sessionStorage.setItem(KONUM, String(Math.round(window.scrollY)));
+    }, { passive: true });
+    window.addEventListener('beforeunload', () => {
+      sessionStorage.setItem(KONUM, String(Math.round(window.scrollY)));
+    });
+    function konumuGeriYukle() {
+      const y = Number(sessionStorage.getItem(KONUM) || 0);
+      if (y > 0) setTimeout(() => window.scrollTo(0, y), 140);
+    }
+
+    const silId = new URLSearchParams(location.search).get('sil');
+    if (silId) {
+      history.replaceState(null, '', 'urunler.html');
+      yukle().then(async () => {
+        try {
+          if (typeof window.urunSil !== 'function') throw new Error('Silme aracı yüklenemedi, sayfayı yenile.');
+          await window.urunSil(silId);
+          await yukle();
+          silBildir('Ürün silindi.');
+        } catch (hata) {
+          silBildir(hata.message || 'Silinemedi.', true);
+        }
+      });
+    }
+    // ilk yükleme, GitHub okuma aracı tanımlandıktan sonra çalışsın (yayın gecikmesini atla)
+    setTimeout(() => { yukle().then(() => { konumuGeriYukle(); secGuncelle(); }); }, 0);
+    window.zhrPanel = { durum: DURUM, ciz, yukle, secGuncelle, silBildir, silinenTemizle, silindiIsaretle };
+    setInterval(oto, 20000);
+    document.addEventListener('visibilitychange', oto);
+    window.addEventListener('focus', oto);
+  })();
+
+</script>
+
+<script>
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const GH = 'https://api.github.com';
+    const VARSAYILAN_DEPO = 'naberlo627-cyber/zhr-site';
+    const URUN_SAYFALARI = ['index.html', 'kadin.html', 'erkek.html'];
+    const DAL = 'main';
+
+    if (!localStorage.getItem('zhr-gh-depo')) localStorage.setItem('zhr-gh-depo', VARSAYILAN_DEPO);
+    const depo = () => localStorage.getItem('zhr-gh-depo') || VARSAYILAN_DEPO;
+
+    function b64(metin) {
+      const bayt = new TextEncoder().encode(metin);
+      let s = '';
+      bayt.forEach((b) => { s += String.fromCharCode(b); });
+      return btoa(s);
+    }
+
+    function b64Coz(metin) {
+      const bin = atob(metin.replace(/\s/g, ''));
+      const bayt = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bayt[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bayt);
+    }
+
+    async function istek(yol, secenek = {}) {
+      const r = await fetch(GH + yol, {
+        ...secenek,
+        cache: 'no-store',
+        headers: {
+          Authorization: 'Bearer ' + (localStorage.getItem('zhr-gh-anahtar') || ''),
+          Accept: 'application/vnd.github+json',
+          ...(secenek.headers || {})
+        }
+      });
+      const govde = r.status === 204 ? {} : await r.json().catch(() => ({}));
+      return { kod: r.status, govde };
+    }
+
+    async function dosya(yol) {
+      const { kod, govde } = await istek(`/repos/${depo()}/contents/${yol}?ref=${DAL}`);
+      if (kod !== 200) return null;
+      return { sha: govde.sha, metin: b64Coz(govde.content) };
+    }
+
+    async function yaz(yol, icerikB64, mesaj) {
+      const mevcut = await istek(`/repos/${depo()}/contents/${yol}?ref=${DAL}`);
+      const govde = { message: mesaj, content: icerikB64, branch: DAL };
+      if (mevcut.kod === 200) govde.sha = mevcut.govde.sha;
+      const { kod, govde: cevap } = await istek(`/repos/${depo()}/contents/${yol}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(govde)
+      });
+      if (kod !== 200 && kod !== 201) throw new Error(cevap.message || `yazılamadı (${kod})`);
+    }
+
+    const tazele = () => (window.zhrListe ? window.zhrListe() : location.reload());
+
+    function kartBlokCoz(metin, id) {
+      const bas = metin.indexOf('<div class="kart" id="' + id + '"');
+      if (bas < 0) return null;
+      const re = /<div\b|<\/div>/g;
+      re.lastIndex = bas;
+      let derinlik = 0, m;
+      while ((m = re.exec(metin))) {
+        derinlik += m[0] === '</div>' ? -1 : 1;
+        if (derinlik === 0) return { bas, son: m.index + 6 };
+      }
+      return null;
+    }
+
+    function sayacTazele(metin) {
+      const adet = (metin.match(/<div class="kart"/g) || []).length;
+      return metin.replace(/(<(?:span|p) class="urun-sayi" id="urun-sayi">)[^<]*(<\/(?:span|p)>)/,
+        (m, a, b) => a + adet + ' ürün' + b);
+    }
+
+    async function urunSil(girdi) {
+      const idler = (Array.isArray(girdi) ? girdi : [girdi]).filter(Boolean);
+      if (!idler.length) return 0;
+      if (!localStorage.getItem('zhr-gh-anahtar')) throw new Error('GitHub anahtarı yok — ürün ekle sayfasındaki yayın anahtarını bir kez gir.');
+      const medya = new Set();
+      const icerikler = {};
+      const degisenler = [];
+      for (const sayfa of URUN_SAYFALARI) {
+        const d = await dosya(sayfa);
+        if (!d) continue;
+        let metin = d.metin;
+        let degisti = false;
+        for (const id of idler) {
+          const blok = kartBlokCoz(metin, id);
+          if (!blok) continue;
+          [...metin.slice(blok.bas, blok.son).matchAll(/(?:img\/hd|video)\/[^"]+\.(?:jpg|jpeg|png|mp4|webm)/g)].forEach((m) => medya.add(m[0]));
+          metin = (metin.slice(0, blok.bas).replace(/\s+$/, '\n        ') + metin.slice(blok.son).replace(/^\s*\n/, '\n')).replace(/\n{3,}/g, '\n\n');
+          degisti = true;
+        }
+        if (degisti) {
+          let sayac = 0;
+          metin = metin.replace(/class="k-no">\d+</g, () => 'class="k-no">' + String(++sayac).padStart(2, '0') + '<');
+          degisenler.push(sayfa);
+        }
+        icerikler[sayfa] = metin;
+      }
+      if (!degisenler.length) throw new Error('Ürün sayfalarda bulunamadı');
+      if (icerikler['index.html']) {
+        ['kadin', 'erkek'].forEach((kod) => {
+          const icerik = icerikler[kod + '.html'];
+          if (!icerik) return;
+          const adet = (icerik.match(/<div class="kart" id="urun-/g) || []).length;
+          icerikler['index.html'] = icerikler['index.html'].replace(
+            new RegExp('(<span class="kategori-sayi" data-sayi="' + kod + '">)[^<]*(</span>)'),
+            '$1' + (adet ? adet + ' ürün' : '') + '$2');
+        });
+        if (!degisenler.includes('index.html')) degisenler.push('index.html');
+      }
+      const baslik = idler.length === 1 ? idler[0] : idler.length + ' ürün';
+      for (const sayfa of degisenler) {
+        icerikler[sayfa] = sayacTazele(icerikler[sayfa]);
+        await yaz(sayfa, b64(icerikler[sayfa]), 'Ürün silindi: ' + baslik);
+      }
+      let vitrinKalan = '';
+      const vitrinDosya = await dosya('vitrin.json');
+      if (vitrinDosya) {
+        try {
+          const veri = JSON.parse(vitrinDosya.metin);
+          const once = (veri.kayan || []).length;
+          veri.kayan = (veri.kayan || []).filter((x) => !idler.includes(x.id) && !medya.has(x.foto));
+          vitrinKalan = JSON.stringify(veri);
+          if (veri.kayan.length !== once) {
+            await yaz('vitrin.json', b64(JSON.stringify(veri, null, 2)), 'Vitrinden çıkarıldı: ' + baslik);
+          }
+        } catch (e) {}
+      }
+      const kalanMetin = Object.values(icerikler).join('\n') + '\n' + vitrinKalan;
+      for (const yol of medya) {
+        if (kalanMetin.includes(yol)) continue;
+        const v = await istek(`/repos/${depo()}/contents/${yol}?ref=${DAL}`);
+        if (v.kod !== 200) continue;
+        await istek(`/repos/${depo()}/contents/${yol}`, {
+          method: 'DELETE',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: 'Görsel silindi: ' + yol, sha: v.govde.sha, branch: DAL })
+        }).catch(() => {});
+      }
+      const kontrol = await dosya('index.html');
+      if (kontrol && idler.some((id) => kontrol.metin.includes('id="' + id + '"'))) {
+        throw new Error('Yazma doğrulanamadı: ürün hâlâ sayfada duruyor. Anahtarın "Contents: Read and write" izni var mı?');
+      }
+      window.zhrPanel.silindiIsaretle(idler);
+      return degisenler.length;
+    }
+
+    async function silmeyiGeriAl() {
+      if (!localStorage.getItem('zhr-gh-anahtar')) throw new Error('GitHub anahtarı yok.');
+      const ref = await istek(`/repos/${depo()}/git/ref/heads/${DAL}`);
+      if (ref.kod !== 200) throw new Error('Dal okunamadı (' + ref.kod + ').');
+      const head = ref.govde.object.sha;
+      const commit = await istek(`/repos/${depo()}/git/commits/${head}`);
+      if (commit.kod !== 200) throw new Error('Son sürüm okunamadı.');
+      const mesaj = String(commit.govde.message || '');
+      if (!/silindi|çıkarıldı|Görsel/i.test(mesaj)) throw new Error('Son işlem silme değil, geri alınmadı.');
+      const ust = commit.govde.parents && commit.govde.parents[0] && commit.govde.parents[0].sha;
+      if (!ust) throw new Error('Geri alınacak önceki sürüm yok.');
+      const ustCommit = await istek(`/repos/${depo()}/git/commits/${ust}`);
+      if (ustCommit.kod !== 200) throw new Error('Önceki sürüm okunamadı.');
+      const yeni = await istek(`/repos/${depo()}/git/commits`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: 'Geri alındı: ' + mesaj.split('\n')[0],
+          tree: ustCommit.govde.tree.sha,
+          parents: [head]
+        })
+      });
+      if (yeni.kod !== 201 && yeni.kod !== 200) throw new Error('Geri alma sürümü oluşmadı (' + yeni.kod + ').');
+      const guncel = await istek(`/repos/${depo()}/git/refs/heads/${DAL}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ sha: yeni.govde.sha })
+      });
+      if (guncel.kod !== 200) throw new Error('Dal güncellenemedi (' + guncel.kod + ').');
+      window.zhrPanel.silinenTemizle();
+      return true;
+    }
+
+    window.urunSil = urunSil;
+    window.silmeyiGeriAl = silmeyiGeriAl;
+    window.zhrDosya = dosya;
+
+    async function adDegistir(id, eski, yeni) {
+      if (!localStorage.getItem('zhr-gh-anahtar')) {
+        throw new Error('GitHub anahtarı yok — ürün ekle sayfasındaki Yayın ayarlarını aç.');
+      }
+      let degisen = 0;
+      for (const sayfa of ['index.html', 'kadin.html', 'erkek.html']) {
+        const d = await dosya(sayfa);
+        if (!d) continue;
+        const metin = d.metin;
+        const isaret = metin.indexOf('id="' + id + '"');
+        if (isaret < 0) continue;
+        const kartBas = metin.lastIndexOf('<div class="kart"', isaret);
+        const kartSon = metin.indexOf('\n      </div>', isaret) + '\n      </div>'.length;
+        let blok = metin.slice(kartBas, kartSon).split(eski).join(yeni);
+        blok = blok.replace(/<span>[^<]*için DM at<\/span>/,
+          '<span>' + yeni.trim().split(' ').pop() + ' için DM at</span>');
+        await yaz(sayfa, b64(metin.slice(0, kartBas) + blok + metin.slice(kartSon)),
+          'Ürün adı düzeltildi: ' + yeni);
+        degisen++;
+      }
+      if (!degisen) throw new Error('Ürün sayfalarda bulunamadı');
+    }
+
+    function duzenle(td, tr, hataMesaji) {
+      const eski = tr.dataset.ad;
+      td.innerHTML = '<input class="ad-girdi" value="' + eski.replace(/"/g, '&quot;') + '">' +
+        '<span class="ad-dugme"><button class="ad-kaydet" type="button">Kaydet</button>' +
+        '<button class="ad-vazgec" type="button">Vazgeç</button></span>' +
+        (hataMesaji ? '<div class="hata">' + hataMesaji + '</div>' : '');
+      const girdi = td.querySelector('input');
+      girdi.focus();
+      girdi.select();
+      td.querySelector('.ad-vazgec').addEventListener('click', (ev) => { ev.stopPropagation(); tazele(); });
+      td.querySelector('.ad-kaydet').addEventListener('click', async (ev) => {
+        ev.stopPropagation();
+        const yeniAd = girdi.value.trim();
+        if (!yeniAd || yeniAd === eski) return tazele();
+        girdi.disabled = true;
+        try {
+          await adDegistir(tr.dataset.id, eski, yeniAd);
+          await tazele();
+        } catch (hata) {
+          duzenle(td, tr, hata.message);
+        }
+      });
+      girdi.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter') { ev.preventDefault(); td.querySelector('.ad-kaydet').click(); }
+        if (ev.key === 'Escape') { ev.preventDefault(); tazele(); }
+      });
+    }
+
+    $('liste').addEventListener('click', async (e) => {
+      const silDugme = e.target.closest('[data-sil-id]');
+      if (silDugme) {
+        if (!confirm(`"${silDugme.dataset.silAd}" silinsin mi? Bu işlem geri alınamaz.`)) return;
+        const P = window.zhrPanel;
+        const id = silDugme.dataset.silId;
+        const onceki = P.durum.liste.slice();
+        P.durum.liste = P.durum.liste.filter((u) => u.id !== id);
+        P.durum.secili.delete(id);
+        P.ciz();
+        P.secGuncelle();
+        P.silBildir('Siliniyor…');
+        try {
+          await urunSil(id);
+          await P.yukle();
+          P.silBildir('Ürün silindi.', false, true);
+        } catch (hata) {
+          P.durum.liste = onceki;
+          P.ciz();
+          P.silBildir(hata.message || 'Silinemedi.', true);
+        }
+        return;
+      }
+    });
+  })();
+</script>
+<script>
+(() => {
+  addEventListener('load', () => setTimeout(async () => {
+    try {
+      const r = await fetch(location.pathname + '?surum=' + Date.now(), { method: 'HEAD', cache: 'no-store' });
+      const uzak = r.headers.get('last-modified');
+      if (!uzak) return;
+      if (Math.abs(new Date(uzak).getTime() - new Date(document.lastModified).getTime()) < 2000) return;
+      const u = new URL(location.href);
+      u.searchParams.set('surum', Date.now());
+      location.replace(u.href);
+    } catch (e) {}
+  }, 1200));
+})();
+</script>
+</body>
+</html>
