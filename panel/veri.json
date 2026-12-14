@@ -1,7 +1,6 @@
 {
- "guncelleme": "2026-12-13T12:03:10Z",
+ "guncelleme": "2026-12-14T03:49:30Z",
  "gunler": {
-  "2026-11-14": 0,
   "2026-11-15": 0,
   "2026-11-16": 0,
   "2026-11-17": 0,
@@ -30,36 +29,21 @@
   "2026-12-10": 0,
   "2026-12-11": 0,
   "2026-12-12": 0,
-  "2026-12-13": 0
+  "2026-12-13": 201,
+  "2026-12-14": 0
  },
  "sayfalar": {
-  "ana": 0,
-  "kadin": 0,
-  "erkek": 0
+  "ana": 182,
+  "kadin": 10,
+  "erkek": 9
  },
  "urunler": {
-  "urun-valla-iyi-siir": {
-   "bakma": 0,
-   "dm": 0
-  },
-  "urun-siir-atri-cocuk": {
-   "bakma": 0,
-   "dm": 0
-  },
-  "urun-cocuk": {
-   "bakma": 0,
-   "dm": 0
-  },
-  "urun-test-kaban": {
-   "bakma": 0,
-   "dm": 0
-  },
   "urun-kurk-detayli-kaban": {
    "bakma": 0,
    "dm": 0
   },
   "urun-triko-kazak": {
-   "bakma": 0,
+   "bakma": 1,
    "dm": 0
   },
   "urun-gri-kaban": {
@@ -67,7 +51,7 @@
    "dm": 0
   },
   "urun-bordo-hirka": {
-   "bakma": 0,
+   "bakma": 1,
    "dm": 0
   },
   "urun-nane-triko-kazak": {
@@ -75,15 +59,15 @@
    "dm": 0
   },
   "urun-lila-triko-kazak": {
-   "bakma": 0,
-   "dm": 0
+   "bakma": 1,
+   "dm": 1
   },
   "urun-siyah-kurk-kaban": {
    "bakma": 0,
    "dm": 0
   },
   "urun-bej-kase-kaban": {
-   "bakma": 0,
+   "bakma": 1,
    "dm": 0
   },
   "urun-zumrut-hirka": {
@@ -91,7 +75,7 @@
    "dm": 0
   },
   "urun-lacivert-hirka": {
-   "bakma": 0,
+   "bakma": 1,
    "dm": 0
   },
   "urun-erkek-triko-kazak": {
